@@ -1,6 +1,6 @@
 # HANDOVER — Experience Design Factory
 
-> Documento di passaggio di consegne. Stato al **2026-11-28**.
+> Documento di passaggio di consegne. Stato al **2026-12-02**.
 > Lingua: italiano per la narrativa, inglese per path/comandi/nomi prodotto.
 > Companion di `CLAUDE.md` (guida agente, sempre valida) e delle memorie in
 > `~/.claude/projects/.../memory/`. Se una cosa qui contraddice il codice, **vince il codice** —
@@ -16,6 +16,8 @@
 > deck riordinato (giro 2: chiarezza 4,0, rischio 3,0). Il centralino Adobe è un server condiviso
 > sotto launchd: nessun login a mano, nessun «profilo occupato», cache locale di Outlook quando
 > Outlook web non risponde; verificato dal vivo il 28 (`9875e59` nel repo del centralino).
+>
+> 🗂️ **Dal 28 novembre al 2 dicembre nessun commit**: la Factory è uscita come zip di `git archive` verso un collega (solo file tracciati, verificato), e nel working tree c'è lavoro non committato di tre workstream — Trenitalia dopo il panel, `compose.py`, `scripts/documents/` (P1 in Parte 2).
 >
 > 📚 Le notizie in testa più vecchie (dal 6 novembre all'indietro) stanno nella **Parte 26**.
 >
@@ -49,8 +51,8 @@ Handover splittato per dimensione (contratto `/handover`: ≤1500 righe, ≤48 K
 **Leggi le parti in ordine.** Se devi decidere cosa fare, la Parte 2 basta: è il backlog P0/P1.
 
 - [Parte 1 — §1–7: stato generale, architettura, comandi, tipo per esperienza, UniCredit content model, Admin Console · §9 **Deploy & segreti**](./HANDOVER-01.md) — come è fatta la Factory e come si lavora. §9 è scesa qui dalla Parte 2 il **6 nov**, per far posto al backlog.
-- [Parte 2 — §10 backlog **P0 e P1**](./HANDOVER-02.md) — **leggila per prima**: cosa resta da fare adesso. **19 P0 e 48 P1** al 28 nov. In testa InSalute (online dal 22 nov, senza panel), poi «Ciascuno conta» (Trenitalia, rifatto il 17; manca il panel), poi la Storia di Intesa: check col referente fatto l'11, panel a due giri il 12, branch su `main` dal 13 nov, e prima del 19 le risposte dell'AE, dal 14 nov il panel sullo stato nuovo. Poi Trenitalia Prospettiva e BPER. 1,4 KB di margine.
-- [Parte 3 — §11 change log datato (recente)](./HANDOVER-03.md) — dal **28 nov 2026** (`centralino-adobe` server condiviso; «Connessioni Intelligenti» in tre fasi e riordinato, due giri di panel; Labrador nei comandi d'account; la copia della Storia di Intesa per Awesome; `account-tidy`) all'indietro: il **22-23 nov** (InSalute online, console, cookie di un altro dominio), dal 13 al **19 nov** la Storia di Intesa e «Ciascuno conta», il **10-11 nov** (Intesa e Prospettiva Sales dopo il dry run), il **9 nov** e il **7 nov**, fino al **6-7 nov** (il panel della Prospettiva Sales e l'ask che cambia). Ribilanciata il 13, l'11, il 17 e il **28 nov** (il 6 nov dei tre livelli nella Parte 4).
+- [Parte 2 — §10 backlog **P0 e P1**](./HANDOVER-02.md) — **leggila per prima**: cosa resta da fare adesso. **19 P0 e 49 P1** al 2 dic. In testa InSalute (online dal 22 nov, senza panel), poi «Ciascuno conta» (Trenitalia, rifatto il 17; manca il panel), poi la Storia di Intesa: check col referente fatto l'11, panel a due giri il 12, branch su `main` dal 13 nov, e prima del 19 le risposte dell'AE, dal 14 nov il panel sullo stato nuovo. Poi Trenitalia Prospettiva e BPER. 1,4 KB di margine.
+- [Parte 3 — §11 change log datato (recente)](./HANDOVER-03.md) — dal **2 dic 2026** (nessun commit; la Factory come zip a un collega) e dal **28 nov** (`centralino-adobe` server condiviso; «Connessioni Intelligenti» in tre fasi e riordinato, due giri di panel; Labrador nei comandi d'account; la copia della Storia di Intesa per Awesome; `account-tidy`) all'indietro: il **22-23 nov** (InSalute online, console, cookie di un altro dominio), dal 13 al **19 nov** la Storia di Intesa e «Ciascuno conta», il **10-11 nov** (Intesa e Prospettiva Sales dopo il dry run), il **9 nov** e il **7 nov**, fino al **6-7 nov** (il panel della Prospettiva Sales e l'ask che cambia). Ribilanciata il 13, l'11, il 17 e il **28 nov** (il 6 nov dei tre livelli nella Parte 4).
 - [Parte 4 — §11 change log datato (seguito)](./HANDOVER-04.md) — dal **6 nov 2026** (i tre livelli e i quattro giri di `/umanizza`) all'indietro, fino al **24 ott**. Ribilanciata l'11, il 13, il 17 e il **28 nov**: le voci più vecchie scendono nella 14.
 - [Parte 5 — §12 puntatori · §13 **Factory Showcase** · §14 Ferrari /scoping](./HANDOVER-05.md) — la vetrina in iperdettaglio, fino a §13.12 (la verifica generale del 3 ott).
 - [Parte 6 — §15 hub e parity · §16 Agos · §17 Brand Visibility e de-AI · §18–20 Ferrari /scoping · §22 **core trasversali**](./HANDOVER-06.md) — §22 contiene la regola sugli stili scoped contro il DOM a runtime e, da §22.y, **la clip nascosta da `prefers-reduced-motion`** con la regola sul misurare nelle condizioni di chi guarda.
