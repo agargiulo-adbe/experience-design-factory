@@ -93,8 +93,8 @@ export interface Config {
   agisceL: string[];
 }
 export const CONFIG: Config[] = [
-  { id: 'a', nome: 'Fase 0 · Vista unica', quando: 'Si parte da qui', legge: 'i due Analytics, per giorno e per tratta', agisce: 'trenitalia.com, con prove per tutti', serve: 'i due Analytics in CJA; il via libera di FS Technology, di Le Frecce e del DPO', breve: 'prove per tutti', serveBreve: 'Si prova già oggi con Target. La lista delle tratte la approva il revenue management.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati'], agisceL: ['trenitalia.com'] },
-  { id: 'b', nome: 'Fase 1 · La conferma', quando: 'Dopo le prime letture', legge: 'chi ha cercato e poi ha comprato', agisce: 'trenitalia.com, con i pubblici', serve: 'prima la conferma legata, misurata in CJA senza licenze nuove; poi i pubblici verso Target, con una licenza di Real-Time CDP', breve: 'gruppi di visitatori', serveBreve: 'Un campo in più nel passaggio a Le Frecce, e Real-Time CDP per i gruppi.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati', 'L’acquisto, legato alla ricerca'], agisceL: ['trenitalia.com'] },
+  { id: 'a', nome: 'Fase 0 · Vista unica', quando: 'Si parte da qui', legge: 'i due Analytics, per giorno e per tratta', agisce: 'trenitalia.com, con le prime prove', serve: 'i due Analytics in CJA; il via libera di FS Technology, di Le Frecce e del DPO', breve: 'con gli strumenti di oggi', serveBreve: 'Analytics e Target, già a contratto: si prova già oggi. Le tratte le approva il revenue management.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati'], agisceL: ['trenitalia.com'] },
+  { id: 'b', nome: 'Fase 1 · La conferma', quando: 'Dopo le prime letture', legge: 'chi ha cercato e poi ha comprato', agisce: 'trenitalia.com, con i pubblici', serve: 'prima la conferma legata, misurata in CJA senza licenze nuove; poi i pubblici verso Target, con una licenza di Real-Time CDP', breve: 'la misura sul venduto', serveBreve: 'Una chiave comune fra i due siti, in analisi, e Real-Time CDP per i gruppi.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati', 'L’acquisto, legato alla ricerca'], agisceL: ['trenitalia.com'] },
   { id: 'c', nome: 'Fase 2 · Il login', quando: 'Con il login sul sito', legge: 'la stessa persona sui due siti, con lo status', agisce: 'trenitalia.com, Le Frecce e app', serve: 'il login su trenitalia.com e, per Le Frecce e l’app, il nuovo portale: decisioni del Gruppo', breve: 'il cliente, anche in app', serveBreve: 'Il login su trenitalia.com. Per Le Frecce e l’app, il nuovo portale.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati', 'L’acquisto, legato alla ricerca', 'CRM e fedeltà', 'Le Frecce, il percorso'], agisceL: ['trenitalia.com', 'Le Frecce', 'App Trenitalia'] },
 ];
 
@@ -292,11 +292,15 @@ export const CASI: Caso[] = [
     },
     origine: 'cliente',
   },
-  // ── Fase 1 · La conferma ────────────────────────────────────────────
+  // DAL 3 DIC 2026 QUESTO CASO PARTE DALLA FASE 0. Il gruppo «ha aperto il dettaglio
+  // ed è uscito» vive tutto su trenitalia.com, dove il visitatore è lo stesso: si
+  // costruisce in Analytics e passa a Target, cioè l'architettura di oggi (call del
+  // 2 dic). La fase 1 aggiunge una cosa sola: toglie chi nel frattempo ha comprato,
+  // e misura sul venduto. Prima il caso aspettava la fase 1, che ora non ha data.
   {
     id: 'interesse',
     leva: 'conversione',
-    config: 'b',
+    config: 'a',
     superfici: ['tcom'],
     // L'esempio è del cliente: il tempo passato su una sezione del sito dice che
     // cosa interessa, e da lì si costruisce il gruppo e l'azione (raccontato
@@ -304,12 +308,12 @@ export const CASI: Caso[] = [
     // stessa misura scelta nel primo test su Target, le ricerche nella pagina
     // dell'offerta, regge senza l'acquisto (call del 23 nov).
     titolo: 'La home riconosce chi ha già cercato',
-    punto: 'La tratta cercata e il dettaglio aperto dicono che cosa interessa, anche senza login.',
+    punto: 'Il gruppo nasce in Analytics, come oggi. La fase 1 toglierà chi ha già comprato.',
     oggi: 'Chi apre il dettaglio di un abbonamento e se ne va, alla visita dopo ritrova la home di chiunque.',
     viaggiatore: 'Alla visita dopo trova in cima l’abbonamento sulla tratta che cercava.',
     marketer: 'Un gruppo costruito su un gesto preciso, l’apertura del dettaglio, e sulla tratta cercata. Si prepara una volta.',
     conversazione: [
-      { chi: 'utente', t: 'Trova chi ha aperto il dettaglio di un abbonamento e non l’ha comprato.' },
+      { chi: 'utente', t: 'Trova chi ha aperto il dettaglio di un abbonamento ed è uscito.' },
       { chi: 'coworker', t: 'Trovato il gruppo, quasi tutto senza login. Preparo la bozza dell’attività?' },
       { chi: 'utente', t: 'Sì: alla visita dopo, in cima, l’abbonamento sulla tratta che cercava.' },
       { chi: 'coworker', t: 'Bozza pronta. La approva il marketing, la pubblica il team Target.' },
@@ -324,14 +328,14 @@ export const CASI: Caso[] = [
       { t: 'L’abbonamento sulla sua tratta', n: 'Bologna → Firenze', match: true },
     ],
     push: '',
-    ponte: 'il pubblico passa a Target, dalla visita successiva',
+    ponte: 'il gruppo nasce in Analytics e passa a Target, come oggi',
     oggiSchermo: { titolo: 'La home di sempre', nota: 'dell’abbonamento aperto ieri non resta traccia' },
     arricchimento: 'il dettaglio aperto e la tratta cercata',
     flusso: [
       { k: 'Le fonti', v: 'trenitalia.com', e: 'apertura del dettaglio «Abbonamento mensile» · ricerca Bologna → Firenze' },
-      { k: 'Customer Journey Analytics', v: 'tiene insieme le visite dello stesso browser su trenitalia.com', e: 'ha aperto il dettaglio, non ha comprato · tratta: Bologna → Firenze' },
-      { k: 'Adobe Target', v: 'riceve il gruppo e sceglie fra le varianti', e: 'alla visita dopo, in cima: l’abbonamento su Bologna → Firenze' },
-      { k: 'E torna indietro', v: 'il risultato si legge in CJA, nello stesso report', e: 'quante visite del gruppo arrivano alla conferma su Le Frecce' },
+      { k: 'Customer Journey Analytics', v: 'dice su quali tratte il dettaglio non porta all’acquisto', e: 'Bologna → Firenze: molte aperture del dettaglio, poche conferme' },
+      { k: 'Adobe Target', v: 'riceve il gruppo da Analytics e sceglie fra le varianti', e: 'alla visita dopo, in cima: l’abbonamento su Bologna → Firenze' },
+      { k: 'E torna indietro', v: 'il risultato si legge in CJA, nello stesso report', e: 'quanti clic verso l’acquisto; dalla fase 1, quante conferme' },
     ],
     schermo: {
       dove: 'trenitalia.com',
@@ -342,15 +346,16 @@ export const CASI: Caso[] = [
         { t: 'Rinnovo', n: 'online' },
       ],
     },
-    fonti: ['tcom', 'frecce'],
+    fonti: ['tcom'],
     passi: [
-      { t: 'Il gruppo: chi ha letto e non ha comprato', dove: 'CJA', skill: 'segmenti in Coworker Chat' },
+      { t: 'Il gruppo: chi ha aperto il dettaglio ed è uscito', dove: 'Target', skill: 'target-audience-composer' },
       { t: 'Che cosa vede: l’abbonamento sulla sua tratta', dove: 'Target', skill: 'target-vec' },
       { t: 'La misura: quanti passano all’acquisto', dove: 'CJA', skill: 'target-activity-verdict' },
     ],
-    kpi: ['Clic verso l’acquisto', 'Visite che arrivano alla conferma', 'Ritorno sulla stessa tratta'],
+    kpi: ['Clic verso l’acquisto', 'Ritorno sulla stessa tratta', 'Conferme del gruppo, dalla fase 1'],
     giudizio: {
-      misura: 'Le visite del gruppo esposto che arrivano alla conferma, contro un gruppo di controllo fisso. Quale abbonamento, solo se la conferma porta anche il prodotto.',
+      misura: 'I clic verso l’acquisto del gruppo esposto, contro un gruppo di controllo fisso.',
+      conAcquisto: 'Le visite del gruppo che arrivano alla conferma. Quale abbonamento, solo se la conferma porta anche il prodotto.',
     },
     origine: 'cliente',
   },

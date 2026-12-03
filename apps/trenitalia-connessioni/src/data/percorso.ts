@@ -64,7 +64,7 @@ export const TAPPE: Tappa[] = [
     sub: 'La collaborazione fra società, in una clean room', solution: 'data-collab' },
 
   { slug: 'trenitalia/percorso', kind: 'Capitolo', attiva: true, label: 'Prossimi passi',
-    sub: 'Due decisioni a dicembre, una alla sesta settimana' },
+    sub: 'Due decisioni per partire, una alla sesta settimana' },
 
   { slug: 'trenitalia/appendice', kind: 'Appendice', attiva: true, label: 'Per il team tecnico',
     sub: 'Dati, ruoli, licenze e sicurezza, fase per fase', solution: 'cja' },
