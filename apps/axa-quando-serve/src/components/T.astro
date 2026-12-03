@@ -1,0 +1,13 @@
+---
+/**
+ * T locale: il T del motore, con `lega` applicato alle due lingue. Così nessuna
+ * parola di servizio resta appesa a fine riga, in nessuna slide, senza legarle
+ * a mano frase per frase (famiglia `S` di audit:wrap), e le code di frase vanno
+ * a capo intere (famiglia `F`, vedi utils/coda.ts).
+ */
+import Core from '@edf/core/blocks/i18n/T.astro';
+import { lega } from '../utils/lega';
+import { coda } from '../utils/coda';
+const { it, en, ...rest } = Astro.props as { it: string; en: string; [k: string]: unknown };
+---
+<Core it={coda(lega(it))} en={coda(en)} {...rest} />

@@ -298,7 +298,7 @@ export const EXPERIENCES: Experience[] = [
     url: `${LIVE}/tim-contenuti-su-scala/`,
     shot: 'shots/tim-contenuti-su-scala.webp',
     accent: '#004691',
-    sections: 4,
+    sections: 6,
     defaultPublished: false,
     tag: {
       en: '4 chapters · IT · scaffold',
@@ -423,7 +423,7 @@ export const EXPERIENCES: Experience[] = [
     url: `${LIVE}/unicredit-coworker-pod/`,
     shot: 'shots/unicredit-coworker-pod.webp',
     accent: '#007a91',
-    sections: 4,
+    sections: 6,
     defaultPublished: false,
     tag: {
       en: '4 chapters · IT · internal draft',
@@ -443,7 +443,7 @@ export const EXPERIENCES: Experience[] = [
     url: `${LIVE}/insalute-assicurato/`,
     shot: 'shots/insalute-assicurato.webp',
     accent: '#4c6aac',
-    sections: 4,
+    sections: 6,
     defaultPublished: false,
     tag: {
       en: '4 chapters · IT · first meeting',
@@ -463,15 +463,15 @@ export const EXPERIENCES: Experience[] = [
     url: `${LIVE}/axa-quando-serve/`,
     shot: 'shots/axa-quando-serve.webp',
     accent: '#00008f',
-    sections: 4,
+    sections: 6,
     defaultPublished: false,
     tag: {
-      en: '4 chapters · IT · draft',
-      it: '4 capitoli · IT · bozza',
+      en: '3 acts · IT · draft',
+      it: '3 atti · IT · bozza',
     },
     desc: {
-      en: 'A year of an insured customer, from the ad to the settled claim: seven moments on a wheel, each with the customer’s side and the insurer’s.',
-      it: 'Un anno di una cliente assicurata, dallo spot al sinistro chiuso: sette momenti su una ruota, ognuno con il lato della cliente e quello dell’assicurazione.',
+      en: 'A customer, her daughter and a dream, in three acts built on the TV campaign: the promise, the test of the claim, the promise kept. It ends with five doors to choose from.',
+      it: 'Una cliente, sua figlia e un sogno, in tre atti costruiti sulla campagna TV: la promessa, la prova del sinistro, la promessa mantenuta. Finisce con cinque porte da scegliere.',
     },
   },
 ];

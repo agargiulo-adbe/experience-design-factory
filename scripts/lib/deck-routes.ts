@@ -264,11 +264,13 @@ export const ROUTE_SETS: Record<string, Rotta[]> = {
     { name: 'confronto', route: '/experience-design-factory/insalute-assicurato/confronto/' },
   ],
   'axa-quando-serve': [
-    { name: 'home',     route: '/experience-design-factory/axa-quando-serve/' },
+    { name: 'home', route: '/experience-design-factory/axa-quando-serve/' },
     { name: 'apertura', route: '/experience-design-factory/axa-quando-serve/apertura/' },
-    { name: 'elena',    route: '/experience-design-factory/axa-quando-serve/elena/' },
-    { name: 'momenti',  route: '/experience-design-factory/axa-quando-serve/momenti/' },
-    { name: 'chiusura', route: '/experience-design-factory/axa-quando-serve/chiusura/' },
+    { name: 'elena', route: '/experience-design-factory/axa-quando-serve/elena/' },
+    { name: 'promessa', route: '/experience-design-factory/axa-quando-serve/promessa/' },
+    { name: 'prova', route: '/experience-design-factory/axa-quando-serve/prova/' },
+    { name: 'mantenuta', route: '/experience-design-factory/axa-quando-serve/mantenuta/' },
+    { name: 'porte', route: '/experience-design-factory/axa-quando-serve/porte/' },
   ],
 };
 

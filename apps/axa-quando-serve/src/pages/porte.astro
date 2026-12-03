@@ -1,26 +1,36 @@
 ---
+/**
+ * Capitolo 06 — Dove andare a fondo. IL FINALE CHE FA SCEGLIERE.
+ *
+ * La storia serve a posizionare Adobe e a capire dove interessa di più alla
+ * direzione Customer e Comunicazione (allineamento del 3 dic 2026: che cosa le
+ * interessa non lo sappiamo). Un finale «grazie, domande?» lascerebbe un consenso
+ * generico — che è come si sono fermate le gare del partner. Qui cinque porte,
+ * una per area, ognuna riapre il suo momento; la porta che sceglie diventa il
+ * tema della mezza giornata di lavoro.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
 import Slide from '@edf/core/blocks/immersive/Slide.astro';
-import T from '@edf/core/blocks/i18n/T.astro';
+import T from '../components/T.astro';
+import CoBrand from '../components/CoBrand.astro';
 import { href } from '@edf/core/utils/url.js';
 import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
-import CoBrand from '../components/CoBrand.astro';
-import Ruota from '../components/Ruota.astro';
+import { PORTE } from '../data/momenti';
 import { EXPERIENCE_TYPES } from '@edf/core/data/experienceTypes';
 import { SITE } from '../data/site';
+
 const type = EXPERIENCE_TYPES[SITE.type];
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const SLUG = 'chiusura';
+const SLUG = 'porte';
 const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
 const base = import.meta.env.BASE_URL;
+const b = base.replace(/\/?$/, '/');
 const currentPath = Astro.url.pathname;
 
-/* La proposta: la stessa che il partner ha in mente da mesi (allineamento del
-   16 nov 2026), e l'unica uscita che vale la riunione. Tre ancore, niente prosa. */
 const proposta = [
-  { k: { it: 'Un vostro percorso', en: 'One of your journeys' }, t: { it: 'Un caso reale, scelto da voi', en: 'A real case, chosen by you' } },
+  { k: { it: 'La porta scelta', en: 'The chosen door' }, t: { it: 'Un tema solo, il vostro', en: 'One theme, yours' } },
   { k: { it: 'I vostri team', en: 'Your teams' }, t: { it: 'Chi lo gestisce oggi, al tavolo', en: 'Who runs it today, at the table' } },
   { k: { it: 'Tre ipotesi', en: 'Three hypotheses' }, t: { it: 'Da provare sui vostri dati', en: 'To test on your data' } },
 ];
@@ -32,21 +42,28 @@ const proposta = [
 
   <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
 
-    <Slide id="slide-giro" bg="inverse" align="left">
-      <div slot="backdrop" class="ex-bg-night"></div>
-      <div class="ax-giro" data-reveal>
-        <div class="ax-giro-t">
-          <T as="h2" class="ax-giro-h" it="Quello che si impara dal sinistro di Elena cambia la campagna dopo" en="What is learned from Elena’s claim changes the next campaign" />
-          <T as="p" class="ax-giro-l" it="Il giro non finisce con la liquidazione: ricomincia, meglio di prima." en="The loop does not end at settlement: it goes back to the start, and comes back better." data-reveal data-reveal-delay="0.12" />
-        </div>
-        <div class="ax-giro-r"><Ruota grande ritorno /></div>
+    <Slide id="slide-porte" bg="primary" align="left">
+      <div slot="backdrop" class="ex-bg-paper"></div>
+      <div class="ax-intro" data-reveal>
+        <T as="h2" class="ax-intro-t ax-intro-t--riga" it="Da quale porta volete cominciare?" en="Which door would you like to start with?" />
+        <ul class="ax-porte" data-reveal data-reveal-delay="0.12">
+          {PORTE.map((p) => (
+            <li>
+              <a class="ax-porta" href={b + p.href}>
+                <T as="span" class="ax-porta-k" it={p.it} en={p.en} />
+                <T as="span" class="ax-porta-q" it={p.q.it} en={p.q.en} />
+                <span class="ax-porta-p">{p.prodotti}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </Slide>
 
     <Slide id="slide-proposta" bg="primary" align="left">
       <div slot="backdrop" class="ex-bg-paper"></div>
       <div class="ax-intro" data-reveal>
-        <T as="h2" class="ax-intro-t" it="Mezza giornata insieme, su un caso vostro, prima di parlare di piattaforme" en="Half a day together, on one of your cases, before talking about platforms" />
+        <T as="h2" class="ax-intro-t" it="Mezza giornata insieme, sulla porta che scegliete" en="Half a day together, on the door you choose" />
         <ol class="ax-tre" data-reveal data-reveal-delay="0.12">
           {proposta.map((x, i) => (
             <li class="ax-tre-i">
@@ -59,9 +76,7 @@ const proposta = [
       </div>
     </Slide>
 
-    <!-- ── Firma (ultima slide del percorso: lockup grande + una riga + ritorno).
-         Slide a sé per contratto co-brand; fallisce il check SOFT `i` di proposito
-         (il lockup è un SVG, il parser non lo conta): non si aggiusta rimpicciolendo. -->
+    <!-- Firma: slide a sé per contratto co-brand; fallisce il SOFT `i` di proposito. -->
     <Slide id="slide-signature" bg="inverse" align="center">
       <div slot="backdrop" class="ex-bg-night"></div>
       <CoBrand variant="hero" data-reveal />
@@ -74,5 +89,6 @@ const proposta = [
       />
       <a href={href(base, '/')} class="edf-sig-cta" data-reveal data-reveal-delay="0.18"><span data-lang-it>Torna all’inizio →</span><span data-lang-en>Back to the start →</span></a>
     </Slide>
+
   </DeckContainer>
 </BaseLayout>

@@ -1,0 +1,30 @@
+---
+/**
+ * I due lati dello stesso momento: in alto Elena, sotto «In AXA», con il
+ * prodotto Adobe in testo (l'icona di prodotto non si usa: Brand Center l'ha
+ * ritirata). La banda AXA entra con la freccia: chi presenta racconta prima la
+ * scena, poi il dietro. Si usa nelle slide dove la figura sta accanto.
+ */
+import T from './T.astro';
+import logo from '../assets/brand/axa.svg?raw';
+import type { Momento } from '../data/momenti';
+interface Props { m: Momento; titolo?: 'h2' | 'h3' }
+const { m } = Astro.props;
+---
+<div class="ax-lati">
+  <header class="ax-mom-testa">
+    <span class="ax-chip">{m.n}<span class="ax-chip-d">/07</span></span>
+    <T as="span" class="ax-mom-quando" it={m.quando.it} en={m.quando.en} />
+  </header>
+  <section class="ax-banda" data-lato="elena">
+    <p class="ax-chi"><span class="ax-avatar" aria-hidden="true">E</span><span>Elena</span></p>
+    <T as="h2" class="ax-banda-t" it={m.elena.it} en={m.elena.en} />
+  </section>
+  <section class="ax-banda" data-lato="axa" data-substep data-side="in">
+    <div class="ax-chi-riga">
+      <p class="ax-chi"><span class="ax-chi-logo" aria-hidden="true" set:html={logo}></span><T as="span" it="In AXA, nello stesso momento" en="Inside AXA, at the same moment" /></p>
+      <p class="ax-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>{m.prodotto}</strong></p>
+    </div>
+    <T as="h3" class="ax-banda-t ax-banda-t--axa" it={m.axa.it} en={m.axa.en} />
+  </section>
+</div>

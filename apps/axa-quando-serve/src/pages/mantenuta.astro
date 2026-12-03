@@ -1,0 +1,83 @@
+---
+/**
+ * Atto III — La promessa mantenuta. Il sinistro chiuso bene diventa fiducia,
+ * la fiducia fa crescere il piano per Marta: il giro si chiude per una ragione.
+ *   · il momento 07 con la catena della misura (dallo spot alla liquidazione);
+ *   · la ruota intera, con l'arco di ritorno acceso.
+ * Nessun numero di risultato: la catena mostra che cosa si misura, non quanto
+ * (un numero che sembra misurato o ha una fonte o non si scrive).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
+import Slide from '@edf/core/blocks/immersive/Slide.astro';
+import T from '../components/T.astro';
+import Atto from '../components/Atto.astro';
+import Lati from '../components/Lati.astro';
+import Ruota from '../components/Ruota.astro';
+import { href } from '@edf/core/utils/url.js';
+import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
+import { MOMENTI, ATTI } from '../data/momenti';
+
+const SLUG = 'mantenuta';
+const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+const m7 = MOMENTI.find((m) => m.n === '07')!;
+const A = ATTI.mantenuta;
+
+const catena = [
+  { it: 'Spot', en: 'Ad' },
+  { it: 'Risposta AI', en: 'AI answer' },
+  { it: 'Annuncio', en: 'Ad variant' },
+  { it: 'Piano aperto', en: 'Plan opened' },
+  { it: 'Sinistro', en: 'Claim' },
+  { it: 'Liquidazione', en: 'Settlement' },
+  { it: 'Piano cresciuto', en: 'Plan grown' },
+];
+---
+<BaseLayout title={ch.title.it}>
+  <div class="fixed top-0 left-0 right-0 z-50">
+    <Navigation currentPath={currentPath} base={base} />
+  </div>
+
+  <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
+
+    <Slide id="slide-atto" bg="inverse" align="left">
+      <div slot="backdrop" class="ex-bg-night"></div>
+      <Atto n={A.n} it={A.it} en={A.en} fraseIt="Un sinistro chiuso bene non chiude la storia. La fa crescere." fraseEn="A claim closed well does not end the story: it makes it grow." />
+    </Slide>
+
+    <Slide id="slide-m-07" bg="primary" align="left">
+      <div slot="backdrop" class="ex-bg-paper"></div>
+      <div class="ax-mom" data-reveal>
+        <Lati m={m7} />
+        <div class="ax-fig ax-catena">
+          <ol class="ax-catena-l">
+            {catena.map((c, i) => (
+              <li data-fine={i === catena.length - 1 ? '' : undefined}><T as="span" it={c.it} en={c.en} /></li>
+            ))}
+          </ol>
+          <div class="ax-catena-pro">
+            <p class="ax-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>Customer Journey Analytics</strong></p>
+            <T as="p" class="ax-catena-d" it="Il percorso intero, canali e telefono compresi" en="The whole journey, channels and phone included" />
+            <p class="ax-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>Marketing Campaign Analytics</strong></p>
+            <T as="p" class="ax-catena-d" it="Quanto ha contato lo spot, e dove investire il prossimo" en="How much the ad counted, and where to invest next" />
+          </div>
+        </div>
+      </div>
+    </Slide>
+
+    <Slide id="slide-giro" bg="inverse" align="left">
+      <div slot="backdrop" class="ex-bg-night"></div>
+      <div class="ax-giro" data-reveal>
+        <div class="ax-giro-t">
+          <T as="h2" class="ax-giro-h" it="La promessa si fa nello spot e si mantiene nel sinistro" en="The promise is made in the ad and kept in the claim" />
+          <T as="p" class="ax-giro-l" it="Quello che si impara dal sinistro di Elena cambia la campagna dopo." en="What is learned from Elena’s claim changes the next campaign." data-reveal data-reveal-delay="0.12" />
+        </div>
+        <div class="ax-giro-r"><Ruota grande ritorno /></div>
+      </div>
+    </Slide>
+
+  </DeckContainer>
+</BaseLayout>

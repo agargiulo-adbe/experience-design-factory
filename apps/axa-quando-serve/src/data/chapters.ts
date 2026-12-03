@@ -15,9 +15,11 @@ export interface Chapter {
 
 export const CHAPTERS: Chapter[] = [
   { slug: 'apertura', num: '01', title: { it: 'Perché una storia', en: 'Why a story' } },
-  { slug: 'elena', num: '02', title: { it: 'Elena, e il suo anno', en: 'Elena, and her year' } },
-  { slug: 'momenti', num: '03', title: { it: 'Sette momenti', en: 'Seven moments' } },
-  { slug: 'chiusura', num: '04', title: { it: 'Il giro si chiude', en: 'The loop closes' } },
+  { slug: 'elena', num: '02', title: { it: 'Elena e Marta', en: 'Elena and Marta' } },
+  { slug: 'promessa', num: '03', title: { it: 'La promessa', en: 'The promise' } },
+  { slug: 'prova', num: '04', title: { it: 'La prova', en: 'The test' } },
+  { slug: 'mantenuta', num: '05', title: { it: 'La promessa mantenuta', en: 'The promise kept' } },
+  { slug: 'porte', num: '06', title: { it: 'Dove andare a fondo', en: 'Where to go deeper' } },
 ];
 
 export function chapterIndex(slug: string): number {

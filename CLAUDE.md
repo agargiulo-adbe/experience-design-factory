@@ -58,17 +58,21 @@ Experiences today (tipo tra parentesi, vedi Tassonomia):
   `#slide-problemi` hanno regole proprie nella pelle copiata: non riusarli. Spenta sullo showcase.
 
 - **Quando serve** — AXA Italia [Storia] (IT, `apps/axa-quando-serve`, 3 dic 2026, **bozza**): per la
-  direzione Customer e Comunicazione e le Service Operations, un'ora il 20 gen 2027. Un anno di una
-  cliente già assicurata (Elena) su una **ruota** di sette momenti — dallo spot al sinistro con il
-  carro attrezzi, passando dal contact center — ognuno con il lato della cliente e il lato
-  «In AXA, nello stesso momento», più il prodotto Adobe. Idea della ruota ripresa da
-  `intesa-esperienza-cliente`, disegnata da capo (`src/components/Ruota.astro`, fonte unica
-  `src/data/momenti.ts`). Design system **letto** da axa.it (blu `#00008f` di sistema e marchio, rosso
-  `#ff1721` solo come segno, Source Sans 3 vero + Source Serif 4 al posto di Publico), marchio **SVG
-  ufficiale**. Il dossier gated è chiaro (bianco + blu) e usa i token facoltativi `--dw-em`,
-  `--dw-em-style`, `--dw-stat-min` aggiunti al motore. ⚠️ La storia non dice che manca la
-  personalizzazione (sul sito c'è Medallia), né che l'AI nel contact center è nuova (premiata). Mancano
-  immagini, mockup e panel. Spenta sullo showcase.
+  direzione Customer e Comunicazione (chi deve uscire convinta) e le Service Operations, un'ora il
+  20 gen 2027. **Tre atti costruiti sulla campagna TV del cliente**, citata a voce e mai proiettata:
+  la promessa (lo spot accende il sogno della figlia, si apre un piano di risparmio), la prova (il
+  sinistro sulla strada del corso di cucina: cinque minuti su due corsie, poi gli avvisi e l'offerta
+  trattenuta), la promessa mantenuta (la fiducia fa crescere il piano). Finale a **cinque porte**: il
+  cliente sceglie da dove andare a fondo, ed è la scoperta che l'incontro deve fare. Ogni momento ha
+  una composizione diversa (chat, varianti, scheda, corsie, telefono, catena della misura): la prima
+  stesura, sette slide uguali, era una sequenza e non una storia. Il `T` locale applica `lega` e
+  `coda` (`src/utils/`) a ogni stringa: le famiglie `S` e `F` di audit:wrap si risolvono una volta,
+  non frase per frase. Design system **letto** da axa.it (blu `#00008f`, rosso `#ff1721` solo come
+  segno, Source Sans 3 vero + Source Serif 4 al posto di Publico), marchio **SVG ufficiale**. Dossier
+  gated chiaro, con i token facoltativi `--dw-em`, `--dw-em-style`, `--dw-stat-min` del motore.
+  ⚠️ Non dice che manca la personalizzazione (c'è Medallia), né che l'AI nel contact center è nuova.
+  Mancano immagini e panel; `audit:ritmo` conta «testo ×16» perché le figure sono HTML, non svg/img.
+  Spenta sullo showcase.
 
 Plus **`apps/aperture-email`** (`/aperture-email/`) — **Aperture**, deck bilingue IT/EN di **ricerca individuale** (osservatorio sul tracciamento nelle email dei brand; fonti citate senza interpretazione, vendor‑neutral, hub‑only: non va in showcase/atelier). Plus **`apps/factory-showcase`** (`/showcase/`) — an internal bilingual **scroll‑site** (NOT a deck) that presents the Factory itself to Adobe leadership/colleagues, the shareable **intake skill** `skills/experience-brief/`, and the **`panel-review` skill** `skills/panel-review/` (global via `~/.claude/skills/panel-review`; repo adapter `.claude/panel-review.md`): blind stakeholder personas + fact-checker + arbiter on any deliverable before handover. Full detail in `docs/HANDOVER.md` §13.
 

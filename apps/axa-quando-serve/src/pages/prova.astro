@@ -1,0 +1,92 @@
+---
+/**
+ * Atto II — La prova. È il cuore per chi guida le Service Operations, e la
+ * ragione per cui la storia esiste: un'assicurazione si giudica quando serve.
+ *   · i quattro minuti fra il guasto e il carro attrezzi, su due corsie
+ *     (Elena / AXA) — una cronologia al minuto, non due bande di testo;
+ *   · i giorni dopo, sul telefono di Elena: gli avvisi arrivano, l'offerta no.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
+import Slide from '@edf/core/blocks/immersive/Slide.astro';
+import T from '../components/T.astro';
+import Atto from '../components/Atto.astro';
+import Lati from '../components/Lati.astro';
+import { href } from '@edf/core/utils/url.js';
+import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
+import { MOMENTI, ATTI } from '../data/momenti';
+
+const SLUG = 'prova';
+const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+const m6 = MOMENTI.find((m) => m.n === '06')!;
+const A = ATTI.prova;
+
+const minuti = [
+  { ora: '8:10', elena: { it: 'L’auto si ferma', en: 'The car stops' }, axa: { it: 'Comincia la denuncia nell’app', en: 'The claim starts in the app' } },
+  { ora: '8:12', elena: { it: 'Esce per una foto e la perde', en: 'Leaves for a photo and loses it' }, axa: { it: 'La denuncia interrotta è un segnale', en: 'The abandoned claim is a signal' }, prodotto: 'Journey Optimizer' },
+  { ora: '8:14', elena: { it: 'Chiama il contact center', en: 'Calls the contact centre' }, axa: { it: 'L’operatrice vede dove si era fermata', en: 'The agent sees where she stopped' }, prodotto: 'Experience Platform' },
+  { ora: '8:15', elena: { it: 'Il carro attrezzi parte', en: 'The tow truck leaves' }, axa: { it: 'Nessuna domanda ripetuta', en: 'No question asked twice' } },
+];
+const avvisi = [
+  { ora: '8:40', it: 'Il carro attrezzi è arrivato', en: 'The tow truck has arrived' },
+  { ora: 'mar', it: 'Perizia fissata per giovedì', en: 'Appraisal set for Thursday' },
+  { ora: 'gio', it: 'Perizia fatta, liquidazione in corso', en: 'Appraisal done, settlement in progress' },
+  { ora: 'lun', it: 'Liquidazione accreditata', en: 'Settlement paid' },
+];
+---
+<BaseLayout title={ch.title.it}>
+  <div class="fixed top-0 left-0 right-0 z-50">
+    <Navigation currentPath={currentPath} base={base} />
+  </div>
+
+  <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
+
+    <Slide id="slide-atto" bg="inverse" align="left">
+      <div slot="backdrop" class="ex-bg-night"></div>
+      <Atto n={A.n} it={A.it} en={A.en} fraseIt="Lunedì mattina, sulla strada per il corso di cucina, l’auto si ferma." fraseEn="Monday morning, on the way to cooking class, the car breaks down." />
+    </Slide>
+
+    <Slide id="slide-minuti" bg="primary" align="left">
+      <div slot="backdrop" class="ex-bg-paper"></div>
+      <div class="ax-minuti" data-reveal>
+        <T as="h2" class="ax-intro-t ax-minuti-t" it="Cinque minuti fra il guasto e il carro attrezzi" en="Five minutes between breakdown and tow truck" />
+        <div class="ax-corsie">
+          <div class="ax-corsia-k"><span class="ax-avatar" aria-hidden="true">E</span>Elena</div>
+          <div class="ax-corsia-k ax-corsia-k--axa"><T as="span" it="In AXA" en="Inside AXA" /></div>
+          {minuti.map((x) => (
+            <div class="ax-minuto" data-substep data-side="in">
+              <span class="ax-minuto-ora">{x.ora}</span>
+              <T as="p" class="ax-minuto-e" it={x.elena.it} en={x.elena.en} />
+              <T as="p" class="ax-minuto-a" it={x.axa.it} en={x.axa.en} />
+              {x.prodotto && <p class="ax-pro ax-pro--mini"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>{x.prodotto}</strong></p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Slide>
+
+    <Slide id="slide-m-06" bg="primary" align="left">
+      <div slot="backdrop" class="ex-bg-paper"></div>
+      <div class="ax-mom" data-reveal>
+        <Lati m={m6} />
+        <div class="ax-fig ax-tel" aria-label="Esempio di notifiche sul telefono">
+          {avvisi.map((a) => (
+            <div class="ax-notif">
+              <span class="ax-notif-o">{a.ora}</span>
+              <T as="p" it={a.it} en={a.en} />
+            </div>
+          ))}
+          <div class="ax-notif ax-notif--no">
+            <T as="span" class="ax-notif-o" it="trattenuta" en="held back" />
+            <T as="p" it="Offerta polizza casa: tornerà a sinistro chiuso" en="Home insurance offer: back once the claim is closed" />
+          </div>
+          <T as="p" class="ax-fig-nota" it="Esempio costruito per la storia" en="Example built for the story" />
+        </div>
+      </div>
+    </Slide>
+
+  </DeckContainer>
+</BaseLayout>

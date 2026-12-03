@@ -4,7 +4,10 @@ import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
 import Slide from '@edf/core/blocks/immersive/Slide.astro';
 import CoBrand from '../components/CoBrand.astro';
-import T from '@edf/core/blocks/i18n/T.astro';
+import T from '../components/T.astro';
+// La domanda del tipo (experienceTypes.ts) resta senza legature: in un titolo
+// grande le parole legate allungano la coda invece di proteggerla.
+import TCore from '@edf/core/blocks/i18n/T.astro';
 import { href } from '@edf/core/utils/url.js';
 import { EXPERIENCE_TYPES } from '@edf/core/data/experienceTypes';
 import { SITE } from '../data/site';
@@ -55,17 +58,17 @@ const n = CHAPTERS.length;
       <div slot="backdrop" class="ex-bg-paper"></div>
       <div class="ex-percorso">
         <T as="p" class="slide-eyebrow" it="Il percorso" en="The path" data-reveal />
-        <T as="h2" class="ex-percorso-title" it={`«${type.question.it}»`} en={`“${type.question.en}”`} data-reveal data-reveal-delay="0.08" />
+        <TCore as="h2" class="ex-percorso-title" it={`«${type.question.it}»`} en={`“${type.question.en}”`} data-reveal data-reveal-delay="0.08" />
         <T
           as="p"
           class="ex-percorso-lead"
-          it="Quattro passi: perché una storia, chi è Elena, sette momenti del suo anno, e che cosa ne resta."
-          en="Four steps: why a story, who Elena is, seven moments of her year, and what remains."
+          it="Una vostra cliente, sua figlia, un sogno: tre atti, dalla promessa alla prova."
+          en="One of your customers, her daughter, a dream: three acts, from the promise to the test."
           data-reveal data-reveal-delay="0.15"
         />
         <!-- Blocchi di uguale misura in una griglia bilanciata (auto-rows-fr + h-full):
              le colonne sono calcolate dal generatore sul numero di capitoli. -->
-        <div class="ex-journey grid grid-cols-4 auto-rows-fr gap-3" data-reveal data-reveal-delay="0.22">
+        <div class="ex-journey grid grid-cols-3 auto-rows-fr gap-3" data-reveal data-reveal-delay="0.22">
           {CHAPTERS.map((c) => (
             <a href={href(base, '/' + c.slug)} class="ex-journey-card h-full">
               <p class="ex-journey-num">{c.num}</p>

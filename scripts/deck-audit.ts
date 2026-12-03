@@ -160,7 +160,8 @@ function measureSlide(opts: { slideId: string; W: number; H: number; inset: numb
   // numeral like "tre quarti" / "75%") is a display element, not prose, and is
   // deliberately top-anchored; exclude it (as short numerals were already excluded).
   const topGuard = 0.18 * H;
-  const a = big.filter((t) => !t.el.closest('[data-display]'))
+  // `.ex-frase` è la coda in linea di un paragrafo già misurato per intero: non è prosa a sé.
+  const a = big.filter((t) => !t.el.closest('[data-display]') && !t.el.closest('.ex-frase'))
     .map((t) => ({ ...t, cy: t.r.top + t.r.height / 2 }))
     .filter((t) => t.cy < bandTop || t.cy > bandBot || t.r.top < topGuard)
     .map((t) => ({ txt: t.txt, top: Math.round(t.r.top), centerY: Math.round(t.cy) }));
@@ -219,7 +220,11 @@ function measureSlide(opts: { slideId: string; W: number; H: number; inset: numb
     }
     return false;
   };
-  const beats = allTextEls.filter((el) => !isCard(el)).map((el) => ({ el, p: el.parentElement, r: el.getBoundingClientRect(), txt: (el.textContent || '').trim().slice(0, 28) }));
+  /* `.ex-frase` è testo IN LINEA dentro un paragrafo (la coda di frase tenuta
+     insieme perché non vada a capo da sola, famiglia `F` di audit:wrap): due code
+     sulla stessa frase stanno su righe consecutive per costruzione e non sono
+     «blocchi impilati». Contarle come tali dava `g` su ogni slide che le usa. */
+  const beats = allTextEls.filter((el) => !isCard(el) && !el.closest('.ex-frase')).map((el) => ({ el, p: el.parentElement, r: el.getBoundingClientRect(), txt: (el.textContent || '').trim().slice(0, 28) }));
   const g: Array<{ a: string; b: string; gap: number }> = [];
   const byParent = new Map<Element, typeof beats>();
   beats.forEach((bt) => { if (bt.p) { const arr = byParent.get(bt.p) || []; arr.push(bt); byParent.set(bt.p, arr); } });

@@ -2,16 +2,16 @@
 /**
  * Capitolo 02 — Elena, e il suo anno.
  *
- * Una slide sola: chi è, e la ruota intera. Elena è inventata ma plausibile,
- * ed è GIÀ cliente: è il caso di quattro milioni di persone, quello in cui
- * l'assicurazione sa molto e lo usa poco. Il nome non è «Chiara» perché è il
- * nome della CEO del gruppo.
+ * Una slide sola: chi è, che cosa vuole, e la ruota intera. Elena è inventata
+ * ma plausibile, ed è GIÀ cliente: il caso di quattro milioni di persone. Il
+ * desiderio che regge la storia è di sua figlia Marta (la scuola di cucina),
+ * acceso dallo spot della campagna. Il nome non è «Chiara»: è quello della CEO.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
 import Slide from '@edf/core/blocks/immersive/Slide.astro';
-import T from '@edf/core/blocks/i18n/T.astro';
+import T from '../components/T.astro';
 import Ruota from '../components/Ruota.astro';
 import { href } from '@edf/core/utils/url.js';
 import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
@@ -23,9 +23,8 @@ const currentPath = Astro.url.pathname;
 
 const chi = [
   { it: '41 anni, Milano', en: '41, Milan' },
-  { it: 'Cliente AXA da sei anni', en: 'AXA customer for six years' },
-  { it: 'Auto e casa, con un agente', en: 'Car and home, through an agent' },
-  { it: 'Una figlia di nove anni', en: 'A nine-year-old daughter' },
+  { it: 'Cliente AXA da sei anni, con un agente', en: 'AXA customer for six years, through an agent' },
+  { it: 'Auto e casa assicurate', en: 'Car and home insured' },
 ];
 ---
 <BaseLayout title={ch.title.it}>
@@ -43,7 +42,10 @@ const chi = [
           <ul class="ax-elena-l">
             {chi.map((c) => (<T as="li" it={c.it} en={c.en} />))}
           </ul>
-          <T as="p" class="ax-elena-lead" it="AXA sa già molto di lei. La storia mostra che cosa cambia se i pezzi si parlano." en="AXA already knows a lot about her. The story is what happens when the pieces talk to each other." data-reveal data-reveal-delay="0.15" />
+          <div class="ax-sogno" data-reveal data-reveal-delay="0.15">
+            <T as="p" class="ax-sogno-k" it="Il sogno" en="The dream" />
+            <T as="p" class="ax-sogno-t" it="Marta, nove anni, vuole fare la chef" en="Marta, nine, wants to be a chef" />
+          </div>
         </div>
         <div class="ax-elena-ruota" data-reveal data-reveal-delay="0.1">
           <Ruota grande />
