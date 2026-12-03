@@ -39,7 +39,8 @@ const base = import.meta.env.BASE_URL;
 const { next, prev } = rotte('trenitalia/casi-duso');
 const currentPath = Astro.url.pathname;
 
-const nomeConfig = (id: string) => CONFIG.find((k) => k.id === id)?.nome ?? id;
+/* Da quando il caso si può fare: è l'unica cosa che l'etichetta deve dire. */
+const QUANDO: Record<string, string> = { a: 'con gli strumenti di oggi', b: 'dalla fase 1', c: 'dalla fase 2, con il login' };
 const serveA = (id: string) => CONFIG.find((k) => k.id === id)?.serveBreve ?? '';
 
 
@@ -71,7 +72,7 @@ const SFONDI: Record<string, string> = {
         <div class="fs-grid"></div>
       </div>
       <CoverHero
-        eyebrow="Capitolo 03 · I casi"
+        eyebrow="I casi"
         numeral="03"
         title="I casi su Target, e quando si fanno"
         lead={lega('Cinque casi di attivazione sul canale digitale diretto, in ordine di fase. I casi di lettura stanno nel capitolo sulla fase 0.')}
@@ -90,7 +91,6 @@ const SFONDI: Record<string, string> = {
         <div class="fs-grid"></div>
       </div>
       <Sfondo slot="backdrop" id="tc-strati" forza="forte" />
-      <p class="fs-panel-tag text-center mb-3" data-reveal>I CASI, FASE PER FASE</p>
       <h2
         class="text-center text-[var(--ink-primary)] mb-5 font-[family-name:var(--font-display)]"
         style="font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em;"
@@ -104,7 +104,6 @@ const SFONDI: Record<string, string> = {
       <p class="fs-panel-src text-center mt-3" data-reveal data-reveal-delay="0.26">
         <span class="cs-leg"><i class="cs-leg-qui"></i>parte da questa fase</span>
         <span class="cs-leg"><i></i>resta valido nelle fasi dopo; la fase 1 lo misura sul venduto</span>
-        <span class="cs-leg">Vendita nuova o spostata? Serve il dato di agenzie e rivenditori, che porta Sales</span>
       </p>
     </Slide>
 
@@ -119,7 +118,7 @@ const SFONDI: Record<string, string> = {
         </div>
         <Sfondo slot="backdrop" id={SFONDI[c.id]} forza="forte" />
         <p class="fs-panel-tag text-center mb-3" data-reveal>
-          {nomeConfig(c.config).toUpperCase()} · CASO {String(i + 1).padStart(2, '0')}
+          Caso {i + 1}, {QUANDO[c.config]}
         </p>
         <h2
           class="text-center text-[var(--ink-primary)] mb-4 font-[family-name:var(--font-display)]"
@@ -156,7 +155,7 @@ const SFONDI: Record<string, string> = {
             mostra una volta, sul primo caso; gli altri stanno in appendice. */}
         <dl class="cs-fascia" data-reveal data-reveal-delay="0.28">
           <div><dt>Serve</dt><dd>{lega(serveA(c.config))}</dd></div>
-          <div><dt>Si misura su</dt><dd>{lega(c.kpi.slice(0, 2).join(' · '))}</dd></div>
+          <div><dt>Si misura su</dt><dd>{lega(c.kpi.slice(0, 2).map((k, n) => (n ? k.charAt(0).toLowerCase() + k.slice(1) : k)).join('; '))}</dd></div>
         </dl>
       </Slide>
 
@@ -169,7 +168,7 @@ const SFONDI: Record<string, string> = {
         </div>
         <Sfondo slot="backdrop" id={SFONDI[c.id]} forza="forte" />
         <p class="fs-panel-tag text-center mb-3" data-reveal>
-          CASO {String(i + 1).padStart(2, '0')} · IL PERCORSO DEL DATO
+          Caso {i + 1}, il percorso del dato
         </p>
         <h2
           class="text-center text-[var(--ink-primary)] mb-5 font-[family-name:var(--font-display)]"
@@ -197,7 +196,6 @@ const SFONDI: Record<string, string> = {
       </div>
       <Sfondo slot="backdrop" id="rl-binari" forza="forte" />
       <div class="w-full max-w-4xl mx-auto text-center flex flex-col items-center gap-7">
-        <p class="fs-panel-tag" data-reveal>DA DOVE SI COMINCIA</p>
         <h2
           class="font-[family-name:var(--font-display)] text-[var(--color-chiaro)]"
           style="font-size: clamp(2rem, 3.8vw, 3.3rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance;"
@@ -206,9 +204,9 @@ const SFONDI: Record<string, string> = {
           I primi due casi non aspettano la fase&nbsp;0.
         </h2>
         <p class="fs-card-body max-w-2xl" style="text-wrap: balance;" data-reveal data-reveal-delay="0.2">
-          {lega('La home per area e la home per chi ha già cercato si provano già oggi, con Analytics e Target. La fase 0 dice su quali tratte conviene. La scelta si conferma con l’analisi su Target in corso; metrica, effetto minimo e durata si fissano prima di partire.')}
+          {lega('La home per area e la home per chi ha già cercato si provano con Analytics e Target. La fase 0 dice su quali tratte conviene. Metrica, effetto minimo e durata si fissano prima di partire. Se una vendita è nuova o spostata lo dice il dato di agenzie e rivenditori, che porta Sales.')}
         </p>
-        <a href={href(base, next)} class="edf-sig-cta" data-reveal data-reveal-delay="0.3">La fase 0, da vicino →</a>
+        <a href={href(base, next)} class="edf-sig-cta" data-reveal data-reveal-delay="0.3">La fase 0, da vicino</a>
       </div>
     </Slide>
 
@@ -225,7 +223,7 @@ const SFONDI: Record<string, string> = {
     color: var(--ink-tertiary);
   }
   .cs-oggi-k {
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0; text-transform: none;
     color: var(--color-rosso-chiaro); margin-right: 0.4rem;
   }
 
@@ -241,8 +239,8 @@ const SFONDI: Record<string, string> = {
   /* Le code di frase sulle righe lunghe: si bilancia, non si lega (26 nov 2026). */
   [data-slide] .cs-caso-lead, [data-slide] .cx-cap { text-wrap: balance; }
   .cx-k {
-    font-size: clamp(0.86rem, 0.92vw, 0.98rem); font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--ink-tertiary);
+    font-size: clamp(0.86rem, 0.92vw, 0.98rem); font-weight: 700; letter-spacing: 0;
+    text-transform: none; color: var(--ink-tertiary);
   }
   .cx-k--con { color: var(--color-rosso-chiaro); }
   .cx-cap { font-size: clamp(1rem, 1.08vw, 1.16rem); line-height: 1.45; color: var(--ink-secondary); }
@@ -253,8 +251,8 @@ const SFONDI: Record<string, string> = {
     border: 1px solid rgba(79, 189, 180, 0.45); background: rgba(0, 102, 102, 0.22);
   }
   .cx-prof-k {
-    font-size: clamp(0.86rem, 0.92vw, 0.98rem); font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--color-verde-chiaro);
+    font-size: clamp(0.86rem, 0.92vw, 0.98rem); font-weight: 700; letter-spacing: 0;
+    text-transform: none; color: var(--color-verde-chiaro);
   }
   .cx-prof { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
   .cx-prof li { display: grid; gap: 0.05rem; }
@@ -296,7 +294,7 @@ const SFONDI: Record<string, string> = {
     display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(0.8rem, 1.6vw, 1.8rem); text-align: left;
   }
   .cs-fascia > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 0.8rem; align-items: baseline; padding-top: 0.7rem; border-top: 1px solid rgba(255, 255, 255, 0.28); }
-  .cs-fascia dt { font-size: clamp(0.86rem, 0.92vw, 0.98rem); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-secondary); }
+  .cs-fascia dt { font-size: clamp(0.86rem, 0.92vw, 0.98rem); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink-secondary); }
   .cs-fascia dd { margin: 0; font-size: clamp(1rem, 1.06vw, 1.14rem); line-height: 1.38; color: var(--ink-primary); text-wrap: pretty; }
   @media (max-width: 900px) { .cs-fascia { grid-template-columns: minmax(0, 1fr); } }
 
@@ -304,7 +302,7 @@ const SFONDI: Record<string, string> = {
   .cs-cfg--on { border-color: rgba(255, 141, 157, 0.6) !important; box-shadow: inset 0.28rem 0 0 var(--color-rosso); }
   [data-slide] .cs-cfg-k {
     margin: 0 0 0.4rem; font-size: clamp(0.8rem, 0.86vw, 0.92rem); font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-rosso-chiaro); text-align: left;
+    letter-spacing: 0; text-transform: none; color: var(--color-rosso-chiaro); text-align: left;
   }
   .cs-cfg-l { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.45rem 0.9rem; }
   .cs-cfg-l dt { font-size: clamp(0.84rem, 0.9vw, 0.95rem); font-weight: 600; color: var(--ink-tertiary); }
@@ -327,7 +325,7 @@ const SFONDI: Record<string, string> = {
   .cs-box--prova { background: rgba(217, 24, 53, 0.12); border-color: rgba(255, 141, 157, 0.28); }
   .cs-box-tag {
     margin: 0 0 0.5rem; font-size: clamp(0.84rem, 0.92vw, 0.96rem); font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    letter-spacing: 0; text-transform: none;
   }
   .cs-box--kpi .cs-box-tag { color: var(--color-verde-chiaro); }
   .cs-box--prova .cs-box-tag { color: var(--color-rosso-chiaro); }
