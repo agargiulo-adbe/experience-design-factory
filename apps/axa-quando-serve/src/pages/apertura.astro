@@ -1,0 +1,62 @@
+---
+/**
+ * Capitolo 01 — Perché una storia.
+ *
+ * Le due slide di introduzione che la nostra Account Director ha chiesto
+ * nell'allineamento del 3 dic 2026: chi siamo in poche parole, e perché
+ * invece di una piattaforma si racconta un anno di una loro cliente.
+ * Chi riceve non ci conosce: niente nomi di prodotto qui, arrivano nella ruota.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
+import Slide from '@edf/core/blocks/immersive/Slide.astro';
+import T from '@edf/core/blocks/i18n/T.astro';
+import { href } from '@edf/core/utils/url.js';
+import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
+
+const SLUG = 'apertura';
+const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+
+const tre = [
+  { k: { it: 'Contenuti', en: 'Content' }, t: { it: 'Da una creatività, ogni variante che serve', en: 'From one creative, every variant you need' } },
+  { k: { it: 'Percorsi', en: 'Journeys' }, t: { it: 'Ogni canale sa che cosa è successo sugli altri', en: 'Every channel knows what happened on the others' } },
+  { k: { it: 'Misura', en: 'Measurement' }, t: { it: 'Che cosa ha funzionato, dallo spot al sinistro', en: 'What worked, from the ad to the claim' } },
+];
+---
+<BaseLayout title={ch.title.it}>
+  <div class="fixed top-0 left-0 right-0 z-50">
+    <Navigation currentPath={currentPath} base={base} />
+  </div>
+
+  <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
+
+    <Slide id="slide-adobe" bg="primary" align="left">
+      <div slot="backdrop" class="ex-bg-paper"></div>
+      <div class="ax-intro" data-reveal>
+        <T as="h2" class="ax-intro-t" it="Lavoriamo con chi ha milioni di clienti, perché parli con ciascuno" en="We work with companies that have millions of customers, so they can speak to each one" />
+        <ol class="ax-tre" data-reveal data-reveal-delay="0.12">
+          {tre.map((x, i) => (
+            <li class="ax-tre-i" data-substep data-side="in">
+              <span class="ax-tre-n" aria-hidden="true">{i + 1}</span>
+              <T as="p" class="ax-tre-k" it={x.k.it} en={x.k.en} />
+              <T as="p" class="ax-tre-t" it={x.t.it} en={x.t.en} />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Slide>
+
+    <Slide id="slide-perche" bg="inverse" align="left">
+      <div slot="backdrop" class="ex-bg-night"></div>
+      <div class="ax-perche" data-reveal>
+        <span class="ax-segno" aria-hidden="true"></span>
+        <T as="h2" class="ax-perche-t" it="Un’assicurazione si giudica quando serve" en="An insurer is judged when it is needed" />
+        <T as="p" class="ax-perche-l" it="Per questo non vi presentiamo una piattaforma: seguiamo un anno di una vostra cliente, dallo spot al sinistro chiuso." en="That is why we are not presenting a platform: we follow a year in the life of one of your customers, from the ad to the settled claim." data-reveal data-reveal-delay="0.12" />
+      </div>
+    </Slide>
+
+  </DeckContainer>
+</BaseLayout>

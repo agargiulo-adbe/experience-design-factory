@@ -454,6 +454,26 @@ export const EXPERIENCES: Experience[] = [
       it: 'Un primo incontro con un gestore di prestazioni sanitarie: chi siamo, due storie di clienti, tre idee da discutere e le domande per conoscerli. Nata per diventare il PowerPoint modificabile del team.',
     },
   },
+  {
+    slug: 'axa-quando-serve',
+    name: 'Quando serve',
+    client: 'AXA Italia',
+    type: 'storia',
+    brandLabel: 'AXA Italia',
+    url: `${LIVE}/axa-quando-serve/`,
+    shot: 'shots/axa-quando-serve.webp',
+    accent: '#00008f',
+    sections: 4,
+    defaultPublished: false,
+    tag: {
+      en: '4 chapters · IT · draft',
+      it: '4 capitoli · IT · bozza',
+    },
+    desc: {
+      en: 'A year of an insured customer, from the ad to the settled claim: seven moments on a wheel, each with the customer’s side and the insurer’s.',
+      it: 'Un anno di una cliente assicurata, dallo spot al sinistro chiuso: sette momenti su una ruota, ognuno con il lato della cliente e quello dell’assicurazione.',
+    },
+  },
 ];
 
 /** Le experience mostrate quando lo stato remoto non è leggibile (fail-closed). */

@@ -22,6 +22,9 @@
 //    --dw-ink --dw-ink-soft --dw-ink-faint --dw-ink-strong
 //    --dw-accent --dw-fill --dw-on-fill --dw-warn --dw-on-warn --dw-alt
 //    --dw-font-display --dw-font-body  (+ misure: --dw-col --dw-gut --dw-bar-h)
+//    facoltativi, con default invariato: --dw-em --dw-em-style (l'enfasi: sui fondi
+//    chiari il colore pieno senza corsivo sembra un link) · --dw-stat-min (larghezza
+//    minima di un numero: più stretta, due per riga anche su telefono)
 //
 //  CONTRATTO DEL CONTENUTO (chiavi di sezione, tutte facoltative tranne `h`):
 //    n h note · timeline[{anno,t}] · stats[{v,l,s}] · people[{name,role,note,li}]
@@ -875,7 +878,7 @@ const SUPABASE_URL = supabaseUrl.replace(/\/$/, '');
     font-size: 0.95rem;
   }
   .dw-note strong { color: var(--_ink-strong); font-weight: 600; }
-  .dw-note em { color: var(--_alt); font-style: normal; }
+  .dw-note em { color: var(--dw-em, var(--_alt)); font-style: var(--dw-em-style, normal); }
 
   /* ── Elenchi ─────────────────────────────────────────────────────────── */
   .dw-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; }
@@ -884,7 +887,7 @@ const SUPABASE_URL = supabaseUrl.replace(/\/$/, '');
   .dw-li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--_accent); }
   .dw-list--tight .dw-li { font-size: 0.93rem; line-height: 1.55; }
   .dw-li strong { color: var(--_ink-strong); font-weight: 600; }
-  .dw-li em { color: var(--_alt); font-style: normal; }
+  .dw-li em { color: var(--dw-em, var(--_alt)); font-style: var(--dw-em-style, normal); }
 
   /* `code`: nei dossier tecnici si citano nomi di variabili, suite e parametri.
      Prima venivano escapati e il lettore vedeva i tag alla lettera. */
@@ -922,7 +925,7 @@ const SUPABASE_URL = supabaseUrl.replace(/\/$/, '');
   /* Due colonne, mai quattro. A quattro ogni colonna scendeva a ~165px e la
    nota andava a capo ogni due parole: sei righe per quindici parole. Il
    numero si legge in un colpo d'occhio solo se la sua riga sta su una riga. */
-  .dw-stats { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); }
+  .dw-stats { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--dw-stat-min, 13.5rem)), 1fr)); }
   .dw-stat { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--_line); border-radius: 10px; padding: 1rem 1.05rem 1.05rem; background: var(--_surface); }
   .dw-stat-v { font-family: var(--_font-display); font-weight: 800; font-size: clamp(1.55rem, 6vw, 2.05rem); line-height: 1.08; letter-spacing: -0.02em; color: var(--_accent); font-variant-numeric: tabular-nums; }
   .dw-stat-l { margin-top: 0.35rem; font-size: 0.9rem; line-height: 1.35; color: var(--_ink-strong); font-weight: 600; }
@@ -945,7 +948,7 @@ const SUPABASE_URL = supabaseUrl.replace(/\/$/, '');
   .dw-row-sub { overflow-wrap: anywhere; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.4; color: var(--_alt); }
   .dw-row-v { min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; line-height: 1.6; color: var(--_ink); }
   .dw-row-v strong { color: var(--_ink-strong); }
-  .dw-row-v em { color: var(--_alt); font-style: normal; }
+  .dw-row-v em { color: var(--dw-em, var(--_alt)); font-style: var(--dw-em-style, normal); }
   @media (max-width: 760px) {
     .dw-row { grid-template-columns: 1fr; gap: 0.35rem; }
     .dw-row-l { border-left: 2px solid var(--_accent); padding-left: 0.6rem; }

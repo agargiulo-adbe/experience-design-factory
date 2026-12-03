@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdminConsole from '@edf/core/blocks/admin/AdminConsole.astro';
+import { href } from '@edf/core/utils/url.js';
+import { SITE } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
+const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
+
+interface SlideEntry { id: string; label: string; }
+interface PageEntry { slug: string; label: string; slides: SlideEntry[]; }
+
+// Ogni slide del deck, pagina per pagina: è ciò che il tab «Capitoli e slide»
+// accende e spegne. Ogni <Slide id> nuova va registrata qui.
+const PAGE_REGISTRY: PageEntry[] = [
+  { slug: 'index', label: 'Quando serve (00)', slides: [
+    { id: 'slide-cover',    label: 'Cover — Quando serve' },
+    { id: 'slide-percorso', label: 'Il percorso — 4 capitoli' },
+  ]},
+  { slug: 'apertura', label: 'Perché una storia (01)', slides: [
+    { id: 'slide-adobe',  label: 'Che cosa fa Adobe, in tre parole' },
+    { id: 'slide-perche', label: 'Un’assicurazione si giudica quando serve' },
+  ]},
+  { slug: 'elena', label: 'Elena, e il suo anno (02)', slides: [
+    { id: 'slide-elena', label: 'Elena e la ruota' },
+  ]},
+  { slug: 'momenti', label: 'Sette momenti (03)', slides: [
+    { id: 'slide-m-01', label: 'Momento 01' },
+    { id: 'slide-m-02', label: 'Momento 02' },
+    { id: 'slide-m-03', label: 'Momento 03' },
+    { id: 'slide-m-04', label: 'Momento 04' },
+    { id: 'slide-m-05', label: 'Momento 05' },
+    { id: 'slide-m-06', label: 'Momento 06' },
+    { id: 'slide-m-07', label: 'Momento 07' },
+  ]},
+  { slug: 'chiusura', label: 'Il giro si chiude (04)', slides: [
+    { id: 'slide-giro',      label: 'Il giro si chiude' },
+    { id: 'slide-proposta',  label: 'La proposta' },
+    { id: 'slide-signature', label: 'Firma' },
+  ]},
+];
+
+interface SolutionEntry {
+  id: string; name: string; shortName: string;
+  pillar: string; description: string; appearsIn: string[];
+}
+
+// Segnaposto: il deck generato non ha slide gated. Sostituire con le soluzioni
+// Adobe che l'experience propone davvero (nomi verificati, vedi memoria
+// adobe-product-naming-2026) e marcare le slide con `data-solution="<id>"`.
+const SOLUTIONS: SolutionEntry[] = [
+  { id: 'piattaforma', name: 'Adobe Experience Cloud — segnaposto', shortName: 'Adobe', pillar: 'piattaforma',
+    description: 'Sostituire con i prodotti Adobe che il deck propone, uno per voce, con il nome per esteso.', appearsIn: ['Scenario', 'La persona', 'I momenti della storia', 'Il motore dietro la storia', 'Risultati'] },
+];
+
+const PILLAR_LABELS: Record<string, string> = { piattaforma: 'Piattaforma' };
+const PILLAR_ORDER = ['piattaforma'];
+const PILLAR_COLORS: Record<string, string> = { piattaforma: '#00008f' };
+
+const solutionGroups = PILLAR_ORDER
+  .map((pillar) => ({ pillar, label: PILLAR_LABELS[pillar], color: PILLAR_COLORS[pillar], solutions: SOLUTIONS.filter((s) => s.pillar === pillar) }))
+  .filter((g) => g.solutions.length > 0);
+
+const allSolutionIds = SOLUTIONS.map((s) => s.id);
+const deckHref = href(base, '/');
+// I dossier interni di questa experience, se ne ha: la console è il posto dove
+// chi presenta trova il deck e il documento che prepara la stanza. Quando nasce
+// un `dossier.astro`, si aggiunge qui — restano gated, il link non li apre.
+const DOSSIERS: { href: string; label?: string }[] = [
+  // { href: href(base, '/dossier'), label: 'Dossier interno' },
+];
+---
+<BaseLayout title={`Console — ${SITE.name} · ${SITE.client}`}>
+  <AdminConsole
+    projectSlug={SITE.slug}
+    projectName={SITE.name}
+    clientLabel={`Adobe × ${SITE.client}`}
+    deckHref={deckHref}
+    dossiers={DOSSIERS}
+    pages={PAGE_REGISTRY}
+    solutionGroups={solutionGroups}
+    allSolutionIds={allSolutionIds}
+    supabaseUrl={SUPABASE_URL}
+    supabaseAnonKey={SUPABASE_ANON_KEY}
+  />
+</BaseLayout>

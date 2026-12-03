@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
+import Slide from '@edf/core/blocks/immersive/Slide.astro';
+import T from '@edf/core/blocks/i18n/T.astro';
+import { href } from '@edf/core/utils/url.js';
+import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
+import CoBrand from '../components/CoBrand.astro';
+import Ruota from '../components/Ruota.astro';
+import { EXPERIENCE_TYPES } from '@edf/core/data/experienceTypes';
+import { SITE } from '../data/site';
+const type = EXPERIENCE_TYPES[SITE.type];
+const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const SLUG = 'chiusura';
+const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+
+/* La proposta: la stessa che il partner ha in mente da mesi (allineamento del
+   16 nov 2026), e l'unica uscita che vale la riunione. Tre ancore, niente prosa. */
+const proposta = [
+  { k: { it: 'Un vostro percorso', en: 'One of your journeys' }, t: { it: 'Un caso reale, scelto da voi', en: 'A real case, chosen by you' } },
+  { k: { it: 'I vostri team', en: 'Your teams' }, t: { it: 'Chi lo gestisce oggi, al tavolo', en: 'Who runs it today, at the table' } },
+  { k: { it: 'Tre ipotesi', en: 'Three hypotheses' }, t: { it: 'Da provare sui vostri dati', en: 'To test on your data' } },
+];
+---
+<BaseLayout title={ch.title.it}>
+  <div class="fixed top-0 left-0 right-0 z-50">
+    <Navigation currentPath={currentPath} base={base} />
+  </div>
+
+  <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
+
+    <Slide id="slide-giro" bg="inverse" align="left">
+      <div slot="backdrop" class="ex-bg-night"></div>
+      <div class="ax-giro" data-reveal>
+        <div class="ax-giro-t">
+          <T as="h2" class="ax-giro-h" it="Quello che si impara dal sinistro di Elena cambia la campagna dopo" en="What is learned from Elena’s claim changes the next campaign" />
+          <T as="p" class="ax-giro-l" it="Il giro non finisce con la liquidazione: ricomincia, meglio di prima." en="The loop does not end at settlement: it goes back to the start, and comes back better." data-reveal data-reveal-delay="0.12" />
+        </div>
+        <div class="ax-giro-r"><Ruota grande ritorno /></div>
+      </div>
+    </Slide>
+
+    <Slide id="slide-proposta" bg="primary" align="left">
+      <div slot="backdrop" class="ex-bg-paper"></div>
+      <div class="ax-intro" data-reveal>
+        <T as="h2" class="ax-intro-t" it="Mezza giornata insieme, su un caso vostro, prima di parlare di piattaforme" en="Half a day together, on one of your cases, before talking about platforms" />
+        <ol class="ax-tre" data-reveal data-reveal-delay="0.12">
+          {proposta.map((x, i) => (
+            <li class="ax-tre-i">
+              <span class="ax-tre-n" aria-hidden="true">{i + 1}</span>
+              <T as="p" class="ax-tre-k" it={x.k.it} en={x.k.en} />
+              <T as="p" class="ax-tre-t" it={x.t.it} en={x.t.en} />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Slide>
+
+    <!-- ── Firma (ultima slide del percorso: lockup grande + una riga + ritorno).
+         Slide a sé per contratto co-brand; fallisce il check SOFT `i` di proposito
+         (il lockup è un SVG, il parser non lo conta): non si aggiusta rimpicciolendo. -->
+    <Slide id="slide-signature" bg="inverse" align="center">
+      <div slot="backdrop" class="ex-bg-night"></div>
+      <CoBrand variant="hero" data-reveal />
+      <T
+        as="p"
+        class="ex-sig-line"
+        it={`${SITE.name}. Il passo dopo: ${lcFirst(type.nextStep.it)}.`}
+        en={`${SITE.name}. The next step: ${lcFirst(type.nextStep.en)}.`}
+        data-reveal data-reveal-delay="0.1"
+      />
+      <a href={href(base, '/')} class="edf-sig-cta" data-reveal data-reveal-delay="0.18"><span data-lang-it>Torna all’inizio →</span><span data-lang-en>Back to the start →</span></a>
+    </Slide>
+  </DeckContainer>
+</BaseLayout>

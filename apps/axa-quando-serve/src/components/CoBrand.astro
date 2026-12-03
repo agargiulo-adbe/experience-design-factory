@@ -1,0 +1,27 @@
+---
+/**
+ * CoBrand (AXA Italia) — wrapper sottile sul componente condiviso.
+ *
+ * Il motore (`@edf/core/blocks/CoBrand.astro`) porta la regola: ordine Adobe ×
+ * Brand non invertibile, firma fissa su ogni slide, lockup grande su prima e
+ * ultima slide. Qui si dichiara solo CHI è il brand.
+ *
+ * MARCHIO UFFICIALE. `src/assets/brand/axa.svg` è il logo che AXA distribuisce
+ * sul proprio dominio (www.axa.it/documents/d/global/logo-svg, scaricato il
+ * 3 dicembre 2026), ripulito dai metadati di Inkscape e dalle trasformazioni,
+ * con la geometria intatta. Non va a `currentColor`: il marchio AXA è un
+ * riquadro blu con il segno rosso, e i suoi tre colori SONO il marchio. Regge
+ * da sé su fondo chiaro e su fondo scuro.
+ */
+import Core from '@edf/core/blocks/CoBrand.astro';
+import logo from '../assets/brand/axa.svg?raw';
+interface Props {
+  variant?: 'chrome' | 'hero';
+  class?: string;
+  [key: string]: unknown;
+}
+const props = Astro.props as Props;
+---
+<Core brand="AXA Italia" {...props}>
+  <span slot="brand" class="axa-brand-mark" set:html={logo} />
+</Core>

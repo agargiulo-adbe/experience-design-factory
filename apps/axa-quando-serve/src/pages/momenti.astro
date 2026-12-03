@@ -1,0 +1,71 @@
+---
+/**
+ * Capitolo 03 — Sette momenti. LE DUE VISTE SULLA STESSA SLIDE.
+ *
+ * In alto Elena, sotto che cosa succede in AXA nello stesso momento: il legame
+ * si vede invece di essere affermato (la lezione della ruota di Intesa, 29 ott
+ * 2026: due capitoli separati costringevano chi guarda a ricollegare da solo,
+ * e in sala nessuno lo fa). La banda AXA entra con la freccia, così chi
+ * presenta racconta prima la scena e poi il dietro.
+ *
+ * A destra la ruota compatta: dice a che punto del giro siamo. Non è una
+ * barra di avanzamento, è l'argomento.
+ *
+ * Il marchio Adobe compare dove c'è un prodotto Adobe, con il nome in testo:
+ * l'icona di prodotto non si usa (Brand Center l'ha ritirata).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
+import Slide from '@edf/core/blocks/immersive/Slide.astro';
+import T from '@edf/core/blocks/i18n/T.astro';
+import Ruota from '../components/Ruota.astro';
+import logo from '../assets/brand/axa.svg?raw';
+import { href } from '@edf/core/utils/url.js';
+import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
+import { MOMENTI, GRUPPI } from '../data/momenti';
+
+const SLUG = 'momenti';
+const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+---
+<BaseLayout title={ch.title.it}>
+  <div class="fixed top-0 left-0 right-0 z-50">
+    <Navigation currentPath={currentPath} base={base} />
+  </div>
+
+  <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
+
+    {MOMENTI.map((m, i) => (
+      <Slide id={`slide-m-${m.n}`} bg="primary" align="left">
+        <div slot="backdrop" class="ex-bg-paper"></div>
+        <div class="ax-mom" data-reveal>
+          <div class="ax-mom-sx">
+            <header class="ax-mom-testa">
+              <T as="span" class="ax-chip" data-gruppo={m.gruppo} it={GRUPPI[m.gruppo].it} en={GRUPPI[m.gruppo].en} />
+              <T as="span" class="ax-mom-quando" it={m.quando.it} en={m.quando.en} />
+            </header>
+
+            <section class="ax-banda" data-lato="elena">
+              <p class="ax-chi"><span class="ax-avatar" aria-hidden="true">E</span><span>Elena</span></p>
+              <T as="h2" class="ax-banda-t" it={m.elena.it} en={m.elena.en} />
+            </section>
+
+            <section class="ax-banda" data-lato="axa" data-substep data-side="in">
+              <div class="ax-chi-riga">
+                <p class="ax-chi"><span class="ax-chi-logo" aria-hidden="true" set:html={logo}></span><T as="span" it="In AXA, nello stesso momento" en="Inside AXA, at the same moment" /></p>
+                <p class="ax-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>{m.prodotto}</strong></p>
+              </div>
+              <T as="h3" class="ax-banda-t ax-banda-t--axa" it={m.axa.it} en={m.axa.en} />
+            </section>
+          </div>
+          <div class="ax-mom-dx">
+            <Ruota attivo={i + 1} />
+          </div>
+        </div>
+      </Slide>
+    ))}
+
+  </DeckContainer>
+</BaseLayout>

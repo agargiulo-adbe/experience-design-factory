@@ -1,0 +1,97 @@
+---
+import SocialMeta from '@edf/core/blocks/SocialMeta.astro';
+/**
+ * Guscio della sola pagina dossier: orfana, gated, fuori dal deck.
+ * Niente Tailwind e niente `global.css` dell'experience: qui serve una
+ * pagina di testo lunga che si legge sul telefono, non un deck.
+ *
+ * TOKEN — letti da `pnpm brand:tokens https://www.axa.it` il 3 dic 2026
+ * (7 fogli, 124 KB). Il sito dichiara le sue custom property e quelle vincono:
+ * `--axa-blue-700: #00008f` è insieme il blu di sistema (25 occorrenze, il più
+ * frequente) e il blu del marchio; `--axa-red-*` è il rosso del segno
+ * diagonale, che qui si usa SOLO per gli avvisi, mai come decoro.
+ *
+ * FONDO CHIARO, e il perché. I dossier precedenti sono scuri perché la loro
+ * experience lo è. Questo si legge in piedi, sul telefono, venti minuti prima
+ * di entrare, con qualunque luce: carta bianca e inchiostro blu reggono meglio
+ * al sole e in stampa, e sono anche la superficie vera di axa.it.
+ *
+ * CONTRASTI su #ffffff, misurati:
+ *   ink #20252c 15,4:1 · soft #434956 9,0:1 · faint #5c6370 6,0:1
+ *   accent #00008f 15,0:1 · alt #234476 9,7:1 · warn #cc0009 5,9:1 (sulle superfici tinte restano sopra 5:1)
+ *
+ * CARATTERI. Il corpo del sito è Source Sans Pro: è distribuibile, quindi si
+ * usa il vero (Source Sans 3 ne è la versione corrente). I titoli di AXA sono
+ * in Publico, che non è distribuibile: la sostituta è Source Serif 4, serif di
+ * transizione della stessa famiglia del corpo, con il taglio Display per le
+ * grandi dimensioni. Non si cambia per gusto.
+ */
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, description = '', noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" />
+    <style is:global>
+      :root {
+        --dw-bg: #ffffff;
+        --dw-tint: rgba(0, 0, 143, 0.05);
+        --dw-surface: #f5f7fb;
+        --dw-surface-2: #eaf0fb;
+        --dw-line: #d9dee7;
+
+        --dw-ink: #20252c;
+        --dw-ink-soft: #434956;
+        --dw-ink-faint: #5c6370;
+        --dw-ink-strong: #00008f;
+
+        --dw-accent: #00008f;
+        --dw-fill: #00008f;
+        --dw-on-fill: #ffffff;
+        --dw-warn: #cc0009;
+        --dw-on-warn: #ffffff;
+        --dw-comp: #cc0009;
+        --dw-on-comp: #ffffff;
+        --dw-alt: #234476;
+
+        /* Sul bianco un'enfasi blu e diritta sembra un link: qui l'enfasi è il
+           corsivo nel colore del testo, e il blu resta ai titoletti in grassetto. */
+        --dw-em: currentColor;
+        --dw-em-style: italic;
+        /* Due numeri per riga anche a 390px: uno per riga erano due schermate. */
+        --dw-stat-min: 9.5rem;
+
+        --dw-font-display: 'Source Serif 4', Georgia, serif;
+        --dw-font-body: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        background: var(--dw-bg);
+        color: var(--dw-ink);
+        font-family: var(--dw-font-body);
+        line-height: 1.6;
+        font-size: 1.0625rem;
+      }
+      img { max-width: 100%; }
+      a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+      ::selection { background: #d6e6ff; color: #00008f; }
+      /* Serve davvero: il gate si nasconde con `hidden`, ma `.dw-state`
+         dichiara `display:flex` e senza questa riga lo batte. */
+      [hidden] { display: none !important; }
+      @media print { body { background: #fff; color: #222; } }
+    </style>
+    <SocialMeta title={title} description={description} site={Astro.site} base={import.meta.env.BASE_URL} />
+  </head>
+  <body><slot /></body>
+</html>

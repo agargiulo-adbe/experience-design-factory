@@ -57,6 +57,19 @@ Experiences today (tipo tra parentesi, vedi Tassonomia):
   git-ignorato in `docs/Ferrovie/`. ⚠️ Gli id `#slide-domanda`, `#slide-idea`,
   `#slide-problemi` hanno regole proprie nella pelle copiata: non riusarli. Spenta sullo showcase.
 
+- **Quando serve** — AXA Italia [Storia] (IT, `apps/axa-quando-serve`, 3 dic 2026, **bozza**): per la
+  direzione Customer e Comunicazione e le Service Operations, un'ora il 20 gen 2027. Un anno di una
+  cliente già assicurata (Elena) su una **ruota** di sette momenti — dallo spot al sinistro con il
+  carro attrezzi, passando dal contact center — ognuno con il lato della cliente e il lato
+  «In AXA, nello stesso momento», più il prodotto Adobe. Idea della ruota ripresa da
+  `intesa-esperienza-cliente`, disegnata da capo (`src/components/Ruota.astro`, fonte unica
+  `src/data/momenti.ts`). Design system **letto** da axa.it (blu `#00008f` di sistema e marchio, rosso
+  `#ff1721` solo come segno, Source Sans 3 vero + Source Serif 4 al posto di Publico), marchio **SVG
+  ufficiale**. Il dossier gated è chiaro (bianco + blu) e usa i token facoltativi `--dw-em`,
+  `--dw-em-style`, `--dw-stat-min` aggiunti al motore. ⚠️ La storia non dice che manca la
+  personalizzazione (sul sito c'è Medallia), né che l'AI nel contact center è nuova (premiata). Mancano
+  immagini, mockup e panel. Spenta sullo showcase.
+
 Plus **`apps/aperture-email`** (`/aperture-email/`) — **Aperture**, deck bilingue IT/EN di **ricerca individuale** (osservatorio sul tracciamento nelle email dei brand; fonti citate senza interpretazione, vendor‑neutral, hub‑only: non va in showcase/atelier). Plus **`apps/factory-showcase`** (`/showcase/`) — an internal bilingual **scroll‑site** (NOT a deck) that presents the Factory itself to Adobe leadership/colleagues, the shareable **intake skill** `skills/experience-brief/`, and the **`panel-review` skill** `skills/panel-review/` (global via `~/.claude/skills/panel-review`; repo adapter `.claude/panel-review.md`): blind stakeholder personas + fact-checker + arbiter on any deliverable before handover. Full detail in `docs/HANDOVER.md` §13.
 
 Only public Adobe capabilities / demo material — **no reserved client IP**, and **no

@@ -1,0 +1,144 @@
+---
+/**
+ * Ruota — l'anno di Elena come giro che si chiude.
+ *
+ * Perché un cerchio e non una linea: una linea racconta una vendita, comincia e
+ * finisce. Qui il punto è che il giro torna all'inizio, e torna meglio: quello
+ * che si impara dal sinistro di Elena cambia la campagna dopo. Per questo
+ * l'arco fra il settimo momento e il primo è marcato `data-ritorno` e porta
+ * l'accento anche a giro spento. (Stessa idea della ruota di Intesa, disegnata
+ * da capo nella pelle AXA.)
+ *
+ * NIENTE TESTO NELL'SVG: l'anello e i nodi sono geometria, le etichette sono
+ * HTML posizionato in percentuale. Un testo dentro un disegno non cresce con la
+ * radice e su una parete di sala sparisce.
+ *
+ *   compatta  solo l'anello e i numeri; al centro il momento acceso.
+ *   grande    l'anello con le sette fermate scritte intorno.
+ */
+import { MOMENTI } from '../data/momenti';
+import T from '@edf/core/blocks/i18n/T.astro';
+
+interface Props {
+  /** 1–7 = la fermata accesa; 0 = nessuna. */
+  attivo?: number;
+  grande?: boolean;
+  /** Accende l'arco di ritorno (la chiusura). */
+  ritorno?: boolean;
+  class?: string;
+}
+const { attivo = 0, grande = false, ritorno = false, class: cls } = Astro.props;
+
+const N = MOMENTI.length;
+/* La ruota grande sta in un riquadro ORIZZONTALE (150×100): l'anello al centro e
+   le etichette laterali nei due margini. In un quadrato le etichette di destra
+   sbordavano dal riquadro (check `c` di audit:deck, 3 dic 2026). */
+const VW = grande ? 150 : 100;
+const CX = VW / 2;
+const R = grande ? 34 : 40;            // raggio dei nodi, in unità di altezza
+const RL = grande ? 45 : 0;            // raggio delle etichette
+const ang = (i: number) => (-90 + (i * 360) / N) * (Math.PI / 180);
+const pt = (i: number, r: number) => ({ x: CX + r * Math.cos(ang(i)), y: 50 + r * Math.sin(ang(i)) });
+const px = (x: number) => (x / VW) * 100;
+
+/* Gli archi fra un nodo e il successivo. */
+const archi = MOMENTI.map((_, i) => {
+  const a = pt(i, R), b = pt((i + 1) % N, R);
+  return { d: `M ${a.x} ${a.y} A ${R} ${R} 0 0 1 ${b.x} ${b.y}`, ritorno: i === N - 1 };
+});
+const att = MOMENTI[attivo - 1];
+---
+<div class:list={['ru', grande ? 'ru--grande' : 'ru--compatta', cls]} data-attivo={attivo} data-ritorno={ritorno ? '' : undefined} data-display>
+  <svg class="ru-svg" viewBox={`0 0 ${VW} 100`} aria-hidden="true">
+    {archi.map((a) => (
+      <path d={a.d} class="ru-arco" data-ritorno={a.ritorno ? '' : undefined} />
+    ))}
+    {MOMENTI.map((m, i) => {
+      const p = pt(i, R);
+      return <circle cx={p.x} cy={p.y} r={grande ? 3.4 : 4.6} class="ru-nodo" data-on={attivo === i + 1 ? '' : undefined} data-fatto={attivo > i + 1 ? '' : undefined} />;
+    })}
+  </svg>
+
+  {MOMENTI.map((m, i) => {
+    const p = pt(i, R);
+    return (
+      <span class="ru-num" style={`left:${px(p.x)}%;top:${p.y}%`} data-on={attivo === i + 1 ? '' : undefined} aria-hidden="true">{Number(m.n)}</span>
+    );
+  })}
+
+  {grande && MOMENTI.map((m, i) => {
+    const p = pt(i, RL);
+    const lato = p.x > CX + 8 ? 'dx' : p.x < CX - 8 ? 'sx' : 'c';
+    return (
+      <div class="ru-eti" data-lato={lato} style={`left:${px(p.x)}%;top:${p.y}%`}>
+        <T as="span" class="ru-eti-t" it={m.short.it} en={m.short.en} />
+        <T as="span" class="ru-eti-c" it={m.canale.it} en={m.canale.en} />
+      </div>
+    );
+  })}
+
+  {!grande && att && (
+    <div class="ru-centro">
+      <span class="ru-centro-n">{att.n}<span class="ru-centro-d">/07</span></span>
+      <T as="span" class="ru-centro-t" it={att.short.it} en={att.short.en} />
+    </div>
+  )}
+  {grande && (
+    <div class="ru-centro ru-centro--persona">
+      <span class="ru-elena" aria-hidden="true">E</span>
+      <T as="span" class="ru-centro-t" it="Un anno di Elena" en="A year of Elena’s" />
+    </div>
+  )}
+</div>
+
+<style>
+  .ru { position: relative; aspect-ratio: 1; width: 100%; container-type: inline-size; }
+  .ru--grande { aspect-ratio: 1.5; }
+  .ru-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ru-arco { fill: none; stroke: var(--line-default); stroke-width: 0.9; stroke-linecap: round; }
+  .ru-arco[data-ritorno] { stroke: var(--color-accent); stroke-width: 1.3; stroke-dasharray: 2.2 1.6; }
+  .ru[data-ritorno] .ru-arco[data-ritorno] { stroke: var(--color-axa-red); stroke-width: 1.8; stroke-dasharray: none; }
+  .ru-nodo { fill: var(--surface-primary); stroke: var(--color-accent); stroke-width: 0.9; }
+  .ru-nodo[data-fatto] { fill: var(--color-grey-200); }
+  .ru-nodo[data-on] { fill: var(--color-accent); stroke: var(--color-axa-red); stroke-width: 1.2; }
+
+  .ru-num {
+    position: absolute; transform: translate(-50%, -50%);
+    font-family: var(--font-body); font-weight: 700; line-height: 1;
+    font-size: clamp(0.8rem, 3.6cqi, 1.6rem); color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .ru--grande .ru-num { font-size: clamp(0.75rem, 1.8cqi, 1.2rem); }
+  .ru-num[data-on] { color: #ffffff; }
+
+  .ru-eti {
+    position: absolute; width: 22%; display: flex; flex-direction: column; gap: 0.1em;
+    transform: translate(-50%, -50%); text-align: center;
+  }
+  .ru-eti[data-lato='dx'] { transform: translate(-12%, -50%); text-align: left; }
+  .ru-eti[data-lato='sx'] { transform: translate(-88%, -50%); text-align: right; }
+  .ru-eti-t { font-family: var(--font-display); font-weight: 700; font-size: clamp(0.95rem, 2.3cqi, 1.75rem); line-height: 1.1; color: var(--ink-primary); }
+  .ru-eti-c { font-size: clamp(0.8rem, 1.6cqi, 1.2rem); color: var(--ink-note); }
+
+  .ru-centro {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 0.3em; padding: 0 22%;
+  }
+  .ru-centro-n { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 17cqi, 6.5rem); line-height: 1; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+  .ru-centro-d { font-size: 0.38em; color: var(--ink-note); margin-left: 0.08em; }
+  .ru-centro-t { font-size: clamp(0.9rem, 5cqi, 1.9rem); font-weight: 600; color: var(--ink-primary); line-height: 1.15; }
+  .ru-elena {
+    width: 22cqi; height: 22cqi; border-radius: 50%; display: grid; place-items: center;
+    background: var(--color-accent); color: #fff; font-family: var(--font-display); font-weight: 700;
+    font-size: 11cqi; line-height: 1;
+  }
+  .ru-centro--persona .ru-elena { width: 14cqi; height: 14cqi; font-size: 7cqi; }
+  .ru-centro--persona .ru-centro-t { font-size: clamp(0.9rem, 2.2cqi, 1.5rem); }
+
+  /* Su fondo scuro la ruota riprende gli inchiostri chiari. */
+  :global(.ex-on-dark) .ru-arco, :global([data-slide].bg-\[var\(--surface-inverse\)\]) .ru-arco { stroke: rgba(170, 182, 255, 0.35); }
+  :global(.ex-on-dark) .ru-nodo, :global([data-slide].bg-\[var\(--surface-inverse\)\]) .ru-nodo { fill: var(--color-night); stroke: var(--color-accent-soft); }
+  :global(.ex-on-dark) .ru-num, :global([data-slide].bg-\[var\(--surface-inverse\)\]) .ru-num { color: var(--color-accent-soft); }
+  :global(.ex-on-dark) .ru-eti-t, :global([data-slide].bg-\[var\(--surface-inverse\)\]) .ru-eti-t,
+  :global(.ex-on-dark) .ru-centro-t, :global([data-slide].bg-\[var\(--surface-inverse\)\]) .ru-centro-t { color: #fff; }
+</style>

@@ -1,0 +1,55 @@
+---
+/**
+ * Capitolo 02 — Elena, e il suo anno.
+ *
+ * Una slide sola: chi è, e la ruota intera. Elena è inventata ma plausibile,
+ * ed è GIÀ cliente: è il caso di quattro milioni di persone, quello in cui
+ * l'assicurazione sa molto e lo usa poco. Il nome non è «Chiara» perché è il
+ * nome della CEO del gruppo.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
+import Slide from '@edf/core/blocks/immersive/Slide.astro';
+import T from '@edf/core/blocks/i18n/T.astro';
+import Ruota from '../components/Ruota.astro';
+import { href } from '@edf/core/utils/url.js';
+import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
+
+const SLUG = 'elena';
+const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
+const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+
+const chi = [
+  { it: '41 anni, Milano', en: '41, Milan' },
+  { it: 'Cliente AXA da sei anni', en: 'AXA customer for six years' },
+  { it: 'Auto e casa, con un agente', en: 'Car and home, through an agent' },
+  { it: 'Una figlia di nove anni', en: 'A nine-year-old daughter' },
+];
+---
+<BaseLayout title={ch.title.it}>
+  <div class="fixed top-0 left-0 right-0 z-50">
+    <Navigation currentPath={currentPath} base={base} />
+  </div>
+
+  <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
+
+    <Slide id="slide-elena" bg="primary" align="left">
+      <div slot="backdrop" class="ex-bg-paper"></div>
+      <div class="ax-elena" data-reveal>
+        <div class="ax-elena-chi">
+          <h2 class="ax-elena-n">Elena</h2>
+          <ul class="ax-elena-l">
+            {chi.map((c) => (<T as="li" it={c.it} en={c.en} />))}
+          </ul>
+          <T as="p" class="ax-elena-lead" it="AXA sa già molto di lei. La storia mostra che cosa cambia se i pezzi si parlano." en="AXA already knows a lot about her. The story is what happens when the pieces talk to each other." data-reveal data-reveal-delay="0.15" />
+        </div>
+        <div class="ax-elena-ruota" data-reveal data-reveal-delay="0.1">
+          <Ruota grande />
+        </div>
+      </div>
+    </Slide>
+
+  </DeckContainer>
+</BaseLayout>

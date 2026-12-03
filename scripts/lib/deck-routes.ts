@@ -263,6 +263,13 @@ export const ROUTE_SETS: Record<string, Rotta[]> = {
     { name: 'idee',      route: '/experience-design-factory/insalute-assicurato/idee/' },
     { name: 'confronto', route: '/experience-design-factory/insalute-assicurato/confronto/' },
   ],
+  'axa-quando-serve': [
+    { name: 'home',     route: '/experience-design-factory/axa-quando-serve/' },
+    { name: 'apertura', route: '/experience-design-factory/axa-quando-serve/apertura/' },
+    { name: 'elena',    route: '/experience-design-factory/axa-quando-serve/elena/' },
+    { name: 'momenti',  route: '/experience-design-factory/axa-quando-serve/momenti/' },
+    { name: 'chiusura', route: '/experience-design-factory/axa-quando-serve/chiusura/' },
+  ],
 };
 
 /** Il nome dell'app ricavato dalla cartella da cui si lancia il comando. */
@@ -289,4 +296,5 @@ export const CWD_ALIAS: Record<string, string> = {
   'trenitalia-ciascuno-conta': 'trenitalia-ciascuno-conta',
   'unicredit-coworker-pod': 'unicredit-coworker-pod',
   'insalute-assicurato': 'insalute-assicurato',
+  'axa-quando-serve': 'axa-quando-serve',
 };
