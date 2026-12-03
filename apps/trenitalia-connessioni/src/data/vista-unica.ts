@@ -62,7 +62,7 @@ export const TEMPI = [
 /* ── Prima di accendere, e prima di proseguire ───────────────────────── */
 /* Dal panel del 26 nov 2026. La licenza si dice per quello che è (CJA non è nel
    contratto di oggi, e parte con un periodo iniziale senza costo — «sei mesi» fino al 3 dic 2026, tolto perché manca l’approvazione scritta; la destinazione
-   Target chiede Real-Time CDP, e serve solo dalla fase 1. Decisioni dell'owner del
+   Target chiede Real-Time CDP, e dal 3 dic 2026 serve solo dalla fase 2: nella fase 1 i gruppi restano quelli di Analytics. Decisioni dell'owner del
    27 nov 2026: Journey Optimizer nel Gruppo è di FS News, il pacchetto CJA non è un
    tema del cliente). Il DPO vede già la fase 0, perché il
    connettore porta righe di visita con identificativi pseudonimi. E la fase 1 si
@@ -70,7 +70,7 @@ export const TEMPI = [
 export const PRIMA = [
   { k: 'A contratto',
     v: ['Customer Journey Analytics, che oggi non è nel vostro contratto: la licenza parte con un periodo iniziale senza costo.',
-        'La fase 1 ha due tempi: la conferma legata si misura in CJA senza licenze nuove; i pubblici verso Target chiedono una licenza di Real-Time CDP.'] },
+        'La fase 1 non chiede licenze nuove: chiede un rilascio sui due siti. Real-Time CDP serve dalla fase 2, per portare i gruppi di clienti a Target.'] },
   { k: 'Al DPO e a FS Technology',
     v: ['I campi che entrano e quelli esclusi, la conservazione, la regione dell’istanza, la finalità di consenso.',
         'La connessione, gli accessi e la sicurezza, che autorizza FS Technology.',
