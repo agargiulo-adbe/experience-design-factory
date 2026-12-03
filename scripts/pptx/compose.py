@@ -1170,9 +1170,230 @@ def salva(uscita, *, pdf=True):
                     str(uscita.parent), str(uscita)], capture_output=True)
     f = uscita.with_suffix(".pdf")
     guai = fascia_del_piede(f)
+    # Le slide ereditate con `innesta()` sono di Adobe e non si ricompongono:
+    # il controllo vale per quelle composte qui.
+    ereditate = {i for i, el in enumerate(prs.slides._sldIdLst, 1)
+                 if el.get(qn("r:id")) in EREDITATE}
+    guai = [(k, w) for k, w in guai if k not in ereditate]
     if guai:
         righe = "\n".join(f"  slide {k:02d} · " + " ".join(w[:12]) for k, w in guai)
         raise SystemExit("testo nella fascia del piè di pagina — si taglia la copia, "
                          "non si rimpicciolisce il tipo:\n" + righe)
     print(f"piè di pagina: libero su tutte le pagine · PDF rifatto ({f.name})")
     return uscita
+
+
+# --------------------------------------------------------------------------
+# innesta — una slide di un ALTRO deck Adobe, copiata così com'è
+# --------------------------------------------------------------------------
+# PERCHÉ ESISTE. Le slide ufficiali di Field Readiness non stanno sul template
+# vuoto da 166 layout: hanno master loro (il deck clienti di Coworker ne ha 4,
+# con 128 layout). `extract.py` le isola ma non le porta in un altro file, e
+# ricomporle a mano vuol dire ridisegnare materiale approvato. Qui si copia
+# l'albero delle forme, si rifanno le relazioni (immagini, hdphoto, link
+# esterni) con rId nuovi e si portano le note del relatore. Il 3 dic 2026, su un
+# deck di primo incontro per un partner: 15 slide ufficiali innestate sul deck composto.
+#
+# Due condizioni, controllate prima di usarla:
+#   · stessa palette e stessi caratteri di tema (accent1..6, Adobe Clean): i
+#     colori di schema si risolvono sul tema di DESTINAZIONE;
+#   · lo sfondo deve stare nella slide (immagini o <p:bg>), non nel layout
+#     sorgente: il layout di destinazione si sceglie per nome, e il suo sfondo
+#     sostituisce quello di partenza.
+# Le animazioni (<p:timing>) non si copiano: la slide esce statica.
+EREDITATE = set()   # rId delle slide innestate: `salva` le esclude dal controllo del piede
+
+
+def innesta(src_slide, layout_nome="Title Only", *, note=True, provenienza=None,
+            con_layout=False, controlla_piede=False):
+    import copy
+    import io
+    from pptx.opc.package import Part
+    layout = next((L for L in LAYOUTS if L.name.strip() == layout_nome), None)
+    if layout is None:
+        raise SystemExit(f"innesta(): nel template non c'è il layout «{layout_nome}»")
+    nuova = prs.slides.add_slide(layout)
+    albero = nuova.shapes._spTree
+    for sh in list(nuova.shapes):
+        albero.remove(sh._element)
+    mappa = {}
+    for rid, rel in src_slide.part.rels.items():
+        tipo = rel.reltype
+        if tipo.endswith("/slideLayout") or tipo.endswith("/notesSlide"):
+            continue
+        if rel.is_external:
+            mappa[rid] = nuova.part.relate_to(rel.target_ref, tipo, is_external=True)
+        elif tipo.endswith("/image") and rel.target_part.partname.ext.lower() in (
+                "png", "jpg", "jpeg", "gif", "bmp", "tif", "tiff"):
+            # le raster si deduplicano per hash; SVG, EMF e WDP passano dal ramo generico
+            _, mappa[rid] = nuova.part.get_or_add_image_part(io.BytesIO(rel.target_part.blob))
+        else:
+            tp = rel.target_part
+            nome = prs.part.package.next_partname(
+                str(tp.partname).rsplit("/", 1)[0] + "/innesto%d." + tp.partname.ext)
+            parte = Part.load(nome, tp.content_type, prs.part.package, tp.blob)
+            mappa[rid] = nuova.part.relate_to(parte, tipo)
+    if con_layout:
+        # Sfondo e forme del LAYOUT di partenza (la copertina ufficiale ha il
+        # rosso e l'immagine 3D nel layout, non nella slide): si portano nella
+        # slide, sotto il resto, con id nuovi perché non collidano.
+        lay = src_slide.slide_layout
+        for rid, rel in lay.part.rels.items():
+            tipo = rel.reltype
+            if rel.is_external or not (tipo.endswith("/image") or tipo.endswith("/hdphoto")):
+                continue
+            tp = rel.target_part
+            nome = prs.part.package.next_partname(
+                str(tp.partname).rsplit("/", 1)[0] + "/innesto%d." + tp.partname.ext)
+            mappa["L" + rid] = nuova.part.relate_to(Part.load(nome, tp.content_type, prs.part.package, tp.blob), tipo)
+        lbg = lay._element.find(qn("p:cSld")).find(qn("p:bg"))
+        if lbg is not None and src_slide._element.find(qn("p:cSld")).find(qn("p:bg")) is None:
+            nb = copy.deepcopy(lbg)
+            for el in nb.iter():
+                for a in (qn("r:embed"), qn("r:link"), qn("r:id")):
+                    if el.get(a):
+                        el.set(a, "L" + el.get(a))
+            nuova._element.find(qn("p:cSld")).insert(0, nb)
+        pos, nid = 2, 9000
+        for sh in lay.shapes:
+            if sh.is_placeholder:
+                continue
+            el = copy.deepcopy(sh._element)
+            for c in el.iter(qn("p:cNvPr")):
+                c.set("id", str(nid)); nid += 1
+            for x in el.iter():
+                for a in (qn("r:embed"), qn("r:link"), qn("r:id")):
+                    if x.get(a):
+                        x.set(a, "L" + x.get(a))
+            albero.insert(pos, el); pos += 1
+    for el in src_slide.shapes._spTree:
+        if el.tag in (qn("p:nvGrpSpPr"), qn("p:grpSpPr")):
+            continue
+        albero.append(copy.deepcopy(el))
+    sfondo = src_slide._element.find(qn("p:cSld")).find(qn("p:bg"))
+    if sfondo is not None:
+        nuova._element.find(qn("p:cSld")).insert(0, copy.deepcopy(sfondo))
+    attributi = [qn("r:embed"), qn("r:link"), qn("r:id"), qn("r:pict")]
+    for el in nuova._element.iter():
+        for a in attributi:
+            v = el.get(a)
+            if v in mappa:
+                el.set(a, mappa[v])
+    if note and src_slide.has_notes_slide:
+        testo = src_slide.notes_slide.notes_text_frame.text.strip()
+        righe = [testo] if testo else []
+        if provenienza:
+            righe.append(provenienza)
+        if righe:
+            ns = nuova.notes_slide
+            tf = ns.notes_text_frame
+            if tf is None:
+                # il master delle note del template non ha il segnaposto del
+                # corpo: lo si aggiunge a mano, e PowerPoint lo mostra come note
+                from pptx.oxml import parse_xml
+                from pptx.oxml.ns import nsdecls
+                ns.shapes._spTree.append(parse_xml(
+                    f'<p:sp {nsdecls("p", "a")}><p:nvSpPr><p:cNvPr id="90" name="Notes 1"/>'
+                    '<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/>'
+                    '</p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p/>'
+                    '</p:txBody></p:sp>'))
+                tf = ns.notes_text_frame
+            tf.text = "\n\n".join(righe)
+    if not note and provenienza:
+        _nota(nuova, provenienza)
+    if not controlla_piede:
+        EREDITATE.add(prs.slides._sldIdLst[-1].get(qn("r:id")))
+    return nuova
+
+
+def _nota(slide, testo):
+    ns = slide.notes_slide
+    tf = ns.notes_text_frame
+    if tf is None:
+        from pptx.oxml import parse_xml
+        from pptx.oxml.ns import nsdecls
+        ns.shapes._spTree.append(parse_xml(
+            f'<p:sp {nsdecls("p", "a")}><p:nvSpPr><p:cNvPr id="90" name="Notes 1"/>'
+            '<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/>'
+            '</p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p/>'
+            '</p:txBody></p:sp>'))
+        tf = ns.notes_text_frame
+    tf.text = testo
+
+
+def forme(contenitore):
+    """Tutte le forme, dentro i gruppi compresi."""
+    for sh in contenitore.shapes:
+        yield sh
+        if sh.shape_type == 6:
+            yield from forme(sh)
+
+
+def trova(slide, inizio):
+    """La forma il cui testo comincia con `inizio` (a capo morbidi letti come spazi).
+    Nelle slide ereditate i nomi si ripetono («Content Placeholder 2» quattro
+    volte): il testo è l'unico indirizzo stabile."""
+    norm = lambda t: " ".join(t.replace("\x0b", " ").split())
+    trovate = [sh for sh in forme(slide) if sh.has_text_frame
+               and norm(sh.text_frame.text).startswith(norm(inizio))]
+    if len(trovate) != 1:
+        raise SystemExit(f"trova(): {len(trovate)} forme cominciano con «{inizio}»")
+    return trovate[0]
+
+
+def riscrivi(slide, inizio, righe):
+    """Sostituisce il testo di una forma ereditata conservando il formato.
+    `righe` è una lista di paragrafi; dentro un paragrafo «\\v» è un a capo
+    morbido. Il paragrafo i prende il formato del paragrafo i originale (o
+    dell'ultimo); il pezzo j dopo un a capo prende quello del run j. I link
+    dell'originale non si copiano: puntavano al testo che non c'è più."""
+    import copy
+    if isinstance(righe, str):
+        righe = [righe]
+    sh = trova(slide, inizio)
+    body = sh.text_frame._txBody
+    modelli = []
+    for p in body.findall(qn("a:p")):
+        ppr = p.find(qn("a:pPr"))
+        rprs = [r.find(qn("a:rPr")) for r in p.findall(qn("a:r")) if (r.findtext(qn("a:t")) or "").strip()]
+        modelli.append((ppr, rprs or [None]))
+    for p in body.findall(qn("a:p")):
+        body.remove(p)
+
+    def pulito(rpr):
+        if rpr is None:
+            return None
+        r = copy.deepcopy(rpr)
+        for h in r.findall(qn("a:hlinkClick")):
+            r.remove(h)
+        return r
+
+    for i, riga in enumerate(righe):
+        ppr, rprs = modelli[min(i, len(modelli) - 1)]
+        p = etree.SubElement(body, qn("a:p"))
+        if ppr is not None:
+            p.append(copy.deepcopy(ppr))
+        for j, pezzo in enumerate(riga.split("\v")):
+            rpr = pulito(rprs[min(j, len(rprs) - 1)])
+            if j:
+                br = etree.SubElement(p, qn("a:br"))
+                if rpr is not None:
+                    br.append(copy.deepcopy(rpr))
+            r = etree.SubElement(p, qn("a:r"))
+            if rpr is not None:
+                r.append(rpr)
+            etree.SubElement(r, qn("a:t")).text = pezzo
+    return sh
+
+
+def ordina(sequenza):
+    """Riordina le slide: `sequenza` è la lista delle posizioni attuali (1-based)
+    nell'ordine voluto. Serve quando si innesta in coda e si vuole intercalare."""
+    lst = prs.slides._sldIdLst
+    els = list(lst)
+    if sorted(sequenza) != list(range(1, len(els) + 1)):
+        raise SystemExit(f"ordina(): servono tutte le {len(els)} posizioni, una volta sola")
+    for el in els:
+        lst.remove(el)
+    for n in sequenza:
+        lst.append(els[n - 1])
