@@ -77,22 +77,28 @@ const tabella = [
 /* Le tre aree della figura: la base, che è la fase 0, e le due strade. Nessuna
    cifra: quante visite stanno in ogni area lo dice la fase 0. */
 const aree: [Area, Area, Area] = [
-  { id: 'base', nome: 'Tutte le visite', sotto: 'la fase 0, subito',
-    sa: 'Quante ricerche diventano acquisti, per giorno e per tratta.',
-    serve: 'Il via libera sui dati. Nessuno sviluppo sui siti.' },
+  { id: 'base', nome: 'Tutte le visite', sotto: 'la fase 0',
+    sa: 'Quante ricerche diventano acquisti, tratta per tratta.' },
   { id: 'a', nome: 'Visite legate fra i due siti', sotto: 'clienti non riconosciuti',
-    sa: 'Quale ricerca ha portato all’acquisto, senza un nome.',
-    serve: 'Una chiave condivisa fra i due sistemi. Real-\u2060Time\u00a0Activation, per riproporre l’offerta a chi non ha comprato.' },
+    sa: 'Quale ricerca ha portato all’acquisto, senza un nome.' },
   { id: 'b', nome: 'Clienti con il login', sotto: 'clienti riconosciuti',
-    sa: 'Chi è il cliente, con il suo status fedeltà.',
-    serve: 'Il login fra i due portali e il CRM. Real-\u2060Time\u00a0Activation, per la proposta al singolo cliente.' },
+    sa: 'Chi è il cliente, con il suo status fedeltà.' },
 ];
 
-/* Legare ricerca e acquisto: la via breve e il percorso intero, per differenza. */
-const verifica = [
-  { k: 'La via breve', v: 'Lega la ricerca alla sola pagina di conferma, con Analytics e Target di oggi. La sta valutando FS\u00a0Technology. Dice chi ha comprato, non che cosa è successo in mezzo.' },
-  { k: 'Il percorso intero', v: 'La chiave accompagna la visita lungo l’acquisto e si legge nella vista unica. Si vede dove ci si ferma, per i passaggi che Le Frecce già traccia.' },
-  { k: 'Che cosa serve', v: 'Una chiave condivisa fra i due sistemi. Come trasportarla si definisce con FS\u00a0Technology e con chi sviluppa i due siti. Chi entra diretto su Le Frecce resta fuori.' },
+/* I casi, strada per strada. Vengono dal capitolo dei casi, che il taglio corto
+   spegne: qui restano i titoli, e che cosa serve per accenderli. I primi due della
+   prima colonna si provano già con Analytics e Target; la fase 0 dice su quali
+   tratte conviene. L'app resta fuori: come è tracciata è da verificare. */
+const casi = [
+  { area: 'base', nome: 'Da subito', sotto: 'la fase 0 e gli strumenti di oggi',
+    voci: ['Dove si perde la vendita, tratta per tratta', 'La home con le tratte più cercate dall’area', 'La home che riconosce chi ha già cercato'],
+    serve: 'Il via libera sui dati' },
+  { area: 'a', nome: 'Clienti non riconosciuti', sotto: 'visite legate fra i due siti',
+    voci: ['L’offerta riproposta a chi ha cercato e non ha comprato', 'I test misurati sul venduto'],
+    serve: 'Una chiave condivisa e Real-\u2060Time\u00a0Activation' },
+  { area: 'b', nome: 'Clienti riconosciuti', sotto: 'con il login',
+    voci: ['Lo status fedeltà riconosciuto al ritorno', 'L’upgrade proposto al cliente giusto'],
+    serve: 'Il login, il CRM e Real-\u2060Time\u00a0Activation' },
 ];
 ---
 <BaseLayout
@@ -162,7 +168,7 @@ const verifica = [
       </h2>
       <div class="w-full" data-reveal data-reveal-delay="0.16">
         <DiagCerchi
-          aree={aree.map((x) => ({ ...x, sa: lega(x.sa), serve: lega(x.serve) })) as [Area, Area, Area]}
+          aree={aree.map((x) => ({ ...x, sa: lega(x.sa) })) as [Area, Area, Area]}
           insieme="con un nome, e legata"
           nota={lega('Le aree non sono in scala: le misura la fase 0.')} />
       </div>
@@ -194,35 +200,58 @@ const verifica = [
     </Slide>
     )}
 
-    <!-- ── La fase 1, in concreto ────────────────────────────────────── -->
+    <!-- ── I casi, strada per strada ─────────────────────────────────── -->
+    <Slide id="slide-casi" bg="primary" align="center" data-solution="cja">
+      <div slot="backdrop" class="absolute inset-0">
+        <div class="fs-bg"></div>
+        <div class="fs-grid"></div>
+      </div>
+      <Sfondo slot="backdrop" id="tc-strati" forza="media" />
+      <h2 class="text-center text-[var(--ink-primary)] mb-8 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
+        Ogni strada accende casi&nbsp;diversi.
+      </h2>
+      <div class="cv-casi" data-stagger>
+        {casi.map((c) => (
+          <section class="cv-caso" data-area={c.area}>
+            <h3 class="cv-caso-n">{c.nome}<span>{c.sotto}</span></h3>
+            <ul>{c.voci.map((v) => <li>{lega(v)}</li>)}</ul>
+            <p class="cv-caso-s"><b>Serve</b> {c.serve}</p>
+          </section>
+        ))}
+      </div>
+    </Slide>
+
+    <!-- ── Un punto d'arrivo, o tutto il percorso ─────────────────────── -->
+    {/* Per differenza, e senza dire come: la via breve la porta FS Technology. */}
     <Slide id="slide-verifica" bg="secondary" align="center" data-solution="cja">
       <div slot="backdrop" class="absolute inset-0">
         <div class="fs-bg-soft"></div>
         <div class="fs-grid"></div>
       </div>
       <Sfondo slot="backdrop" id="tc-quiete" forza="media" />
-      <h2 class="text-center text-[var(--ink-primary)] mb-7 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
-        Legare ricerca e acquisto: la via breve e il percorso&nbsp;intero.
+      <h2 class="text-center text-[var(--ink-primary)] mb-9 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
+        Legare i due siti: solo l’arrivo, o tutto il&nbsp;percorso.
       </h2>
-      {/* Il ponte fra i due siti: tratteggiato, perché è quello che si verifica. */}
-      <div class="cv-ponte" data-reveal data-reveal-delay="0.18" aria-hidden="true">
-        <span class="cv-ponte-s"><small>la ricerca</small>trenitalia.com</span>
-        <span class="cv-ponte-l">
-          <svg viewBox="0 0 200 8" preserveAspectRatio="none"><line x1="0" y1="4" x2="200" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/></svg>
-          <em>una chiave condivisa</em>
-        </span>
-        <span class="cv-ponte-s"><small>l’acquisto</small>Le Frecce</span>
+      <div class="cv-vie" role="img" data-reveal data-reveal-delay="0.18"
+           aria-label="Due modi di legare ricerca e acquisto. Solo l’arrivo: si sa chi ha comprato. Tutto il percorso: si vede anche dove ci si ferma.">
+        <div class="cv-via" aria-hidden="true">
+          <p class="cv-via-n">Solo l’arrivo</p>
+          <div class="cv-via-t"><i></i><span class="cv-via-l cv-via-l--vuota"></span><i></i></div>
+          <p class="cv-via-e">Si sa chi ha comprato.</p>
+        </div>
+        <div class="cv-via cv-via--intera" aria-hidden="true">
+          <p class="cv-via-n">Tutto il percorso</p>
+          <div class="cv-via-t"><i></i><span class="cv-via-l"></span><i class="cv-via-m"></i><span class="cv-via-l"></span><i class="cv-via-m"></i><span class="cv-via-l"></span><i class="cv-via-m"></i><span class="cv-via-l"></span><i></i></div>
+          <p class="cv-via-e">Si vede anche dove ci si ferma.</p>
+        </div>
+        <div class="cv-via cv-via--capi" aria-hidden="true">
+          <span></span>
+          <div class="cv-via-capi"><span>la ricerca, su trenitalia.com</span><span>l’acquisto, su Le Frecce</span></div>
+          <span></span>
+        </div>
       </div>
-      <div class="w-full max-w-6xl mx-auto grid md:grid-cols-3 gap-5" data-stagger>
-        {verifica.map((c) => (
-          <div class="fs-card text-left h-full">
-            <p class="fs-card-title mb-2" style="font-size: 1.15rem;">{c.k}</p>
-            <p class="fs-card-body">{lega(c.v)}</p>
-          </div>
-        ))}
-      </div>
-      <p class="fs-panel-src text-center mt-6" data-reveal data-reveal-delay="0.3">
-        {lega('Le due vie non si escludono. Su trenitalia.com l’intervento è contenuto; quello su Le Frecce si stima con chi lo sviluppa.')}
+      <p class="fs-panel-src text-center mt-8" data-reveal data-reveal-delay="0.3">
+        {lega('In tutti e due i casi serve una chiave condivisa fra i due sistemi: il come si definisce con FS\u00a0Technology. Quanto si vede in mezzo dipende da ciò che Le\u00a0Frecce già traccia.')}
       </p>
     </Slide>
 
@@ -312,5 +341,36 @@ const verifica = [
   .cv-ponte-l { display: grid; justify-items: center; gap: 0.35rem; color: var(--color-verde-chiaro); }
   .cv-ponte-l svg { width: 100%; height: 8px; }
   .cv-ponte-l em { font-style: normal; font-size: clamp(0.95rem, 1vw, 1.06rem); font-weight: 600; color: var(--color-verde-chiaro); }
+/* ── I casi, strada per strada: tre colonne sullo stesso colore dei cerchi ── */
+  .cv-casi { width: 100%; max-width: 80rem; margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 3rem); text-align: left; }
+  .cv-caso { --area: var(--color-verde-chiaro); display: flex; flex-direction: column; padding-top: clamp(1rem, 2.4vh, 1.5rem); border-top: 2.5px solid var(--area); }
+  .cv-caso[data-area='base'] { --area: var(--color-rosso-chiaro); }
+  .cv-caso-n { margin: 0 0 clamp(0.8rem, 2vh, 1.3rem); display: grid; gap: 0.2rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.6vw, 1.7rem); line-height: 1.15; color: var(--ink-primary); }
+  .cv-caso-n span { font-family: var(--font-body); font-weight: 500; font-size: clamp(1rem, 1.05vw, 1.15rem); color: var(--area); }
+  .cv-caso ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+  .cv-caso li { padding: clamp(0.65rem, 1.7vh, 1rem) 0; border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); font-size: clamp(1.08rem, 1.25vw, 1.36rem); line-height: 1.3; color: var(--ink-primary); text-wrap: balance; }
+  [data-slide] .cv-casi p.cv-caso-s { margin: clamp(0.8rem, 2vh, 1.2rem) 0 0; max-width: none; width: 100%; align-self: stretch; text-align: left; text-wrap: balance; padding-top: clamp(0.7rem, 1.8vh, 1rem); border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.4; color: var(--ink-secondary); }
+  .cv-caso-s b { font-weight: 600; color: var(--area); margin-right: 0.35em; }
+  @media (max-width: 900px) { .cv-casi { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ── Solo l'arrivo, o tutto il percorso: due linee, la stessa coppia di capi ── */
+  .cv-vie { width: 100%; max-width: 72rem; margin-inline: auto; display: grid; gap: clamp(1.6rem, 4.5vh, 2.8rem); }
+  .cv-via { --via: color-mix(in srgb, var(--ink-primary) 62%, transparent); display: grid; grid-template-columns: minmax(13.5rem, 0.36fr) minmax(0, 1fr) minmax(12rem, 0.5fr); gap: clamp(1rem, 2vw, 2.2rem); align-items: center; text-align: left; }
+  .cv-via--intera { --via: var(--color-verde-chiaro); }
+  [data-slide] .cv-vie p { margin: 0; max-width: none; text-align: left; }
+  .cv-via-n { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 1.75vw, 1.9rem); line-height: 1.15; color: var(--ink-primary); }
+  .cv-via-e { font-size: clamp(1.1rem, 1.3vw, 1.4rem); line-height: 1.3; color: var(--ink-secondary); }
+  .cv-via--intera .cv-via-e { color: var(--ink-primary); }
+  .cv-via-t { display: flex; align-items: center; }
+  .cv-via-t i { flex: none; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2.5px solid var(--via); background: var(--via); }
+  .cv-via-t i.cv-via-m { width: 0.7rem; height: 0.7rem; background: var(--surface-secondary); }
+  .cv-via-l { flex: 1; height: 0; border-top: 2.5px solid var(--via); }
+  .cv-via-l--vuota { border-top-style: dashed; opacity: 0.55; }
+  .cv-via--capi { margin-top: calc(-1 * clamp(0.9rem, 2.6vh, 1.6rem)); }
+  .cv-via-capi { display: flex; justify-content: space-between; gap: 1rem; font-size: clamp(0.98rem, 1.02vw, 1.1rem); color: var(--ink-secondary); }
+  @media (max-width: 900px) {
+    .cv-via { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .cv-via--capi > span { display: none; }
+  }
   .cv-card--dopo { border: 1.5px solid rgba(79, 189, 180, 0.7) !important; }
 </style>

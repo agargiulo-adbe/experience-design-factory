@@ -47,15 +47,9 @@ const currentPath = Astro.url.pathname;
    «chi fa che cosa» con cinque attori per riga e nessun responsabile, e le
    decisioni vere stavano sepolte nel capitolo sulla fase 0 (27 nov 2026). */
 const decisioni = [
-  { n: '1', cosa: 'Customer Journey Analytics a contratto, con un periodo iniziale senza costo',
-    decide: 'La direzione dei canali digitali, come committente',
-    lavora: 'Adobe prepara la proposta; FS Technology la verifica e gestisce il budget', quando: 'Per partire' },
-  { n: '2', cosa: 'Il via libera a leggere insieme i due Analytics',
-    decide: 'FS Technology, chi amministra Le Frecce e il DPO',
-    lavora: 'Adobe e FS Technology; chi gestisce gli Analytics di Le Frecce (IBM, da confermare)', quando: 'Per partire' },
-  { n: '3', cosa: 'Da quale strada partire: clienti riconosciuti, non riconosciuti, o le due insieme',
-    decide: 'La direzione dei canali digitali',
-    lavora: 'Adobe, FS Technology e chi sviluppa i due siti, per la fattibilità', quando: 'Dopo le prime letture' },
+  { n: '1', cosa: 'Customer Journey Analytics a contratto', decide: 'I canali digitali', quando: 'Per partire' },
+  { n: '2', cosa: 'Il via libera sui dati', decide: 'FS\u00a0Technology, Le\u00a0Frecce e il DPO', quando: 'Per partire' },
+  { n: '3', cosa: 'Da quale strada partire', decide: 'I canali digitali', quando: 'Con le prime letture' },
 ];
 
 /* Dal sì al login: le prime due tappe sono di adesso (rosso), le altre arrivano
@@ -82,8 +76,9 @@ const licenze = [
   { stato: 'Già a contratto', cosa: 'Adobe Analytics e Adobe Target' },
   { stato: 'Si aggiunge', cosa: 'Customer Journey Analytics, con un periodo iniziale senza costo', nuovo: true },
   { stato: 'Con le due strade', cosa: 'Real-\u2060Time\u00a0Activation, per portare a Target i gruppi che nascono dalla vista unica', nuovo: true },
-  { stato: 'Per arrivare prima', cosa: 'CX Enterprise Coworker: accorcia il tempo fra la lettura e il test. L’accesso si definisce a parte' },
-];
+  { stato: 'Per arrivare prima', cosa: 'CX Enterprise Coworker: accorcia il tempo fra la lettura e il test. L’accesso si definisce a parte', lungo: true },
+// Nel taglio corto Coworker non ha una sua slide: la riga resterebbe orfana.
+].filter((l) => !(CORTO && l.lungo));
 
 ---
 <BaseLayout
@@ -131,22 +126,21 @@ const licenze = [
       >
         Due decisioni per partire. La&nbsp;terza arriva con le prime&nbsp;letture.
       </h2>
-      <div class="pc-dec" role="table" aria-label="Le tre decisioni" data-reveal data-reveal-delay="0.16">
+      <div class="pc-dec pc-dec--corta" role="table" aria-label="Le tre decisioni" data-reveal data-reveal-delay="0.16">
         <div class="pc-dec-r pc-dec-t" role="row">
-          <span role="columnheader"></span><span role="columnheader">La decisione</span><span role="columnheader">Chi decide</span><span role="columnheader">Chi lavora</span><span role="columnheader">Quando</span>
+          <span role="columnheader"></span><span role="columnheader">La decisione</span><span role="columnheader">Chi decide</span><span role="columnheader">Quando</span>
         </div>
         {decisioni.map((d) => (
           <div class="pc-dec-r" role="row">
             <span role="cell" class="pc-dec-n">{d.n}</span>
             <span role="cell" class="pc-dec-c">{lega(d.cosa)}</span>
             <span role="cell">{lega(d.decide)}</span>
-            <span role="cell">{lega(d.lavora)}</span>
             <span role="cell" class="pc-dec-q">{d.quando}</span>
           </div>
         ))}
       </div>
       <p class="fs-panel-src text-center mt-5" data-reveal data-reveal-delay="0.3">
-        {lega('L’ordine segue il percorso d’acquisto del Gruppo, con la sua centrale di committenza: da confermare insieme. La fattibilità delle due strade si verifica con FS Technology prima di ogni impegno.')}
+        {lega('La fattibilità delle due strade si verifica con FS\u00a0Technology, prima di ogni impegno.')}
       </p>
     </Slide>
 
@@ -301,6 +295,11 @@ const licenze = [
     font-size: clamp(1.02rem, 1.08vw, 1.16rem); line-height: 1.36; color: var(--ink-primary);
   }
   .pc-dec-r > span { text-wrap: pretty; }
+  /* Dal 4 dic 2026 la tabella ha tre colonne: «chi lavora» è uscito, in sala non serve. */
+  .pc-dec--corta { max-width: 66rem; }
+  .pc-dec--corta .pc-dec-r { grid-template-columns: 2.6rem minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(9rem, 0.7fr); font-size: clamp(1.08rem, 1.25vw, 1.36rem); }
+  .pc-dec--corta .pc-dec-c { font-size: clamp(1.25rem, 1.6vw, 1.7rem); }
+  .pc-dec--corta .pc-dec-t { font-size: clamp(0.98rem, 1.02vw, 1.1rem); }
   .pc-dec-t { background: none; border: none; padding-block: 0 0.1rem; font-size: clamp(0.86rem, 0.92vw, 0.98rem); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink-secondary); }
   .pc-dec-n { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--color-rosso); font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
   .pc-dec-c { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.25vw, 1.36rem); line-height: 1.25; }

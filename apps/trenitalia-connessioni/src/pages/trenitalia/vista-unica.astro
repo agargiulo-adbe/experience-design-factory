@@ -202,13 +202,19 @@ const h2 = 'font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-heig
         Settimane, non mesi, da quando contratto e via libera ci&nbsp;sono.
       </h2>
       <p class="vu-lead text-center fs-card-body max-w-3xl mx-auto mb-7" data-reveal data-reveal-delay="0.14">
-        {lega('Il lavoro sta tutto sul lato dei dati: nessun rilascio su trenitalia.com, su Le Frecce o sull’app.')}
+        {lega('Si lavora solo sui dati: nessun rilascio sui siti o sull’app.')}
       </p>
-      <div class="w-full max-w-6xl mx-auto" data-reveal data-reveal-delay="0.2">
-        <DiagFasi fasi={TEMPI.map((t) => ({ ...t, esito: lega(t.esito) }))} />
-      </div>
+      {/* Quattro fermate sulla stessa linea: la prima, rossa, è quella di adesso. */}
+      <ol class="vu-passi" data-reveal data-reveal-delay="0.2">
+        {TEMPI.map((t, i) => (
+          <li class:list={['vu-passo', i === 0 && 'vu-passo--ora']}>
+            <p class="vu-passo-n">{t.nome}</p>
+            <p class="vu-passo-e">{lega(t.esito)}</p>
+          </li>
+        ))}
+      </ol>
       <p class="fs-panel-src text-center mt-5" data-reveal data-reveal-delay="0.3">
-        La durata di ogni passo si stima con voi e con chi amministra Le&nbsp;Frecce.
+        La durata di ogni passo si stima&nbsp;insieme.
       </p>
       <div class="mt-6 text-center" data-reveal data-reveal-delay="0.38">
         <a href={href(base, next)} class="edf-sig-cta">Le due strade</a>
@@ -221,6 +227,31 @@ const h2 = 'font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-heig
 <style is:global>
   /* I lead vanno in righe pari: senza, la coda della frase resta sola sulla seconda riga. */
   [data-slide] .vu-lead { text-wrap: balance; }
+
+  /* I passi della fase 0: fermate su una linea, senza schede e senza durate. */
+  .vu-passi {
+    list-style: none; margin: 0 auto; padding: 0; width: 100%; max-width: 78rem;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left;
+  }
+  .vu-passo {
+    --passo: var(--color-verde-chiaro);
+    position: relative; padding: clamp(1.3rem, 3vh, 1.9rem) clamp(1rem, 1.6vw, 1.8rem) 0 0;
+    border-top: 2.5px solid var(--passo);
+  }
+  .vu-passo--ora { --passo: var(--color-rosso-chiaro); }
+  .vu-passo::before {
+    content: ''; position: absolute; left: 0; top: -0.62rem;
+    width: 1.05rem; height: 1.05rem; border-radius: 50%;
+    background: var(--surface-primary); border: 2.5px solid var(--passo);
+  }
+  [data-slide] .vu-passi p { margin: 0; max-width: none; text-align: left; }
+  .vu-passo-n { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.65vw, 1.75rem); line-height: 1.15; color: var(--ink-primary); }
+  .vu-passo-e { margin-top: 0.55rem !important; font-size: clamp(1.04rem, 1.15vw, 1.25rem); line-height: 1.38; color: var(--ink-secondary); text-wrap: balance; }
+  @media (max-width: 900px) {
+    .vu-passi { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
+    .vu-passo { border-top: 0; border-left: 2.5px solid var(--passo); padding: 0 0 1.4rem 1.4rem; }
+    .vu-passo::before { left: -0.62rem; top: 0.15rem; }
+  }
   [data-slide] .gf-tratta { text-wrap: balance; }
   [data-slide] .vu-analisi p, [data-slide] .vu-chi p, [data-slide] .vu-ciclo p { margin: 0; max-width: none; text-align: left; }
 

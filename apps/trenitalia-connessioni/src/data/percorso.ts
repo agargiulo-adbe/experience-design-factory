@@ -67,7 +67,7 @@ export const TAPPE: Tappa[] = [
     sub: 'I due siti in una lettura sola, in settimane e non in mesi', solution: 'cja' },
 
   { slug: 'trenitalia/convergenza', kind: 'Capitolo', attiva: true, label: 'Le due strade',
-    sub: 'Dopo la fase 0: clienti riconosciuti e non riconosciuti', solution: 'cja' },
+    sub: 'Dopo la fase 0: chi si riconosce, e quali casi si accendono', solution: 'cja' },
 
   // Chiesto dal Direttore dei canali digitali il 27 ott 2026: «va bene la parte
   // tecnologica, io mi aspetterei dei casi d'uso interessanti».

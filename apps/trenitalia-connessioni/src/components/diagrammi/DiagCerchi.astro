@@ -26,8 +26,8 @@ export interface Area {
   nome: string;
   /** Una riga sotto il nome: quando, o per chi. */
   sotto: string;
+  /** Che cosa si sa di quelle visite: una frase. */
   sa: string;
-  serve: string;
 }
 interface Props {
   aree: [Area, Area, Area];
@@ -38,7 +38,7 @@ interface Props {
 }
 const { aree, insieme, nota, class: className } = Astro.props as Props;
 const [base, a, b] = aree;
-const voce = aree.map((x) => `${x.nome}, ${x.sotto}: ${x.sa} Serve: ${x.serve}`).join(' ');
+const voce = aree.map((x) => `${x.nome}, ${x.sotto}: ${x.sa}`).join(' ');
 ---
 <div class:list={['dg-cer', className]}>
   <div class="dg-cer-sx">
@@ -61,8 +61,7 @@ const voce = aree.map((x) => `${x.nome}, ${x.sotto}: ${x.sa} Serve: ${x.serve}`)
       {aree.map((x) => (
         <li class="dg-cer-voce" data-area={x.id}>
           <p class="dg-cer-n">{x.nome}<span>{x.sotto}</span></p>
-          <p class="dg-cer-r"><b>Si sa</b>{x.sa}</p>
-          <p class="dg-cer-r"><b>Serve</b>{x.serve}</p>
+          <p class="dg-cer-r">{x.sa}</p>
         </li>
       ))}
     </ul>
@@ -107,22 +106,22 @@ const voce = aree.map((x) => `${x.nome}, ${x.sotto}: ${x.sa} Serve: ${x.serve}`)
   }
 
   /* ── L'elenco ──────────────────────────────────────────────────────── */
-  .dg-cer-voci { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.7rem, 2vh, 1.5rem); }
+  .dg-cer-voci { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1.2rem, 3.6vh, 2.4rem); }
   .dg-cer-voce {
-    display: grid; gap: 0.5rem; padding-left: 1.5rem; position: relative;
+    display: grid; gap: 0.5rem; padding-left: 1.7rem; position: relative;
   }
   /* Il segno accanto alla voce è la stessa forma della figura, non un pallino
      di stato: un anello del colore della sua area. */
   .dg-cer-voce::before {
-    content: ''; position: absolute; left: 0; top: 0.42em;
-    width: 0.85rem; height: 0.85rem; border-radius: 50%;
+    content: ''; position: absolute; left: 0; top: 0.5em;
+    width: 0.95rem; height: 0.95rem; border-radius: 50%;
     border: 2.5px solid var(--cer-poi); background: color-mix(in srgb, var(--cer-poi) 20%, transparent);
   }
   .dg-cer-voce[data-area='base']::before { border-color: var(--cer-ora); background: color-mix(in srgb, var(--cer-ora) 12%, transparent); }
   [data-slide] .dg-cer p { margin: 0; max-width: none; text-align: left; }
   .dg-cer-n {
     font-family: var(--font-display); font-weight: 600; line-height: 1.2;
-    font-size: clamp(1.15rem, 1.4vw, 1.55rem); color: var(--ink-primary);
+    font-size: clamp(1.3rem, 1.75vw, 1.9rem); color: var(--ink-primary);
   }
   .dg-cer-n span {
     margin-left: 0.6em; font-family: var(--font-body); font-weight: 500;
@@ -130,11 +129,9 @@ const voce = aree.map((x) => `${x.nome}, ${x.sotto}: ${x.sa} Serve: ${x.serve}`)
   }
   .dg-cer-voce[data-area='base'] .dg-cer-n span { color: var(--cer-ora); }
   .dg-cer-r {
-    display: grid; grid-template-columns: 3.3em minmax(0, 1fr); gap: 0.6em;
-    font-size: clamp(1.02rem, 1.1vw, 1.2rem); line-height: 1.38; color: var(--ink-primary);
+    font-size: clamp(1.1rem, 1.3vw, 1.4rem); line-height: 1.38; color: var(--ink-secondary);
     text-wrap: balance;
   }
-  .dg-cer-r b { font-weight: 600; color: var(--ink-secondary); }
   /* La nota sta sotto la figura: è della figura che parla. */
   [data-slide] .dg-cer p.dg-cer-nota { text-align: center; }
   .dg-cer-nota {
@@ -156,7 +153,6 @@ const voce = aree.map((x) => `${x.nome}, ${x.sotto}: ${x.sa} Serve: ${x.serve}`)
   @media (max-width: 900px) {
     .dg-cer { grid-template-columns: minmax(0, 1fr); }
     .dg-cer-fig { max-width: 30rem; margin-inline: auto; }
-    .dg-cer-r { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
   /* Su uno schermo stretto le etichette dentro i cerchi si toccano: restano i
      due nomi, più piccoli, e l'intersezione la dice l'elenco sotto. */

@@ -53,10 +53,10 @@ export const FONTI = {
    chiede ad Adobe; il connettore porta indietro fino a 13 mesi (Experience League,
    «Connect Adobe Analytics to Experience Platform»). */
 export const TEMPI = [
-  { n: '0', nome: 'Prima del via', durata: 'da stimare insieme', esito: 'CJA a contratto; il via libera di FS Technology, di chi amministra Le Frecce e del DPO' },
-  { n: '1', nome: 'Le due fonti', durata: 'primo passo', esito: 'mappatura fra organizzazioni, connettori, lo storico' },
-  { n: '2', nome: 'La rimappatura', durata: 'secondo passo', esito: 'campi resi uguali, data view, controlli sui numeri' },
-  { n: '3', nome: 'Le prime letture', durata: 'terzo passo', esito: 'prima i numeri che devono tornare: avvii del «Cerca» contro arrivi da trenitalia.com. Poi le analisi' },
+  { n: '0', nome: 'Il via', durata: '', esito: 'Contratto e via libera sui dati' },
+  { n: '1', nome: 'Le due fonti', durata: '', esito: 'I due Analytics entrano come sono' },
+  { n: '2', nome: 'Gli stessi nomi', durata: '', esito: 'Le tratte scritte uguali sui due siti' },
+  { n: '3', nome: 'Le prime letture', durata: '', esito: 'Prima i numeri che devono tornare, poi le analisi' },
 ];
 
 /* ── Prima di accendere, e prima di proseguire ───────────────────────── */
