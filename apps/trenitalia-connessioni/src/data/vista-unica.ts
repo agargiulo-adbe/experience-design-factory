@@ -54,9 +54,9 @@ export const FONTI = {
    «Connect Adobe Analytics to Experience Platform»). */
 export const TEMPI = [
   { n: '0', nome: 'Prima del via', durata: 'da stimare insieme', esito: 'CJA a contratto; il via libera di FS Technology, di chi amministra Le Frecce e del DPO' },
-  { n: '1', nome: 'Le due fonti', durata: '1–2 settimane', esito: 'mappatura fra organizzazioni, connettori, lo storico' },
-  { n: '2', nome: 'La rimappatura', durata: '2 settimane', esito: 'campi resi uguali, data view, controlli sui numeri' },
-  { n: '3', nome: 'Le prime letture', durata: '2 settimane', esito: 'prima i numeri che devono tornare: avvii del «Cerca» contro arrivi da trenitalia.com. Poi le analisi' },
+  { n: '1', nome: 'Le due fonti', durata: 'primo passo', esito: 'mappatura fra organizzazioni, connettori, lo storico' },
+  { n: '2', nome: 'La rimappatura', durata: 'secondo passo', esito: 'campi resi uguali, data view, controlli sui numeri' },
+  { n: '3', nome: 'Le prime letture', durata: 'terzo passo', esito: 'prima i numeri che devono tornare: avvii del «Cerca» contro arrivi da trenitalia.com. Poi le analisi' },
 ];
 
 /* ── Prima di accendere, e prima di proseguire ───────────────────────── */

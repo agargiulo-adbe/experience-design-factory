@@ -64,7 +64,7 @@ export const TAPPE: Tappa[] = [
   // Nasce il 25 nov 2026: la fase 0 porta i due Analytics in CJA senza legare le
   // persone. Dal 4 dic viene subito dopo la sintesi: è la sola cosa che ha una data.
   { slug: 'trenitalia/vista-unica', kind: 'Capitolo', attiva: true, label: 'La fase 0',
-    sub: 'I due siti in una lettura sola, in circa sei settimane', solution: 'cja' },
+    sub: 'I due siti in una lettura sola, in settimane e non in mesi', solution: 'cja' },
 
   { slug: 'trenitalia/convergenza', kind: 'Capitolo', attiva: true, label: 'Le due strade',
     sub: 'Dopo la fase 0: clienti riconosciuti e non riconosciuti', solution: 'cja' },
