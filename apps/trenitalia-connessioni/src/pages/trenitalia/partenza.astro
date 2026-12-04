@@ -29,7 +29,7 @@ import CoverHero from '@edf/core/blocks/CoverHero.astro';
 import DiagSoglia from '../../components/diagrammi/DiagSoglia.astro';
 import GraficoFunnel from '../../components/figure/GraficoFunnel.astro';
 import { href } from '@edf/core/utils/url.js';
-import { rotte } from '../../data/percorso';
+import { rotte, CORTO } from '../../data/percorso';
 import { TRATTE } from '../../data/vista-unica';
 
 const base = import.meta.env.BASE_URL;
@@ -45,7 +45,7 @@ const sintesi = [
   { k: 'Che cosa proponiamo',
     v: ['Leggere insieme gli Analytics dei due siti, con Customer Journey Analytics.',
         'Nessun rilascio sui siti.',
-        'Poi, in due fasi, riconoscere la visita che compra e il cliente.'] },
+        'Poi due strade, nell’ordine che scegliete: i clienti riconosciuti e quelli non riconosciuti.'] },
   { k: 'Che cosa si vede subito',
     v: ['Tratta per tratta, dove la ricerca non arriva all’acquisto.',
         'Un test su Adobe Target in home, costruito su quello che si legge.',
@@ -107,24 +107,6 @@ const conIlLogin = [
       </div>
     </Slide>
 
-    <!-- ── La proposta, in una pagina ─────────────────────────────── -->
-    <Slide id="slide-sintesi" bg="primary" align="center">
-      <div slot="backdrop" class="fs-bg"></div>
-      <Sfondo slot="backdrop" id="tc-strati" forza="forte" />
-      <div slot="backdrop" class="fs-grid"></div>
-      <h2 class="text-center text-[var(--ink-primary)] mb-7 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
-        In circa sei settimane dal via, ricerca e acquisto si leggono&nbsp;insieme.
-      </h2>
-      <div class="pt-sintesi" data-stagger>
-        {sintesi.map((c) => (
-          <div class:list={['pt-col', c.ora && 'pt-col--ora']}>
-            <p class="pt-col-k">{c.k}</p>
-            <ul>{c.v.map((x) => <li>{lega(x)}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </Slide>
-
     <!-- ── Il problema, su una tratta ─────────────────────────────── -->
     {/* Primo ↓ gli arrivi su Le Frecce, secondo ↓ le conferme, terzo ↓ la lettura. */}
     <Slide id="slide-due-siti" bg="secondary" align="center">
@@ -144,7 +126,26 @@ const conIlLogin = [
       </div>
     </Slide>
 
+    <!-- ── La proposta, in una pagina ─────────────────────────────── -->
+    <Slide id="slide-sintesi" bg="primary" align="center">
+      <div slot="backdrop" class="fs-bg"></div>
+      <Sfondo slot="backdrop" id="tc-strati" forza="forte" />
+      <div slot="backdrop" class="fs-grid"></div>
+      <h2 class="text-center text-[var(--ink-primary)] mb-7 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
+        In circa sei settimane dal via, ricerca e acquisto si leggono&nbsp;insieme.
+      </h2>
+      <div class="pt-sintesi" data-stagger>
+        {sintesi.map((c) => (
+          <div class:list={['pt-col', c.ora && 'pt-col--ora']}>
+            <p class="pt-col-k">{c.k}</p>
+            <ul>{c.v.map((x) => <li>{lega(x)}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </Slide>
+
     <!-- ── Senza login, che cosa si legge ─────────────────────────── -->
+    {!CORTO && (
     <Slide id="slide-riconoscimento" bg="inverse" align="center">
       <Sfondo slot="backdrop" id="rl-alba" forza="forte" chiara />
       <h2
@@ -182,6 +183,7 @@ const conIlLogin = [
         </a>
       </div>
     </Slide>
+    )}
 
   </DeckContainer>
 </BaseLayout>

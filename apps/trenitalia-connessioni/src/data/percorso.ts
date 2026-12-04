@@ -35,6 +35,20 @@ export interface Tappa {
  * sta in due appendici, in coda. Lo scenario con la persona esce dal percorso: è
  * una storia di fase 2, e in apertura prometteva quello che arriva per ultimo.
  */
+/*
+ * IL TAGLIO CORTO, 4 DIC 2026. Per l'incontro del 10 dic il deck scende a dieci
+ * slide e cambia tesi: dopo la fase 0 non ci sono più una «fase 1» e una «fase 2»
+ * in fila, ma due strade (clienti riconosciuti e non riconosciuti) fra cui sceglie
+ * chi commissiona. Il meccanismo del collegamento fra i due siti non si mostra: lo
+ * si definisce con FS Technology e con chi sviluppa i siti.
+ *
+ * Con `CORTO` acceso: i casi, le due appendici e le slide di dettaglio escono dal
+ * percorso, e le pagine fuori percorso rimandano alla home. ⚠️ Le slide spente
+ * portano ancora la copia di prima (tre fasi, Real-Time CDP): prima di rimettere
+ * `CORTO` a `false` vanno riscritte sulla tesi delle due strade.
+ */
+export const CORTO = true;
+
 export const TAPPE: Tappa[] = [
   { slug: 'scenario', kind: 'Tronco', attiva: false, label: 'Scenario',
     sub: 'Il lunedì di Davide, visto dai sistemi' },
@@ -45,30 +59,31 @@ export const TAPPE: Tappa[] = [
     sub: 'Due società, due sguardi sullo stesso percorso' },
 
   { slug: 'trenitalia/partenza', kind: 'Capitolo', attiva: true, label: 'In sintesi',
-    sub: 'Che cosa proponiamo, e che cosa serve per partire' },
-  { slug: 'trenitalia/convergenza', kind: 'Capitolo', attiva: true, label: 'Le tre fasi',
-    sub: 'Dal totale per tratta al cliente riconosciuto', solution: 'cja' },
+    sub: 'Dove si perde la vendita, e che cosa proponiamo' },
+
+  // Nasce il 25 nov 2026: la fase 0 porta i due Analytics in CJA senza legare le
+  // persone. Dal 4 dic viene subito dopo la sintesi: è la sola cosa che ha una data.
+  { slug: 'trenitalia/vista-unica', kind: 'Capitolo', attiva: true, label: 'La fase 0',
+    sub: 'I due siti in una lettura sola, in circa sei settimane', solution: 'cja' },
+
+  { slug: 'trenitalia/convergenza', kind: 'Capitolo', attiva: true, label: 'Le due strade',
+    sub: 'Dopo la fase 0: clienti riconosciuti e non riconosciuti', solution: 'cja' },
 
   // Chiesto dal Direttore dei canali digitali il 27 ott 2026: «va bene la parte
   // tecnologica, io mi aspetterei dei casi d'uso interessanti».
-  { slug: 'trenitalia/casi-duso', kind: 'Capitolo', attiva: true, label: 'I casi',
+  { slug: 'trenitalia/casi-duso', kind: 'Capitolo', attiva: !CORTO, label: 'I casi',
     sub: 'Cinque casi su Target, fase per fase', solution: 'cja' },
-
-  // Nasce il 25 nov 2026: l'approfondimento della fase 0, che porta i due
-  // Analytics in CJA senza legare le persone.
-  { slug: 'trenitalia/vista-unica', kind: 'Capitolo', attiva: true, label: 'La fase 0',
-    sub: 'I due siti in una lettura sola, in circa sei settimane', solution: 'cja' },
 
   // Tutto il capitolo poggia su FS Park e sulla clean room: segue il bivio.
   { slug: 'trenitalia/meta-invisibile', kind: 'Capitolo', attiva: false, label: 'Metà invisibile',
     sub: 'La collaborazione fra società, in una clean room', solution: 'data-collab' },
 
   { slug: 'trenitalia/percorso', kind: 'Capitolo', attiva: true, label: 'Prossimi passi',
-    sub: 'Due decisioni per partire, una alla sesta settimana' },
+    sub: 'Due decisioni per partire, una scelta per il dopo' },
 
-  { slug: 'trenitalia/appendice', kind: 'Appendice', attiva: true, label: 'Per il team tecnico',
+  { slug: 'trenitalia/appendice', kind: 'Appendice', attiva: !CORTO, label: 'Per il team tecnico',
     sub: 'Dati, ruoli, licenze e sicurezza, fase per fase', solution: 'cja' },
-  { slug: 'trenitalia/fondamenta', kind: 'Appendice', attiva: true, label: 'Lo stack di oggi',
+  { slug: 'trenitalia/fondamenta', kind: 'Appendice', attiva: !CORTO, label: 'Lo stack di oggi',
     sub: 'Gli Analytics e il CRM già in casa' },
 ];
 

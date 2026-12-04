@@ -8,12 +8,14 @@ import Slide from '@edf/core/blocks/immersive/Slide.astro';
 import CoverHero from '@edf/core/blocks/CoverHero.astro';
 import DiagStrati from '../../components/diagrammi/DiagStrati.astro';
 import { href } from '@edf/core/utils/url.js';
-import { rotte } from '../../data/percorso';
+import { rotte, CORTO } from '../../data/percorso';
 
 const base = import.meta.env.BASE_URL;
 // Avanti e indietro vengono dal percorso, non scritti a mano: così spegnere
 // un capitolo non lascia una freccia che punta fuori dal percorso.
 const { next, prev } = rotte('trenitalia/fondamenta');
+// Taglio corto (4 dic 2026): fuori percorso, la pagina rimanda alla home.
+if (CORTO) return Astro.redirect(href(import.meta.env.BASE_URL, '/'));
 const currentPath = Astro.url.pathname;
 
 // La piattaforma vista di taglio, dal basso verso l'alto: prima i sistemi che

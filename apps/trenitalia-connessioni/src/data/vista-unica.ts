@@ -37,7 +37,7 @@ export const FONTI = {
     sotto: 'nell’organizzazione di Le Frecce',
     fonti: [
       { nome: 'Le Frecce, sul web', dettaglio: 'all’arrivo e alla conferma; i passaggi in mezzo da verificare' },
-      { nome: 'L’app', dettaglio: 'la stessa report suite, dall’SDK mobile' },
+      { nome: 'L’app', dettaglio: 'nella stessa lettura; come è tracciata si verifica' },
     ],
     freccia: 'connettore Analytics, con la mappatura fra organizzazioni',
   },

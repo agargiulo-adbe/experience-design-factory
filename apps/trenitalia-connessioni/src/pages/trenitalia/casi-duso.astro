@@ -32,11 +32,13 @@ import DiagMatrice from '../../components/diagrammi/DiagMatrice.astro';
 import SchermoCaso from '../../components/casi/SchermoCaso.astro';
 import FlussoCaso from '../../components/casi/FlussoCaso.astro';
 import { href } from '@edf/core/utils/url.js';
-import { rotte } from '../../data/percorso';
+import { rotte, CORTO } from '../../data/percorso';
 import { CASI, CONFIG } from '../../data/casi-duso';
 
 const base = import.meta.env.BASE_URL;
 const { next, prev } = rotte('trenitalia/casi-duso');
+// Taglio corto (4 dic 2026): fuori percorso, la pagina rimanda alla home.
+if (CORTO) return Astro.redirect(href(import.meta.env.BASE_URL, '/'));
 const currentPath = Astro.url.pathname;
 
 /* Da quando il caso si può fare: è l'unica cosa che l'etichetta deve dire. */

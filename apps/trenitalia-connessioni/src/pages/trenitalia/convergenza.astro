@@ -1,29 +1,32 @@
 ---
 /**
- * Capitolo 02 — Le tre fasi: dal totale per tratta al cliente riconosciuto.
+ * Capitolo — Le due strade: dopo la fase 0, chi si riconosce.
  *
- * LA STORIA, in breve. Il capitolo nasce il 22 nov 2026 come piano di casi su Adobe
- * Target; il 26 nov, dopo la call con il partner e l'AE, i passi diventano tre fasi:
- *   · fase 0, Vista unica: i due Analytics in CJA come sono, letti per giorno e per
- *     tratta; Target prova varianti per tutti;
- *   · fase 1, la conferma: la traccia della ricerca passa a Le Frecce in un campo in
- *     più del passaggio fra i siti, e la conferma la riporta. Nascono i gruppi;
- *   · fase 2, il login su trenitalia.com: l'unico identificativo persistente, e solo
- *     da qui il CRM (decisione dell'owner).
+ * RISCRITTO IL 4 DIC 2026. Fino al 3 dic il capitolo raccontava tre fasi in fila
+ * (vista unica, la conferma, il login). Dalla call interna del 4 dic la tesi è
+ * un'altra: la fase 0 resta la base e ha una data; dopo ci sono due strade, i
+ * clienti riconosciuti e quelli non riconosciuti, e l'ordine lo sceglie chi
+ * commissiona. La scala misura quante visite si riconoscono, non l'ordine dei
+ * lavori né lo sforzo.
  *
- * RIDISEGNATO IL 27 NOV 2026, dopo la critica di design. Tre cose:
- *   · i tre cerchi concentrici lasciano il posto al binario (`FiguraBinario`): gli
- *     stessi due siti ripetuti tre volte, e cambia solo il filo nel passaggio. I
- *     cerchi dicevano l'importanza al contrario e non mostravano i due siti;
- *   · la slide «i casi nel tempo» diventa una tabella a tre righe (si legge, Target
- *     può, serve). I casi hanno il loro capitolo, e undici voci qui contro cinque là
- *     era un conto che non tornava;
- *   · quello che serve a FS Technology e al DPO — chi decide e chi lavora, come
- *     arriva un gruppo a Target, il CRM — sta nell'appendice per il team tecnico.
- * La slide con la schermata di CJA esce: annunciava un esempio che in pagina non c'era.
+ * DUE REGOLE di questo capitolo:
+ *   · il meccanismo del collegamento fra i due siti non si mostra. Si dice che
+ *     serve una chiave condivisa, e che il come si definisce con FS Technology e
+ *     con chi sviluppa i siti;
+ *   · la via breve, che lega la ricerca alla sola pagina di conferma con Analytics
+ *     e Target, è una valutazione di FS Technology: si nomina per differenza e si
+ *     attribuisce a chi la sta facendo.
+ *
+ * LA FIGURA è `DiagCerchi`: due insiemi che si sovrappongono dentro una base, e
+ * non cerchi concentrici (il perché sta nel componente). Il binario, la tabella
+ * delle tre fasi, il disegno dei prodotti e Coworker sono spenti dal taglio corto
+ * (`CORTO` in `data/percorso.ts`) e portano ancora la copia di prima.
+ *
+ * «Real-Time Activation» è il nome scelto dall'owner per Real-Time CDP, come nel
+ * deck di Intesa: non è un nome ufficiale di prodotto, e a voce va detto.
  *
  * IL COLORE vale una cosa sola: rosso è quello che si fa adesso (la fase 0), verde
- * acqua quello che arriva dopo, il tratteggio «non ancora».
+ * acqua quello che arriva dopo.
  */
 import { lega } from '../../utils/lega';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -32,11 +35,12 @@ import TreniNavigation from '../../components/TreniNavigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
 import Slide from '@edf/core/blocks/immersive/Slide.astro';
 import CoverHero from '@edf/core/blocks/CoverHero.astro';
+import DiagCerchi, { type Area } from '../../components/diagrammi/DiagCerchi.astro';
 import DiagDisegno from '../../components/diagrammi/DiagDisegno.astro';
 import FiguraBinario from '../../components/figure/FiguraBinario.astro';
 import ComeFunziona from '../../components/ComeFunziona.astro';
 import { href } from '@edf/core/utils/url.js';
-import { rotte } from '../../data/percorso';
+import { rotte, CORTO } from '../../data/percorso';
 
 const base = import.meta.env.BASE_URL;
 const { next, prev } = rotte('trenitalia/convergenza');
@@ -70,15 +74,30 @@ const tabella = [
         'Il login e il nuovo portale: decisioni del Gruppo. Real-Time CDP, e Target su Le Frecce e in app, da quotare'] },
 ];
 
+/* Le tre aree della figura: la base, che è la fase 0, e le due strade. Nessuna
+   cifra: quante visite stanno in ogni area lo dice la fase 0. */
+const aree: [Area, Area, Area] = [
+  { id: 'base', nome: 'Tutte le visite', sotto: 'la fase 0, subito',
+    sa: 'Quante ricerche diventano acquisti, per giorno e per tratta.',
+    serve: 'Il via libera sui dati. Nessuno sviluppo sui siti.' },
+  { id: 'a', nome: 'Visite legate fra i due siti', sotto: 'clienti non riconosciuti',
+    sa: 'Quale ricerca ha portato all’acquisto, senza un nome.',
+    serve: 'Una chiave condivisa fra i due sistemi. Real-\u2060Time\u00a0Activation, per riproporre l’offerta a chi non ha comprato.' },
+  { id: 'b', nome: 'Clienti con il login', sotto: 'clienti riconosciuti',
+    sa: 'Chi è il cliente, con il suo status fedeltà.',
+    serve: 'Il login fra i due portali e il CRM. Real-\u2060Time\u00a0Activation, per la proposta al singolo cliente.' },
+];
+
+/* Legare ricerca e acquisto: la via breve e il percorso intero, per differenza. */
 const verifica = [
-  { k: 'Che cosa serve', v: 'Una chiave comune fra i due siti: dice che ricerca e acquisto sono della stessa visita, senza un nome. Chiede un rilascio sui due siti e nessuna licenza nuova.' },
-  { k: 'Chi si riconosce', v: 'Chi passa da trenitalia.com a Le Frecce e ha dato il consenso. Resta fuori chi entra diretto su Le Frecce.' },
-  { k: 'Che cosa si sa', v: 'Che quella visita ha comprato. Quale biglietto e a che prezzo, solo se la conferma porta anche quei campi.' },
+  { k: 'La via breve', v: 'Lega la ricerca alla sola pagina di conferma, con Analytics e Target di oggi. La sta valutando FS\u00a0Technology. Dice chi ha comprato, non che cosa è successo in mezzo.' },
+  { k: 'Il percorso intero', v: 'La chiave accompagna la visita lungo l’acquisto e si legge nella vista unica. Si vede dove ci si ferma, per i passaggi che Le Frecce già traccia.' },
+  { k: 'Che cosa serve', v: 'Una chiave condivisa fra i due sistemi. Come trasportarla si definisce con FS\u00a0Technology e con chi sviluppa i due siti. Chi entra diretto su Le Frecce resta fuori.' },
 ];
 ---
 <BaseLayout
-  title="Le tre fasi"
-  description="Tre fasi: i due Analytics letti insieme senza toccare i siti, poi la conferma d’acquisto legata alla ricerca, poi il login su trenitalia.com con lo status dal CRM."
+  title="Le due strade"
+  description="Dopo la fase 0, due strade: i clienti riconosciuti, con il login e il CRM, e quelli non riconosciuti, con una chiave condivisa fra i due siti. L’ordine lo sceglie Trenitalia."
   pageSolutions={['cja']}
   branch="trenitalia"
 >
@@ -92,6 +111,7 @@ const verifica = [
   >
 
     <!-- ── Copertina ──────────────────────────────────────────────── -->
+    {!CORTO && (
     <Slide id="slide-cover" bg="primary" align="center" data-solution="cja">
       <div slot="backdrop" class="absolute inset-0">
         <div class="fs-bg"></div>
@@ -108,9 +128,11 @@ const verifica = [
         signature={false}
       />
     </Slide>
+    )}
 
     <!-- ── Lo stesso binario, tre volte ──────────────────────────────── -->
     {/* Il primo ↓ accende la fase 1, il secondo la fase 2. */}
+    {!CORTO && (
     <Slide id="slide-binario" bg="primary" align="center" data-solution="cja">
       <div slot="backdrop" class="absolute inset-0">
         <div class="fs-bg"></div>
@@ -126,6 +148,7 @@ const verifica = [
           destra={['Le Frecce e l’app', 'dove si compra']} />
       </div>
     </Slide>
+    )}
 
     <!-- ── Le tre fasi, in tabella ───────────────────────────────────── -->
     <Slide id="slide-fasi" bg="secondary" align="center" data-solution="cja">
@@ -134,31 +157,21 @@ const verifica = [
         <div class="fs-grid"></div>
       </div>
       <Sfondo slot="backdrop" id="tc-quiete" forza="forte" />
-      <h2 class="text-center text-[var(--ink-primary)] mb-6 font-[family-name:var(--font-display)]" style={h2 + ' text-wrap: balance;'} data-reveal data-reveal-delay="0.08">
-        La fase 0 parte senza toccare i siti. Le&nbsp;altre due aspettano un&nbsp;collegamento.
+      <h2 class="text-center text-[var(--ink-primary)] mb-5 font-[family-name:var(--font-display)]" style={h2 + ' text-wrap: balance;'} data-reveal data-reveal-delay="0.08">
+        Dopo la fase 0, due strade. L’ordine lo scegliete&nbsp;voi.
       </h2>
-      <div class="cv-tab" role="table" aria-label="Le tre fasi: che cosa si legge, che cosa si attiva su Target, che cosa serve" data-reveal data-reveal-delay="0.16">
-        <div class="cv-tab-r cv-tab-t" role="row">
-          <span role="columnheader"></span>
-          <span role="columnheader" class="cv-tab-f cv-tab-f--ora"><b>0</b>Vista unica</span>
-          <span role="columnheader" class="cv-tab-f"><b>1</b>La conferma</span>
-          <span role="columnheader" class="cv-tab-f"><b>2</b>Il login</span>
-        </div>
-        {tabella.map((r) => (
-          <div class="cv-tab-r" role="row">
-            <span role="rowheader" class="cv-tab-k">{r.k}</span>
-            {r.v.map((x, i) => <span role="cell" class:list={[i === 0 && 'cv-tab-ora']}>{lega(x)}</span>)}
-          </div>
-        ))}
+      <div class="w-full" data-reveal data-reveal-delay="0.16">
+        <DiagCerchi
+          aree={aree.map((x) => ({ ...x, sa: lega(x.sa), serve: lega(x.serve) })) as [Area, Area, Area]}
+          insieme="con un nome, e legata"
+          nota={lega('Le aree non sono in scala: le misura la fase 0.')} />
       </div>
-      <p class="fs-panel-src text-center mt-5" data-reveal data-reveal-delay="0.3">
-        {lega('Il CRM e il consenso del cliente restano in Salesforce. I tempi della fase 2 dipendono dal Gruppo.')}
-      </p>
     </Slide>
 
     <!-- ── I prodotti dietro le fasi ─────────────────────────────────── -->
     {/* Il primo stato è la fase 0. Con ↓ entra la conferma, con ↓ ancora il login.
         Il pulsante apre il «come funziona» a passi. */}
+    {!CORTO && (
     <Slide id="slide-disegno" bg="primary" align="center" data-solution="cja">
       <div slot="backdrop" class="absolute inset-0">
         <div class="fs-bg"></div>
@@ -179,6 +192,7 @@ const verifica = [
         <ComeFunziona />
       </div>
     </Slide>
+    )}
 
     <!-- ── La fase 1, in concreto ────────────────────────────────────── -->
     <Slide id="slide-verifica" bg="secondary" align="center" data-solution="cja">
@@ -187,16 +201,15 @@ const verifica = [
         <div class="fs-grid"></div>
       </div>
       <Sfondo slot="backdrop" id="tc-quiete" forza="media" />
-      <p class="fs-panel-tag text-center mb-3" data-reveal>La fase 1, la conferma d’acquisto</p>
       <h2 class="text-center text-[var(--ink-primary)] mb-7 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
-        La ricerca e l’acquisto si incontrano sulla pagina di&nbsp;conferma.
+        Legare ricerca e acquisto: la via breve e il percorso&nbsp;intero.
       </h2>
       {/* Il ponte fra i due siti: tratteggiato, perché è quello che si verifica. */}
       <div class="cv-ponte" data-reveal data-reveal-delay="0.18" aria-hidden="true">
         <span class="cv-ponte-s"><small>la ricerca</small>trenitalia.com</span>
         <span class="cv-ponte-l">
           <svg viewBox="0 0 200 8" preserveAspectRatio="none"><line x1="0" y1="4" x2="200" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/></svg>
-          <em>la stessa visita?</em>
+          <em>una chiave condivisa</em>
         </span>
         <span class="cv-ponte-s"><small>l’acquisto</small>Le Frecce</span>
       </div>
@@ -209,11 +222,12 @@ const verifica = [
         ))}
       </div>
       <p class="fs-panel-src text-center mt-6" data-reveal data-reveal-delay="0.3">
-        {lega('La chiave è un punto aperto: si verifica con FS Technology mentre la fase 0 è in corso.')}
+        {lega('Le due vie non si escludono. Su trenitalia.com l’intervento è contenuto; quello su Le Frecce si stima con chi lo sviluppa.')}
       </p>
     </Slide>
 
     <!-- ── Coworker: chiedere perché ───────────────────────────────────── -->
+    {!CORTO && (
     <Slide id="slide-coworker" bg="primary" align="center" data-solution="cja">
       <div slot="backdrop" class="absolute inset-0">
         <div class="fs-bg"></div>
@@ -253,6 +267,7 @@ const verifica = [
         </a>
       </div>
     </Slide>
+    )}
 
   </DeckContainer>
 </BaseLayout>

@@ -1,0 +1,167 @@
+---
+/**
+ * DiagCerchi — chi si riconosce, come insiemi: una base e due strade.
+ *
+ * NASCE IL 4 DIC 2026. Dopo la fase 0 non ci sono più una «fase 1» e una «fase 2»
+ * in fila: ci sono due strade, e chi commissiona sceglie da quale partire, o le fa
+ * insieme. La figura deve dire quante visite si riconoscono, non in che ordine si
+ * lavora né quanto costa.
+ *
+ * PERCHÉ NON SONO CONCENTRICI. I cerchi uno dentro l'altro sono usciti da questo
+ * deck il 27 nov 2026: si leggono dal bordo al centro, cioè come una sequenza, e
+ * dicevano l'importanza al contrario. E qui sarebbero anche falsi: chi fa il login
+ * non è un sottoinsieme di chi passa da un sito all'altro (c'è chi entra diretto).
+ * Le due strade sono due insiemi che si sovrappongono dentro la stessa base. Dove
+ * si sovrappongono, il cliente ha un nome e la sua visita è legata.
+ *
+ * LE AREE NON SONO IN SCALA, e la figura lo dice: non abbiamo una misura di quanti
+ * fanno il login né di quanti passano fra i due siti. Quel numero lo dà la fase 0.
+ *
+ * IL COLORE è quello del deck: rosso quello che si fa adesso, verde acqua quello
+ * che arriva dopo. Passando su una voce dell'elenco si accende la sua area.
+ */
+export interface Area {
+  /** `base` è il campo, `a` e `b` i due cerchi. */
+  id: 'base' | 'a' | 'b';
+  nome: string;
+  /** Una riga sotto il nome: quando, o per chi. */
+  sotto: string;
+  sa: string;
+  serve: string;
+}
+interface Props {
+  aree: [Area, Area, Area];
+  /** L'etichetta dell'intersezione. */
+  insieme: string;
+  nota: string;
+  class?: string;
+}
+const { aree, insieme, nota, class: className } = Astro.props as Props;
+const [base, a, b] = aree;
+const voce = aree.map((x) => `${x.nome}, ${x.sotto}: ${x.sa} Serve: ${x.serve}`).join(' ');
+---
+<div class:list={['dg-cer', className]}>
+  <div class="dg-cer-sx">
+  <div class="dg-cer-fig" role="img" aria-label={`Tre insiemi di visite. ${voce} ${insieme}. ${nota}`}>
+    <svg viewBox="0 0 700 500" aria-hidden="true" focusable="false">
+      <ellipse class="dg-cer-campo" data-area="base" cx="350" cy="250" rx="342" ry="242" />
+      <circle class="dg-cer-c" data-area="a" cx="258" cy="282" r="150" />
+      <circle class="dg-cer-c" data-area="b" cx="442" cy="282" r="150" />
+    </svg>
+    <span class="dg-cer-e dg-cer-e--base" data-area="base" aria-hidden="true">{base.nome}</span>
+    <span class="dg-cer-e dg-cer-e--a" data-area="a" aria-hidden="true">{a.nome}</span>
+    <span class="dg-cer-e dg-cer-e--b" data-area="b" aria-hidden="true">{b.nome}</span>
+    <span class="dg-cer-e dg-cer-e--ab" aria-hidden="true">{insieme}</span>
+  </div>
+  <p class="dg-cer-nota">{nota}</p>
+  </div>
+
+  <div class="dg-cer-testo">
+    <ul class="dg-cer-voci">
+      {aree.map((x) => (
+        <li class="dg-cer-voce" data-area={x.id}>
+          <p class="dg-cer-n">{x.nome}<span>{x.sotto}</span></p>
+          <p class="dg-cer-r"><b>Si sa</b>{x.sa}</p>
+          <p class="dg-cer-r"><b>Serve</b>{x.serve}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style is:global>
+  .dg-cer {
+    --cer-ora: var(--color-rosso-chiaro);
+    --cer-poi: var(--color-verde-chiaro);
+    width: 100%; max-width: 84rem; margin-inline: auto;
+    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(1.4rem, 3vw, 3.4rem); align-items: center; text-align: left;
+  }
+
+  /* ── La figura ─────────────────────────────────────────────────────── */
+  .dg-cer-fig { position: relative; width: 100%; aspect-ratio: 7 / 5; }
+  .dg-cer-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dg-cer-campo {
+    fill: color-mix(in srgb, var(--cer-ora) 9%, transparent);
+    stroke: var(--cer-ora); stroke-width: 2.5; vector-effect: non-scaling-stroke;
+    transition: fill 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dg-cer-c {
+    fill: color-mix(in srgb, var(--cer-poi) 20%, transparent);
+    stroke: var(--cer-poi); stroke-width: 2.5; vector-effect: non-scaling-stroke;
+    transition: fill 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dg-cer-e {
+    position: absolute; transform: translate(-50%, -50%); text-align: center;
+    font-family: var(--font-display); font-weight: 600; line-height: 1.2;
+    font-size: clamp(1rem, 1.12vw, 1.25rem); color: var(--ink-primary);
+    max-width: 9.5em; text-wrap: balance; pointer-events: none;
+  }
+  .dg-cer-e--base { left: 50%; top: 13.5%; max-width: none; color: var(--cer-ora); }
+  .dg-cer-e--a { left: 28%; top: 56.5%; max-width: 6.6em; }
+  .dg-cer-e--b { left: 72%; top: 56.5%; max-width: 6.6em; }
+  .dg-cer-e--ab {
+    left: 50%; top: 56.5%; max-width: 5.2em;
+    font-family: var(--font-body); font-weight: 500;
+    font-size: clamp(0.94rem, 0.98vw, 1.06rem); color: var(--ink-secondary);
+  }
+
+  /* ── L'elenco ──────────────────────────────────────────────────────── */
+  .dg-cer-voci { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.7rem, 2vh, 1.5rem); }
+  .dg-cer-voce {
+    display: grid; gap: 0.5rem; padding-left: 1.5rem; position: relative;
+  }
+  /* Il segno accanto alla voce è la stessa forma della figura, non un pallino
+     di stato: un anello del colore della sua area. */
+  .dg-cer-voce::before {
+    content: ''; position: absolute; left: 0; top: 0.42em;
+    width: 0.85rem; height: 0.85rem; border-radius: 50%;
+    border: 2.5px solid var(--cer-poi); background: color-mix(in srgb, var(--cer-poi) 20%, transparent);
+  }
+  .dg-cer-voce[data-area='base']::before { border-color: var(--cer-ora); background: color-mix(in srgb, var(--cer-ora) 12%, transparent); }
+  [data-slide] .dg-cer p { margin: 0; max-width: none; text-align: left; }
+  .dg-cer-n {
+    font-family: var(--font-display); font-weight: 600; line-height: 1.2;
+    font-size: clamp(1.15rem, 1.4vw, 1.55rem); color: var(--ink-primary);
+  }
+  .dg-cer-n span {
+    margin-left: 0.6em; font-family: var(--font-body); font-weight: 500;
+    font-size: clamp(0.98rem, 1.02vw, 1.12rem); color: var(--ink-secondary);
+  }
+  .dg-cer-voce[data-area='base'] .dg-cer-n span { color: var(--cer-ora); }
+  .dg-cer-r {
+    display: grid; grid-template-columns: 3.3em minmax(0, 1fr); gap: 0.6em;
+    font-size: clamp(1.02rem, 1.1vw, 1.2rem); line-height: 1.38; color: var(--ink-primary);
+    text-wrap: balance;
+  }
+  .dg-cer-r b { font-weight: 600; color: var(--ink-secondary); }
+  /* La nota sta sotto la figura: è della figura che parla. */
+  [data-slide] .dg-cer p.dg-cer-nota { text-align: center; }
+  .dg-cer-nota {
+    margin-top: clamp(0.6rem, 1.8vh, 1.2rem) !important;
+    font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.42; color: var(--ink-secondary);
+    text-wrap: pretty;
+  }
+
+  /* Passando su una voce si accende la sua area, e le altre restano dove sono. */
+  @media (hover: hover) {
+    .dg-cer:has(.dg-cer-voce[data-area='base']:hover) .dg-cer-campo { fill: color-mix(in srgb, var(--cer-ora) 24%, transparent); }
+    .dg-cer:has(.dg-cer-voce[data-area='a']:hover) .dg-cer-c[data-area='a'],
+    .dg-cer:has(.dg-cer-voce[data-area='b']:hover) .dg-cer-c[data-area='b'] { fill: color-mix(in srgb, var(--cer-poi) 46%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dg-cer-campo, .dg-cer-c { transition: none; }
+  }
+
+  @media (max-width: 900px) {
+    .dg-cer { grid-template-columns: minmax(0, 1fr); }
+    .dg-cer-fig { max-width: 30rem; margin-inline: auto; }
+    .dg-cer-r { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+  /* Su uno schermo stretto le etichette dentro i cerchi si toccano: restano i
+     due nomi, più piccoli, e l'intersezione la dice l'elenco sotto. */
+  @media (max-width: 520px) {
+    .dg-cer-e { font-size: 0.82rem; }
+    .dg-cer-e--ab { display: none; }
+  }
+</style>

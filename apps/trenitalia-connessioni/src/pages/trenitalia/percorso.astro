@@ -37,7 +37,7 @@ import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
 import Slide from '@edf/core/blocks/immersive/Slide.astro';
 import CoverHero from '@edf/core/blocks/CoverHero.astro';
 import { href } from '@edf/core/utils/url.js';
-import { rotte } from '../../data/percorso';
+import { rotte, CORTO } from '../../data/percorso';
 
 const base = import.meta.env.BASE_URL;
 const { next, prev } = rotte('trenitalia/percorso');
@@ -53,9 +53,9 @@ const decisioni = [
   { n: '2', cosa: 'Il via libera a leggere insieme i due Analytics',
     decide: 'FS Technology, chi amministra Le Frecce e il DPO',
     lavora: 'Adobe e FS Technology; chi gestisce gli Analytics di Le Frecce (IBM, da confermare)', quando: 'Per partire' },
-  { n: '3', cosa: 'Il primo caso da provare in home',
-    decide: 'I canali digitali, con il marketing',
-    lavora: 'Il vostro team Target, con Adobe', quando: 'Entro la sesta settimana' },
+  { n: '3', cosa: 'Da quale strada partire: clienti riconosciuti, non riconosciuti, o le due insieme',
+    decide: 'La direzione dei canali digitali',
+    lavora: 'Adobe, FS Technology e chi sviluppa i due siti, per la fattibilità', quando: 'Dopo le prime letture' },
 ];
 
 /* Dal sì al login: le prime due tappe sono di adesso (rosso), le altre arrivano
@@ -81,14 +81,14 @@ const regola = [
 const licenze = [
   { stato: 'Già a contratto', cosa: 'Adobe Analytics e Adobe Target' },
   { stato: 'Si aggiunge', cosa: 'Customer Journey Analytics, con un periodo iniziale senza costo', nuovo: true },
-  { stato: 'Dalla fase 2', cosa: 'Real-Time CDP, limitato al passaggio dei gruppi di clienti verso Target', nuovo: true },
+  { stato: 'Con le due strade', cosa: 'Real-\u2060Time\u00a0Activation, per portare a Target i gruppi che nascono dalla vista unica', nuovo: true },
   { stato: 'Per arrivare prima', cosa: 'CX Enterprise Coworker: accorcia il tempo fra la lettura e il test. L’accesso si definisce a parte' },
 ];
 
 ---
 <BaseLayout
   title="Prossimi passi"
-  description="Due decisioni per partire, il contratto e il via libera sui dati; il primo caso entro la sesta settimana."
+  description="Due decisioni per partire, il contratto e il via libera sui dati; poi la scelta della strada, dopo le prime letture."
   pageSolutions={['cja']}
   branch="trenitalia"
 >
@@ -102,6 +102,7 @@ const licenze = [
   >
 
     <!-- ── Copertina ──────────────────────────────────────────────── -->
+    {!CORTO && (
     <Slide id="slide-cover" bg="primary" align="center">
       <div slot="backdrop" class="fs-bg"></div>
       <Sfondo slot="backdrop" id="tr-tetto" forza="leggera" />
@@ -116,6 +117,7 @@ const licenze = [
         signature={false}
       />
     </Slide>
+    )}
 
     <!-- ── Che cosa si decide adesso ──────────────────────────────────── -->
     <Slide id="slide-decisioni" bg="primary" align="center">
@@ -127,7 +129,7 @@ const licenze = [
         style="font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em;"
         data-reveal data-reveal-delay="0.08"
       >
-        Tre decisioni, ognuna con chi la&nbsp;prende.
+        Due decisioni per partire. La&nbsp;terza arriva con le prime&nbsp;letture.
       </h2>
       <div class="pc-dec" role="table" aria-label="Le tre decisioni" data-reveal data-reveal-delay="0.16">
         <div class="pc-dec-r pc-dec-t" role="row">
@@ -144,13 +146,14 @@ const licenze = [
         ))}
       </div>
       <p class="fs-panel-src text-center mt-5" data-reveal data-reveal-delay="0.3">
-        {lega('L’ordine segue il percorso d’acquisto del Gruppo, con la sua centrale di committenza: da confermare insieme. Il caso si sceglie dall’analisi su Target già in corso fra FS Technology e il partner.')}
+        {lega('L’ordine segue il percorso d’acquisto del Gruppo, con la sua centrale di committenza: da confermare insieme. La fattibilità delle due strade si verifica con FS Technology prima di ogni impegno.')}
       </p>
     </Slide>
 
     <!-- ── Le tappe ──────────────────────────────────────────────────── -->
     {/* Tutte e quattro in vista da subito: a passi chiusi la slide era una card su
         quattro, con il vuoto accanto. */}
+    {!CORTO && (
     <Slide id="slide-tappe" bg="primary" align="center">
       <div slot="backdrop" class="fs-bg"></div>
       <Sfondo slot="backdrop" id="rl-binari" forza="forte" />
@@ -176,8 +179,10 @@ const licenze = [
         {lega('Sei settimane è un’ipotesi di Adobe, e parte da quando contratto e via libera ci sono.')}
       </p>
     </Slide>
+    )}
 
     <!-- ── La regola per passare alla fase 1 ──────────────────────────── -->
+    {!CORTO && (
     <Slide id="slide-regola" bg="secondary" align="center">
       <div slot="backdrop" class="fs-bg-soft"></div>
       <Sfondo slot="backdrop" id="tc-quiete" forza="media" />
@@ -205,6 +210,7 @@ const licenze = [
         <p><strong>Se non si prosegue.</strong> {lega('Connessione, dati e mappatura si cancellano, con una conferma scritta.')}</p>
       </div>
     </Slide>
+    )}
 
     <!-- ── Che cosa c'è già e che cosa si aggiunge ─────────────────────── -->
     <Slide id="slide-licenze" bg="secondary" align="center">
@@ -216,7 +222,7 @@ const licenze = [
         style="font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em;"
         data-reveal data-reveal-delay="0.08"
       >
-        Per le fasi 0 e 1 basta un&nbsp;prodotto in&nbsp;più. Il&nbsp;secondo serve con il&nbsp;login.
+        Per la fase 0 basta un&nbsp;prodotto in&nbsp;più. Il&nbsp;secondo serve per&nbsp;attivare.
       </h2>
       <p class="text-center fs-card-body max-w-3xl mx-auto mb-7" data-reveal data-reveal-delay="0.14">
         Nel periodo iniziale si leggono tre mesi di&nbsp;storico in&nbsp;Customer Journey Analytics; il confronto anno su anno resta in Analytics. Il dopo si decide su un tavolo a&nbsp;parte.
@@ -244,10 +250,10 @@ const licenze = [
           data-reveal
           data-reveal-delay="0.1"
         >
-          Prima il sì alla fase&nbsp;0.<br/>Alla sesta settimana, il&nbsp;primo&nbsp;caso.
+          Prima il sì alla fase&nbsp;0.<br/>Poi si sceglie la&nbsp;strada.
         </h2>
         <CoBrand brand="Trenitalia" variant="hero" data-reveal data-reveal-delay="0.28" />
-        <a href={href(base, '/trenitalia/percorso') + '#slide-decisioni'} class="edf-sig-cta" data-reveal data-reveal-delay="0.4">Le tre decisioni</a>
+        <a href={href(base, '/trenitalia/percorso') + '#slide-decisioni'} class="edf-sig-cta" data-reveal data-reveal-delay="0.4">Le decisioni</a>
       </div>
     </Slide>
 
