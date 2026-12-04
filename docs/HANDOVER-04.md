@@ -1,4 +1,4 @@
-# Handover — Parte 4 di 26
+# Handover — Parte 4 di 27
 > Torna all'indice: [HANDOVER.md](./HANDOVER.md) · [README.md](./README.md)
 
 ---
@@ -8,6 +8,60 @@
 <!-- sezione spezzata a sotto-livello: §11 supera da sola il contratto di dimensione, quindi è
      divisa in quattro parti a confini ### — questa continua dal change log della Parte 3 e prosegue
      nella Parte 14, poi nella Parte 17 (coda di luglio). Ribilanciata il 13 ott 2026 -->
+
+### Change log — la Prospettiva Sales passa dal panel, e la sera l'ask cambia contro il verdetto (2026-11-06/07) → §37.16–37.17 (Parte 16)
+
+**Sei commit** (`7abb952` `80bfcbe` `791fb1d` `1b9d25b` `26b8a44` `fc53d8b`).
+
+**Il panel, due giri, nessun agente perso.** Il verdetto precedente era del **12 ottobre** e da
+allora il deck era stato riscritto quattro volte. Rischio 2,3 → **3,3** (il salto più grosso),
+rilevanza 2,8 → **3,7**, credibilità 3,2 → **3,7**, azionabilità 3,2 → **3,8**, chiarezza ferma a
+4,0. Sei «accetto a condizione» su sei in tutti e due i giri — e al 12 ottobre il Direttore Sales
+era un **sì**: le quattro riscritture gli avevano fatto perdere quel sì.
+
+**I quattro rilievi che nessun gate poteva vedere.** In 43 slide non compariva **la piattaforma
+che il Gruppo ha già scelto** per il dato di cliente, e l'interlocutore ne è sponsor pubblico:
+cinque personas su sei, tre dichiaravano che senza quella slide il file non lo inoltrano — nasce
+`domanda/slide-innesto`, costruita sul **loro** comunicato del 5 marzo, che porta anche «acquisto
+biglietti tramite agente AI» fra i traguardi 2026 e **sostituisce una riunione come fonte** del
+capitolo 03. Il numero grande del capitolo sulle agenzie **non erano le agenzie** (i 70.000 sono
+punti vendita sul Regionale, da un comunicato del 2014): ora è **12.400**, loro, dell'ottobre
+2025. La richiesta si fermava un passo prima di diventare una data → nasce `rotta/slide-esito`.
+E quattro capitoli su sette stanno nel perimetro di altre direzioni: due parole sotto ogni
+fermata della mappa e una riga su ogni divisore — ⚠️ **senza riaprire la mappa delle direzioni
+tolta il 4 novembre**, che era l'errore opposto.
+
+⚠️ **E DUE REGRESSIONI, FATTE DALLE CORREZIONI DEL PRIMO GIRO.** Vanno agli atti perché sono la
+classe di errore che il panel esiste per trovare, e questa volta l'ha introdotta la correzione —
+il secondo giro si è ripagato da solo: **una citazione fabbricata** («il mercato che resta» fra
+virgolette e attribuito a lui; il verbatim è un altro, e al primo giro la riga **non aveva
+virgolette ed era giusta») e **un numero inventato al posto di un limite inventato** («12 lingue
+in GA più 5 in beta» dove la fonte dice solo «supports 12 languages»).
+
+**La sera: l'ask cambia, contro il verdetto.** La mezza giornata sui dati della rete agenzie era
+l'unica voce che tutte e sei le personas avevano messo fra le «non toccare», ed era l'unica cosa
+che il Direttore Sales poteva concedere da solo. Esce per **decisione dell'owner**, con la ragione
+agli atti: quella sessione è già intrinseca al lavoro che corre con il presidio digitale e con la
+società tecnologica del Gruppo. Al suo posto **tre cose che può dare solo lui** — il riscontro
+sulle priorità, gli spunti che non abbiamo raccolto, un posto al tavolo quando si pianifica
+l'offerta integrata — e `slide-esito` cambia soggetto: **che cosa va previsto perché una rotta
+diventi un piano**. Dieci righe cadevano con la mezza giornata e sono state riallineate.
+
+**Quattro giri di `/umanizza` sulle due slide nuove**, e due cose che solo i giri hanno preso:
+dopo il Giro 0 le due slide avevano la **stessa forma** ed erano consecutive — le tre voci
+dell'esito non sono parallele ma una **progressione**, e diventano un filo a tre fermate, che
+porta anche la figura che mancava al capitolo; e «quello che si aggiunge è **poco**» era un
+giudizio che la slide non dimostra, diventato «sono due voci».
+
+⚠️ **Trappola di metodo, e vale per ogni app**: lo spazio unificatore scritto come **carattere**
+dentro un heredoc viene appiattito a spazio normale, e il legame non si forma. Non si vede in
+nessuna diff — lo prende solo `audit:wrap`. Si scrive come codice. Stessa famiglia: nel markup di
+un `.astro` la sequenza `\u00a0` **non è un escape** e finisce in pagina come testo, e lì l'ha
+preso `audit:taglio` leggendola come un numero orfano.
+
+**Gate finali**: `copy-audit` 0 HARD e **0 SOFT** su 554 stringhe · `audit:deck` **0 HARD** ·
+`audit:ink` PULITO su 806 blocchi · `audit:taglio` ALLINEATO · `audit:wrap` 17 contro 18 di
+baseline · `astro check` 0 errori.
 
 ### Change log — i tre livelli, i quattro giri di `/umanizza`, la fisarmonica nel motore e la referenza che mancava (2026-11-06) → §37.15 (Parte 16)
 

@@ -1,4 +1,4 @@
-# Handover — Parte 10 di 26
+# Handover — Parte 10 di 27
 > Torna all'indice: [HANDOVER.md](./HANDOVER.md) · [README.md](./README.md)
 
 ---
@@ -66,6 +66,8 @@
 - **[P1] `eni-orbita` non è migrata al motore unico dei dossier** — area: `apps/eni-orbita/src/pages/dossier.astro` (583 righe) · §34.1 · ha il contenuto riservato **dentro il bundle statico**, che è il pattern superato: migrarla significa prima spostarlo su Supabase. Finché resta così, un miglioramento del motore **non la raggiunge**. ⚠️ **Da riverificare con urgenza**: su `trenitalia-connessioni` lo stesso pattern si è rivelato un'esposizione pubblica vera (P0 qui sopra), e questa pagina ha la stessa forma — **controllare se anche il dossier Eni sia leggibile senza gate sul deployato**, prima di trattarla come una pulizia architetturale. (agg. 2026-10-09)
 - **[P1] Intesa — registrare hub, showcase e `deck-audit` quando l'experience esisterà** — area: `apps/intesa-scala-umana`, `deploy.yml` · oggi l'app ha **una sola pagina** e di proposito non è in nessuno dei tre registri (§33.3): una pagina semivuota col nome del cliente su URL pubblico, prima dell'incontro, è solo esposizione. Dopo il 22, se nasce l'experience: card hub, voce showcase, `ROUTE_SETS` + `CWD_ALIAS`, `dev:<slug>` in root, `type` sulla riga `experiences` (oggi non impostato) e **la verifica in `deploy.yml` va spostata** da `…/dossier/index.html` a `…/index.html` (agg. 2026-10-04).
 - **[P1] Ferrari — nota di copertina su fondo chiaro da riverificare a 1280** — area: `apps/ferrari-racing` · la nota è ora a 0,75rem su tre pagine: letta a 1920, non riletta a 1280 su `loop` e `analisi`. Audit a 0 HARD, quindi non è un difetto di resa; è una verifica visiva mancante (agg. 2026-10-01).
+- **[P1] `intesa-esperienza-cliente` — variante 2D dei pop-in: quattro decisioni dell'owner** — §42.18 · note tecniche e link a Experience League (tolti il 13 nov); Adobe Analytics nella colonna di CJA; il nome «Real-Time Activation» (non è un nome di prodotto); quale versione circola dopo il 19. Panel a due giri fatto, verdetti in `docs/Intesa Sanpaolo/PANEL-VERDICT-2026-11-16-round*.md` (scesa dalla Parte 2 il 2026-12-04; agg. 2026-11-16)
+- **[P1] `intesa-esperienza-cliente` — decisioni dell'owner rimaste dal panel del 12 nov** — §42.15 · passaggio Analytics → CJA nel capitolo 03 (P0 per il panel e chiesto dal referente; l'11 l'owner l'aveva rimesso negli approfondimenti); pop-up dell'innesto (~870 parole) negli approfondimenti; cifre Unipol del Summit solo con il via libera scritto dell'account Unipol (verificato il 14 nov: stanno solo nella bozza del deck, in sessione non dette, nessuna registrazione pubblica, §42.17); soppressione dei già clienti in fase 1 (elenco pseudonimizzato o verifica sul CRM) da disegnare con Group Technology e DPO (scesa dalla Parte 2 il 2026-12-04; agg. 2026-11-12)
 
 
 ---

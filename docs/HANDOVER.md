@@ -1,14 +1,16 @@
 # HANDOVER — Experience Design Factory
 
-> Documento di passaggio di consegne. Stato al **2026-12-02**.
+> Documento di passaggio di consegne. Stato al **2026-12-04**.
 > Lingua: italiano per la narrativa, inglese per path/comandi/nomi prodotto.
 > Companion di `CLAUDE.md` (guida agente, sempre valida) e delle memorie in
 > `~/.claude/projects/.../memory/`. Se una cosa qui contraddice il codice, **vince il codice** —
 > segnalalo e aggiorna questo file.
 >
 > **Nuova sessione CC:** l'indice/ordine di lettura è in `docs/README.md`. Leggere **tutti** i
-> `.md` costa ~42k token su 26 parti (ok). **Non** aprire mai i `.pptx`/`.mp4` in `docs/` (binari giganti,
+> `.md` costa ~43k token su 27 parti (ok). **Non** aprire mai i `.pptx`/`.mp4` in `docs/` (binari giganti,
 > git-ignored, non presenti in un clone pulito) — i fatti utili sono già distillati qui (§5.3).
+>
+> 🛡️ **Il 3 dicembre nasce AXA «Quando serve» e «Connessioni Intelligenti» riscrive la fase 1** (change log, Parte 3 · §45, Parte 27 · §36, Parte 8): la Storia per AXA Italia (incontro del 20 gen 2027) passa in giornata da sette momenti uguali a tre atti sulla campagna TV con cinque porte; Trenitalia toglie il meccanismo e le licenze nuove dalla fase 1 e fa un giro di qualità con Hallmark; `compose.py` innesta e riscrive slide ufficiali da altri deck Adobe. ⚠️ Nessuno dei due deck ha un panel sullo stato nuovo: due P0 in Parte 2.
 >
 > 🛰️ **Dal 23 al 28 novembre: «Connessioni Intelligenti» in tre fasi e riordinato per chi decide,
 > Labrador nei comandi d'account, la copia della Storia di Intesa per Awesome, e `centralino-adobe`
@@ -17,7 +19,7 @@
 > sotto launchd: nessun login a mano, nessun «profilo occupato», cache locale di Outlook quando
 > Outlook web non risponde; verificato dal vivo il 28 (`9875e59` nel repo del centralino).
 >
-> 🗂️ **Dal 28 novembre al 2 dicembre nessun commit**: la Factory è uscita come zip di `git archive` verso un collega (solo file tracciati, verificato), e nel working tree c'è lavoro non committato di tre workstream — Trenitalia dopo il panel, `compose.py`, `scripts/documents/` (P1 in Parte 2).
+> 🗂️ **Dal 28 novembre al 2 dicembre nessun commit**: la Factory è uscita come zip di `git archive` verso un collega (solo file tracciati, verificato), e nel working tree c'è lavoro non committato di tre workstream — Trenitalia dopo il panel (committata il 3 dic), `compose.py`, `scripts/documents/` (P1 in Parte 2).
 >
 > 📚 Le notizie in testa più vecchie (dal 6 novembre all'indietro) stanno nella **Parte 26**.
 >
@@ -47,19 +49,19 @@
 
 <!-- HANDOVER-SPLIT -->
 
-Handover splittato per dimensione (contratto `/handover`: ≤1500 righe, ≤48 KB, ≤1800 char per riga). **26 parti.**
+Handover splittato per dimensione (contratto `/handover`: ≤1500 righe, ≤48 KB, ≤1800 char per riga). **27 parti.**
 **Leggi le parti in ordine.** Se devi decidere cosa fare, la Parte 2 basta: è il backlog P0/P1.
 
 - [Parte 1 — §1–7: stato generale, architettura, comandi, tipo per esperienza, UniCredit content model, Admin Console · §9 **Deploy & segreti**](./HANDOVER-01.md) — come è fatta la Factory e come si lavora. §9 è scesa qui dalla Parte 2 il **6 nov**, per far posto al backlog.
-- [Parte 2 — §10 backlog **P0 e P1**](./HANDOVER-02.md) — **leggila per prima**: cosa resta da fare adesso. **19 P0 e 49 P1** al 2 dic. In testa InSalute (online dal 22 nov, senza panel), poi «Ciascuno conta» (Trenitalia, rifatto il 17; manca il panel), poi la Storia di Intesa: check col referente fatto l'11, panel a due giri il 12, branch su `main` dal 13 nov, e prima del 19 le risposte dell'AE, dal 14 nov il panel sullo stato nuovo. Poi Trenitalia Prospettiva e BPER. 1,4 KB di margine.
-- [Parte 3 — §11 change log datato (recente)](./HANDOVER-03.md) — dal **2 dic 2026** (nessun commit; la Factory come zip a un collega) e dal **28 nov** (`centralino-adobe` server condiviso; «Connessioni Intelligenti» in tre fasi e riordinato, due giri di panel; Labrador nei comandi d'account; la copia della Storia di Intesa per Awesome; `account-tidy`) all'indietro: il **22-23 nov** (InSalute online, console, cookie di un altro dominio), dal 13 al **19 nov** la Storia di Intesa e «Ciascuno conta», il **10-11 nov** (Intesa e Prospettiva Sales dopo il dry run), il **9 nov** e il **7 nov**, fino al **6-7 nov** (il panel della Prospettiva Sales e l'ask che cambia). Ribilanciata il 13, l'11, il 17 e il **28 nov** (il 6 nov dei tre livelli nella Parte 4).
+- [Parte 2 — §10 backlog **P0 e P1**](./HANDOVER-02.md) — **leggila per prima**: cosa resta da fare adesso. **21 P0 e 47 P1** al 4 dic. In testa i due panel mancanti del 3 dic (AXA, «Connessioni Intelligenti»), poi InSalute (online dal 22 nov, senza panel), poi «Ciascuno conta» (Trenitalia, rifatto il 17; manca il panel), poi la Storia di Intesa: check col referente fatto l'11, panel a due giri il 12, branch su `main` dal 13 nov, e prima del 19 le risposte dell'AE, dal 14 nov il panel sullo stato nuovo. Poi Trenitalia Prospettiva e BPER. 1,4 KB di margine.
+- [Parte 3 — §11 change log datato (recente)](./HANDOVER-03.md) — dal **3 dic 2026** (AXA «Quando serve», la fase 1 di «Connessioni Intelligenti», `compose.py` che innesta slide ufficiali), dal **2 dic** (nessun commit; la Factory come zip a un collega) e dal **28 nov** (`centralino-adobe` server condiviso; «Connessioni Intelligenti» in tre fasi e riordinato, due giri di panel; Labrador nei comandi d'account; la copia della Storia di Intesa per Awesome; `account-tidy`) all'indietro: il **22-23 nov** (InSalute online, console, cookie di un altro dominio), dal 13 al **19 nov** la Storia di Intesa e «Ciascuno conta», il **10-11 nov** (Intesa e Prospettiva Sales dopo il dry run), il **9 nov** e il **7 nov**, fino al **6-7 nov** (il panel della Prospettiva Sales e l'ask che cambia). Ribilanciata il 13, l'11, il 17, il 28 nov e il **4 dic** (dal 6-7 nov all'indietro nella Parte 4).
 - [Parte 4 — §11 change log datato (seguito)](./HANDOVER-04.md) — dal **6 nov 2026** (i tre livelli e i quattro giri di `/umanizza`) all'indietro, fino al **24 ott**. Ribilanciata l'11, il 13, il 17 e il **28 nov**: le voci più vecchie scendono nella 14.
 - [Parte 5 — §12 puntatori · §13 **Factory Showcase** · §14 Ferrari /scoping](./HANDOVER-05.md) — la vetrina in iperdettaglio, fino a §13.12 (la verifica generale del 3 ott).
 - [Parte 6 — §15 hub e parity · §16 Agos · §17 Brand Visibility e de-AI · §18–20 Ferrari /scoping · §22 **core trasversali**](./HANDOVER-06.md) — §22 contiene la regola sugli stili scoped contro il DOM a runtime e, da §22.y, **la clip nascosta da `prefers-reduced-motion`** con la regola sul misurare nelle condizioni di chi guarda.
 - [Parte 7 — §26 FS Park × Trenitalia (+ **§26.9 la Direzione Sales**) · §27 UniCredit attribution e dossier · §28 MIM](./HANDOVER-07.md) — ⚠️ §26.8 è il dossier che **era esposto senza gate** — chiuso il 15 ott, resta come storia della forma dell'errore; §26.9 è il tavolo nuovo. ⚠️ Per lo stato CORRENTE del deck Trenitalia la fonte non è qui ma **§36 (Parte 8)**.
 - [Parte 8 — §29 pipeline Firefly · §30 Aperture · §31 Isybank · **§36 Trenitalia riscritta (9 ott)**](./HANDOVER-08.md) — §36 è lo stato corrente di «Connessioni Intelligenti»: design system letto, sfondi e clip, diagrammi, schermo da muro, incoerenze fra slide, il panel a due giri e, in **§36.9, il perimetro ridotto a due fonti** la sera del 9 (posteriore al panel); **§36.10-11 sono lo stato corrente**: i casi su Target in tre passi in fila, panel a due giri, e la sera del 23 il CRM al secondo passo.
 - [Parte 9 — §21 Experience Atelier · §23 redesign E2E · §24 Eni · §25 core responsive e nav](./HANDOVER-09.md).
-- [Parte 10 — §10.b backlog: **i trentasei P1 di fondo**](./HANDOVER-10.md) — la coda della §10: quello che non decide la settimana ma non è chiuso. **Alleggerita l'11 nov**: i 49 P2 e le note non azionabili sono usciti nella Parte 22, e la parte passa da 0,4 a **25,0 KB** di margine.
+- [Parte 10 — §10.b backlog: **i trentotto P1 di fondo**](./HANDOVER-10.md) — la coda della §10: quello che non decide la settimana ma non è chiuso. **Alleggerita l'11 nov**: i 49 P2 e le note non azionabili sono usciti nella Parte 22, e la parte passa da 0,4 a **25,0 KB** di margine.
 - [Parte 11 — §33 **Intesa «Su scala umana»** · §34 **il motore unico dei dossier**](./HANDOVER-11.md) — la stanza del 22 ott e il motore che regge tutti i dossier. **§35 (l'altra Intesa) è la Parte 15**, in fondo. §33.8 e §33.9 sono le due giornate del 9 ott: quello che hanno detto le registrazioni, il giro di critica, e il taglio da dieci minuti che non può più divergere dal percorso intero. Dal **21 ott** anche **§33.10**: la revisione del 20 ott, l'ordine degli obiettivi e l'affondo sul decisioning.
 - [Parte 12 — §32 **Poste «Sei domande»**, §32.1–32.9](./HANDOVER-12.md) — uscita dalla Parte 8 per dimensione, e spezzata a sotto-livello il 7 ott sera perché §32 da sola superava i 48 KB: qui vincoli, struttura, skin, i tre giri di panel e le otto domande portate alla fonte.
 - [Parte 13 — §32 **Poste**, seguito: §32.10–32.12](./HANDOVER-13.md) — le sei giornate che hanno riscritto il deck: la verifica alla fonte del 6–7 ott (rollout ≠ GA, l'«apri in Workspace» ridimensionato), **§32.11 la mattina dell'incontro**, e **§32.12 il pomeriggio e la sera** (la riunione nel deck, l'anteprima rapida, il video intero in tre tratti).
@@ -76,3 +78,4 @@ Handover splittato per dimensione (contratto `/handover`: ≤1500 righe, ≤48 K
 - [Parte 24 — §42.17-25 **Storia di Intesa**, dal 13 al 18 novembre · §44 **InSalute «Dalla parte dell'assicurato»**](./HANDOVER-24.md) — §44: la Prospettiva del 24 nov e il motore di replica HTML → `.pptx` (17 sera); §42.17-25: innesto a carte, mappa delle capacità, grafo delle identità, attribuzione come pannello di CJA, sala ibrida (13-15 nov); i pop-in in 3D e 2D dietro `?pop3d=1`, le due call del 16, Sankey, video nuovo di Coworker, script a ogni pagina, presentatore e scaletta, CJA ovunque (16-18 nov). Pubblicato fino a `ab68627`.
 - [Parte 25 — §42.26-38 **Storia di Intesa**, 18-20 novembre, e la sua **edizione da distribuire** (A `/intesa-storia/`, B `/intesa-storia-insieme/`)](./HANDOVER-25.md) — build lettura nel motore, contatore `0040`; versione B con modulo anonimo, riepilogo con soglie nel database (`0041`), card per funzione, slide a passi (§42.28-32); «Fateci una domanda» sempre a vista e contatore solo sul sito vero (§42.33); il contatto facoltativo e il suo ritiro per le regole privacy (`0042`→`0043`, §42.34-35); panel giro 1 applicato, card Targeting (`0044`), riepilogo curato dal referente (`0045`), sei contatti (§42.36); scadenza a 90 giorni con `pg_cron` (`0046`, §42.37).
 - [Parte 26 — **le notizie in testa al manifest, archivio** (dal 6 novembre 2026 all'indietro)](./HANDOVER-26.md) — creata il 28 nov 2026 perché il manifest era al tetto: i riassunti di giornata che stavano qui, così come erano scritti.
+- [Parte 27 — §45 **AXA Italia «Quando serve»** (Storia, 3 dic 2026)](./HANDOVER-27.md) — creata il **4 dic**: la Storia per l'incontro del 20 gen 2027, le due stesure del 3 dic, i token nuovi del motore dei dossier, il falso positivo `.ex-frase` corretto in `deck-audit`. Scritta dai messaggi di commit: la completa chi possiede l'experience.
