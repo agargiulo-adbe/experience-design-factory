@@ -1,4 +1,4 @@
-# Handover — Parte 12 di 27
+# Handover — Parte 12 di 28
 > Torna all'indice: [HANDOVER.md](./HANDOVER.md) · [README.md](./README.md)
 
 ---

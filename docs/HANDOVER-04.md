@@ -1,4 +1,4 @@
-# Handover — Parte 4 di 27
+# Handover — Parte 4 di 28
 > Torna all'indice: [HANDOVER.md](./HANDOVER.md) · [README.md](./README.md)
 
 ---
@@ -8,6 +8,75 @@
 <!-- sezione spezzata a sotto-livello: §11 supera da sola il contratto di dimensione, quindi è
      divisa in quattro parti a confini ### — questa continua dal change log della Parte 3 e prosegue
      nella Parte 14, poi nella Parte 17 (coda di luglio). Ribilanciata il 13 ott 2026 -->
+
+### Change log — il motore .pptx prende i trattamenti, i comandi d'account diventano espliciti (2026-11-07) → §39 (Parte 21)
+
+- `5b19769` **`scripts/pptx/compose.py` cresce di 104 righe: trattamenti e geometria.** È il motore
+  dei deck consegnati come **file**, ed è di tutti i clienti — i builder lo importano e restano
+  contenuto puro, quindi un miglioramento qui vale per ogni deck futuro (regola «un artefatto, un
+  design system» in `CLAUDE.md`). Insieme: rifiniture di `scripts/account-tidy.py` e di
+  `docs/Claude/email.py` (il generatore delle bozze Outlook, corpo 11pt e interlinea 1,15), e
+  **`/account-open` e `/account-close` più espliciti** (+88 righe fra i due comandi).
+  ⚠️ **Nessuna experience toccata**: nessun gate di deck si apre, e il gate panel 3.4 non lo guarda.
+- `3bc2104` **`account-tidy.py`: un accordo quadro è un contratto, non un'analisi.** Due regole di
+  smistamento sbagliavano su file veri. «framework agreement», «accordo quadro», «amendment»,
+  «addendum» e «annex» non portano `signed` nel nome e finivano in `03-analisi`: una fonte di
+  primo livello classificata come materiale di lavoro. E `data.xlsx` — il nome che i gestionali
+  danno agli export scaricati a mano — non veniva agganciato da `_data`, che cerca il suffisso:
+  serve il nome per intero. Entrambe trovate smistando materiale d'account, non leggendo il codice.
+- ✅ **Il working tree è pulito, e due voci di backlog si chiudono con lui.** Il `[P1]` «sedici file
+  modificati e non committati» (agg. 5 nov) e il `[P2]` «working tree non pulito» (agg. 19 ott)
+  descrivevano lo stesso lavoro in sospeso di più workstream: le nove modifiche su
+  `intesa-esperienza-cliente` sono entrate la notte fra il 6 e il 7, il resto con `5b19769`.
+  Verificato file per file con `git diff --quiet HEAD`. Erano il rischio da cui sono nati i 18
+  file di TIM finiti su `main` per un `git add -A` (§38): chiuso finché resta pulito.
+
+
+### Change log — Intesa, la Storia: i quattro giri di `/umanizza`, e un occhiello mai tradotto (2026-11-06/07) → §42 (Parte 18)
+
+**Quattro commit** (`7ea2762` `a144a21` `1eca541` `e15d136`) su `apps/intesa-esperienza-cliente`,
+da un'altra sessione. Il giro completo su **53 slide**, lette a stato pienamente rivelato — nel
+deck i substep si aprono con ↓ e non con →, e la prima cattura le mostrava a metà.
+
+**Prima dei giri, la base.** Il lavoro di copertina del 5 novembre era nel working tree e mai
+committato: committato da solo, perché la base di un giro va committata prima dei giri. Nello
+stesso tree c'erano otto file di un **Giro 1 interrotto** che portava `copy-audit` da 4 SOFT a 0
+**imbottendo le frasi**, e faceva scendere il Gulpease su cinque pagine su cinque toccate.
+Riportati a HEAD su decisione dell'autore: è il caso da manuale di un contatore che scende
+mentre il testo peggiora.
+
+**Giro 0 — il messaggio.** Tre titoli che funzionavano per qualunque cliente, riscritti: «Dalla
+prima scintilla creativa alla distribuzione su ogni canale» → «Adobe ha due metà. Oggi parliamo
+di quella che arriva al cliente»; e il titolo che *contava* i riquadri invece di dire che cosa
+dicono → «Leader nei quattro Forrester Wave del 2026 che riguardano questo tavolo». Una
+**ricostruzione che sembrava un dato vero**: i quattro numeri grandi dell'imbuto, in un deck per
+una banca, si leggono come i suoi — «ordini di grandezza illustrativi» stava solo nella riga di
+fonte a 12px, e ora le didascalie dicono «· illustrativo». E **la domanda più dura della stanza**
+(«perché non costruirlo in casa?») era in fondo a una riga di fonte: adesso è una chiusa che si
+legge. ⚠️ Affiancata e non impilata — in colonna il titolo finiva sopra la safe-area a 1440 e
+1280 (check `c`, HARD).
+
+**Giri 1-3.** `copy-audit` 4 → **0 SOFT** su 1.178 stringhe; il trattino-perno chiuso con la
+**virgola** e non con i due punti, perché il deck ha già sedici perni e la cadenza è quella —
+misurati prima di toccare, riverificati dopo: **16 → 16, telai 42 → 42, tolti e non spostati**.
+Gli a capo: 18 rilievi e 8 parole appese → **zero in tre passate** (18 → 13 → 11), perché legare
+sposta il punto di rottura. La misura ha trovato una pagina fuori scala — `analytics`, Gulpease
+67,7 IT / 66,4 EN — e l'ha **lasciata stare**: è la slide tecnica di migrazione, la densità è
+appropriata. Lì però lo sguardo ha preso quello che nessun gate vede: fra `</span>` e `<a>` c'era
+un a capo, e in resa usciva «Workspace ( quick start)». E su `circolo/slide-due-ritorni` una
+**banda vuota di 549px** misurata e non stimata, riequilibrata per id a 171px.
+
+**L'orecchio, ed è dove il giro si è ripagato.** I fatti di terzi non sono stati pingati: aperti
+e cercati. Tutti confermati alla fonte — i quattro Forrester Wave col trimestre esatto, e le due
+referenze bancarie con i loro numeri. Otto interventi sull'inglese invisibili a ogni conteggio.
+E **un occhiello che non era mai stato tradotto**: `risultati/slide-italia` lo teneva in un `<p>`
+invece che in un `<T>`, e in inglese la pagina usciva con una riga in italiano in mezzo a tutto
+il resto. **Unico caso in tutto il deck, e non lo vedeva nessun gate** — né `copy-audit`, né
+`audit:deck`, né le lenti: per loro è testo in pagina e basta. Si vede guardando la slide
+nell'altra lingua, che è il mestiere del Giro 3.
+
+⚠️ **Il panel è del 30 ottobre e non copre niente di tutto questo**: è il P0 in testa alla
+Parte 2, con l'incontro il 19 novembre e il check col referente l'11.
 
 ### Change log — la Prospettiva Sales passa dal panel, e la sera l'ask cambia contro il verdetto (2026-11-06/07) → §37.16–37.17 (Parte 16)
 
@@ -519,68 +588,3 @@ primo giro di sfondi aveva **la luce al centro**, cioè dove va il titolo. Le cl
 chiaro sotto il titolo: **5,19:1 nel caso peggiore** contro i 3:1 richiesti. **Il marchio** era
 ancora il segnaposto del template, con il commento «da sostituire» nel file: ora è l'innesto, e
 la gerarchia sta nel **peso del tratto** perché a 16px l'opacità faceva sparire la linea.
-
-### Change log — ancore, non prosa: la regola entra nel template, nei gate e in tutti i deck (2026-10-24) → §40 (Parte 18)
-
-**Il drill-down si apre su figure, non su paragrafi.** La regola «ancore, non prosa» era
-risolta a metà: la pagina restava pulita e il «Scopri come» diventava quattro paragrafi dietro
-un bottone — lo stesso muro di testo, nascosto nel posto peggiore, perché quel blocco in sala si
-apre **per rispondere a una domanda**. Nascono `Dettaglio` e `DettaglioVoce` nel motore: per
-ogni voce un micro-diagramma che si muove, l'ancora che lo nomina, una riga col fatto. La copia
-arriva **per slot e non per prop**, se no `copy-audit` non la vede (378 → 426 stringhe
-misurate). Memoria: `drill-down-e-una-figura`.
-
-Tre trappole, tutte misurate: **il corpo va in `rem`, non in `vw`** — il `clamp(rem, vw, tetto)`
-vale per il testo *dentro* un SVG, e legato al viewport cresceva il doppio della colonna, con
-`audit:wrap` che a 3840 tirava su **22 preposizioni appese**; su schermo basso si restringe **il
-disegno, mai il tipo**; e una voce sola va **in riga**, perché a tutta larghezza è
-un'illustrazione e ristretta è un francobollo.
-
-**`audit:ink` ora apre ogni «Scopri come» prima di misurare**: a blocco chiuso quel testo non lo
-guardava nessun gate, ed è la trappola nota (`.hiw-body` non dichiara un colore). Su Intesa i
-blocchi misurati passano da 194 a **241**. Passato anche sugli altri tre deck col drill-down:
-`intesa-scala-umana` e `trenitalia-prospettiva-sales` puliti, ⚠️ **`generazioni-maxmara` ha 73
-blocchi sotto AA** — cammello su avorio usato come inchiostro, preesistente (P1 nuovo).
-
-**Il template genera la forma giusta dal primo giorno** — un `Dettaglio` a tre figure e un
-vocabolario di partenza con cinque meccanismi — e **finalmente dichiara l'anteprima del link**:
-scriveva i meta a mano senza `og:image`, così ogni experience generata nasceva col riquadro
-grigio. Da 167 a **175 pagine su 175** (memoria `og-meta-scritti-a-mano`). ⚠️ La lezione:
-**quando una regola gradua a componente del motore, il template si aggiorna nello stesso giro**,
-se no la regola vale per il passato e non per il futuro.
-
-**La coda di frase orfana — famiglia `F` di `audit:wrap`.** `text-wrap: balance` bilancia le
-righe e non sa niente delle frasi: un titolo di due frasi si spezza dentro la prima e lascia
-una parola più il punto a capo da sole. Sei casi trovati. ⚠️ **Il rimedio non è lo spazio
-unificatore**: legare la frase intera la rende inseparabile e sborda (check `c`, HARD). È
-`.ex-frase { display: inline-block }`, con due trappole — `vertical-align: top`, e `display:
-block` sugli `<span>` di lingua dentro `<T>`, che restano inline e si sovrappongono di quindici
-pixel, che è esattamente ciò che il check `e` guarda. Memoria: `coda-di-frase-orfana`.
-### Change log — il catalogo del motore, il ritmo, e le slide che si leggono da fondo sala (2026-10-24) → §40 (Parte 18)
-
-**`pnpm deck:catalogo` e `pnpm audit:ritmo`.** Misurato su nove deck: **26 slide su 213 (il
-12%) portano un elemento visivo**, e sei deck su nove usano una struttura sola — mentre il
-motore ha **30 blocchi e 11 scene di meccanismo** mai aperti. Il repo aveva già imparato questa
-lezione **per i `.pptx`** (il catalogo dei 166 layout, i check `D`/`V`/`G`) e per l'HTML non
-esisteva né il catalogo né i check. `audit:ritmo` misura `R` due slide consecutive dello stesso
-tipo, `G` quattro di fila senza elemento visivo, `V` la pagina coperta. Memoria:
-`catalogo-prima-di-comporre`.
-
-**Due difetti del motore trovati usando le scene**, corretti per tutti: `personalize` attenuava
-le opzioni scartate a `opacity: 0.2` — testo a **1,5:1 su bianco** — e ora marca `data-scartato`
-lasciando il contrasto alla pelle; e una fase non ancora entrata va a `visibility: hidden`, se
-no i gate misurano testo invisibile e i lettori di schermo lo leggono.
-
-**Le slide si leggono da fondo sala, e ora si misura** (famiglia `S` di `audit:ritmo`, con
-`--sala` a 3840×2160). Il contratto di leggibilità è tarato su 1920, dove il corpo minimo è
-l'**1,3% dell'altezza**; `wallScale` alza la radice sopra i 3200 e **non basta**: misurato, a
-3840 il corpo più piccolo di una figura scendeva allo **0,97%** — su una parete, che si guarda
-da più lontano, il rapporto *scendeva*. Il testo dentro una figura si lega al viewport con
-`clamp(rem, vw, tetto)`, mai alla sola radice.
-
-
-
-
-
-
----

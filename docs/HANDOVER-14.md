@@ -1,4 +1,4 @@
-# Handover — Parte 14 di 27
+# Handover — Parte 14 di 28
 > Torna all'indice: [HANDOVER.md](./HANDOVER.md) · [README.md](./README.md)
 
 ---
@@ -8,6 +8,72 @@
 <!-- sezione spezzata a sotto-livello: §11 supera da sola il contratto di dimensione ed è divisa
      fra Parte 3 (recente), Parte 4 (seguito), questa e la Parte 17 (coda di luglio 2026), creata
      il 12 ott per fare posto al change log dell'11-12 ott. I confini sono tutti a un ### -->
+
+### Change log — ancore, non prosa: la regola entra nel template, nei gate e in tutti i deck (2026-10-24) → §40 (Parte 18)
+
+**Il drill-down si apre su figure, non su paragrafi.** La regola «ancore, non prosa» era
+risolta a metà: la pagina restava pulita e il «Scopri come» diventava quattro paragrafi dietro
+un bottone — lo stesso muro di testo, nascosto nel posto peggiore, perché quel blocco in sala si
+apre **per rispondere a una domanda**. Nascono `Dettaglio` e `DettaglioVoce` nel motore: per
+ogni voce un micro-diagramma che si muove, l'ancora che lo nomina, una riga col fatto. La copia
+arriva **per slot e non per prop**, se no `copy-audit` non la vede (378 → 426 stringhe
+misurate). Memoria: `drill-down-e-una-figura`.
+
+Tre trappole, tutte misurate: **il corpo va in `rem`, non in `vw`** — il `clamp(rem, vw, tetto)`
+vale per il testo *dentro* un SVG, e legato al viewport cresceva il doppio della colonna, con
+`audit:wrap` che a 3840 tirava su **22 preposizioni appese**; su schermo basso si restringe **il
+disegno, mai il tipo**; e una voce sola va **in riga**, perché a tutta larghezza è
+un'illustrazione e ristretta è un francobollo.
+
+**`audit:ink` ora apre ogni «Scopri come» prima di misurare**: a blocco chiuso quel testo non lo
+guardava nessun gate, ed è la trappola nota (`.hiw-body` non dichiara un colore). Su Intesa i
+blocchi misurati passano da 194 a **241**. Passato anche sugli altri tre deck col drill-down:
+`intesa-scala-umana` e `trenitalia-prospettiva-sales` puliti, ⚠️ **`generazioni-maxmara` ha 73
+blocchi sotto AA** — cammello su avorio usato come inchiostro, preesistente (P1 nuovo).
+
+**Il template genera la forma giusta dal primo giorno** — un `Dettaglio` a tre figure e un
+vocabolario di partenza con cinque meccanismi — e **finalmente dichiara l'anteprima del link**:
+scriveva i meta a mano senza `og:image`, così ogni experience generata nasceva col riquadro
+grigio. Da 167 a **175 pagine su 175** (memoria `og-meta-scritti-a-mano`). ⚠️ La lezione:
+**quando una regola gradua a componente del motore, il template si aggiorna nello stesso giro**,
+se no la regola vale per il passato e non per il futuro.
+
+**La coda di frase orfana — famiglia `F` di `audit:wrap`.** `text-wrap: balance` bilancia le
+righe e non sa niente delle frasi: un titolo di due frasi si spezza dentro la prima e lascia
+una parola più il punto a capo da sole. Sei casi trovati. ⚠️ **Il rimedio non è lo spazio
+unificatore**: legare la frase intera la rende inseparabile e sborda (check `c`, HARD). È
+`.ex-frase { display: inline-block }`, con due trappole — `vertical-align: top`, e `display:
+block` sugli `<span>` di lingua dentro `<T>`, che restano inline e si sovrappongono di quindici
+pixel, che è esattamente ciò che il check `e` guarda. Memoria: `coda-di-frase-orfana`.
+
+### Change log — il catalogo del motore, il ritmo, e le slide che si leggono da fondo sala (2026-10-24) → §40 (Parte 18)
+
+**`pnpm deck:catalogo` e `pnpm audit:ritmo`.** Misurato su nove deck: **26 slide su 213 (il
+12%) portano un elemento visivo**, e sei deck su nove usano una struttura sola — mentre il
+motore ha **30 blocchi e 11 scene di meccanismo** mai aperti. Il repo aveva già imparato questa
+lezione **per i `.pptx`** (il catalogo dei 166 layout, i check `D`/`V`/`G`) e per l'HTML non
+esisteva né il catalogo né i check. `audit:ritmo` misura `R` due slide consecutive dello stesso
+tipo, `G` quattro di fila senza elemento visivo, `V` la pagina coperta. Memoria:
+`catalogo-prima-di-comporre`.
+
+**Due difetti del motore trovati usando le scene**, corretti per tutti: `personalize` attenuava
+le opzioni scartate a `opacity: 0.2` — testo a **1,5:1 su bianco** — e ora marca `data-scartato`
+lasciando il contrasto alla pelle; e una fase non ancora entrata va a `visibility: hidden`, se
+no i gate misurano testo invisibile e i lettori di schermo lo leggono.
+
+**Le slide si leggono da fondo sala, e ora si misura** (famiglia `S` di `audit:ritmo`, con
+`--sala` a 3840×2160). Il contratto di leggibilità è tarato su 1920, dove il corpo minimo è
+l'**1,3% dell'altezza**; `wallScale` alza la radice sopra i 3200 e **non basta**: misurato, a
+3840 il corpo più piccolo di una figura scendeva allo **0,97%** — su una parete, che si guarda
+da più lontano, il rapporto *scendeva*. Il testo dentro una figura si lega al viewport con
+`clamp(rem, vw, tetto)`, mai alla sola radice.
+
+
+
+
+
+
+---
 
 ### Change log — la console porta al dossier, l'Intesa trova la sua cifra e un affondo, la Prospettiva dice con che cosa si fa (2026-10-20) → §33.10 (Parte 11), §37.12 (Parte 16), commit `836255f` `171eb5d` `6299f6d` `8ee387a` `4269b4a` `40d50ba`
 
@@ -99,30 +165,3 @@ Lo strato operativo smette di dire solo **che cosa sta succedendo** e dice **a c
 - **Due conseguenze.** **Agos** compensava l'errore con un override non condizionato (`[data-deck] .deck-progress`, chiaro sempre): corretto il motore, il contatore chiaro sarebbe finito su fondo chiaro — adesso è scopato alla superficie. **Trenitalia** perde il ripiego per-app che marcava le slide chiare con `data-dark="false"` dal BaseLayout: lo fa il motore, per tutti.
 - Audit dopo: trenitalia `--tv` 373 controlli **0 HARD**, agos 137 controlli **0 HARD** (47 soft = baseline storica). Build dei 16 pacchetti verde.
 - ⚠️ **Resta da guardare**: sette app portano un override non condizionato del contatore (`aperture-email`, `atelier`, `eni-orbita`, `isybank-momento`, `mim-alfabeti`, `poste-sei-domande` oltre ad Agos, ora corretta). Oggi non fanno danno perché su quelle app nessuna slide cambia verdetto, ma è la stessa trappola: se una slide chiara comparisse, il contatore sparirebbe.
-
-### Change log — Trenitalia: il design system vero, la grafica, e due giri di panel (2026-10-09) → §36 (Parte 8), commit da `cc5e222` ad `a81579e`
-
-- **La pelle era inventata e adesso è letta** (`cc5e222`). Il deck girava su rosso #E2001A — che è il corporate del Gruppo FS, non quello del sito — su un'**ambra #F5A623 che non esiste in nessuna fonte FS**, e su Space Grotesk. `pnpm brand:tokens` su trenitalia.com restituisce un design system che **si nomina da solo**: `.color-primary-blu` #2f394e (285 occorrenze), `.color-red` #d91835 (34), `.color-primary-green` #006666 (9), **Poppins** 26 volte — e Poppins è distribuibile, quindi niente sostituta. Due estensioni dichiarate perché il sito non ha un tema scuro: il fondo #1b2230 (lo stesso #2f394e abbassato) e le schiariture #ff8d9d / #4fbdb4 per il testo, perché i pieni danno 3,14:1 e 2,35:1.
-- **Gli sfondi c'erano ma non si vedevano**: `opacity-12` sotto un velo al 90%, cioè annullati. Venti immagini Firefly su tutte le slide con uno scrim **radiale** (denso al centro, leggero ai bordi) e due clip in loop su copertina e chiusure. Il **primo giro di generazione è stato buttato**: con gli esadecimali nel prompt e le parole «rete/nodi/flusso» il modello ha consegnato neon ciano, arancio nonostante il negative, e la stessa prospettiva in cinque immagini su ventidue. Rifatto con `contentClass: 'photo'` e parole di colore.
-- **Tredici diagrammi** da una libreria di cinque componenti (`DiagFlusso` · `DiagSoglia` · `DiagStrati` · `DiagFasi` · `DiagIncrocio`), ognuno con la sua variante per fondo chiaro, al posto del testo che già dicevano. `wallScale` su tutte le pagine dopo un giro `--tv` a 0 HARD: il check `i` scende da 99 a 31, e 94 di quei 99 stavano a 2560 e 3840.
-- **Incoerenze fra slide** (`60b0335`, `2fcf223`), il grosso visibile solo confrontandole: il nome della clean room era «Adobe Data Collaboration» — verificato su Experience League, il prodotto è **Adobe Real-Time CDP Collaboration**; lo stesso componente rendeva in due modi perché gli aggiustamenti erano finiti in `<style>` dentro un ramo solo; due copertine di capitolo su dieci erano **bianche su bianco**; «L'opportunità» aveva due trattamenti; il ramo FS Park **non nominava mai la foundation Salesforce di Gruppo**, a cui l'altro ramo dedica una slide e che comprende FS Park per nome.
-- **Un difetto del motore, non dell'app** (`39efb3b`): `DARK_CLASSES` in `deck.ts` tiene per scura la classe della superficie *inverse*, vero nelle experience a dominante chiara e falso nelle quattro a dominante scura — su `/scenario/` la firma co-brand era bianca su #f8f9fa. Aggirato qui, registrato come **P1** per il core.
-- **Panel review, due giri** (`551c5cb`, `0f3714b`, `c327e16`, `a81579e`) con **il responsabile del digitale di Trenitalia** come stakeholder principale e cinque altri ritratti. Medie da **2,17 → 4,00** (credibilità dei fatti), 2,33 → 3,50, 3,17 → 4,00, 2,00 → 3,50, 2,33 → 3,67. Fuori l'**incidente di sicurezza del cliente** usato come leva di vendita (cinque personas su sei si fermavano lì), «100% GDPR-compliant», «da sei perimetri a uno solo»; dentro la **slide del POC** che mancava al ramo Trenitalia, misure con baseline al posto dei «KPI target», e il **varco** fra le fonti di FS Park. ⚠️ Un giro è stato **buttato perché il pacchetto di evidenza mentiva**: lo script di cattura fotografava le slide a metà dissolvenza, e tre personas hanno scritto «questa slide arriva vuota» su slide che si vedono benissimo.
-- Audit `--tv`: **13 rotte × 5 viewport, 373 controlli, 0 HARD**.
-
-### Change log — il guscio sensoriale: marchio, movimento, suono, scala (2026-10-09) → `CLAUDE.md`, `skills/experience-design/references/sensory-shell.md`, commit `f84c767`→`fc28457`
-
-- **Quattro cose che si vedono prima che si legga una riga, e che nessun check faceva fallire** (`f84c767`), ora generalizzate in una regola BINDING e in un reference della skill: **marchio** (ogni experience ha il suo `public/favicon.svg` geometrico — mai una lettera, mai il logo del cliente — e `pnpm brand:icons` ne deriva `icon-192`, `apple-touch-icon` e `og.png`); **movimento** (la clip in loop sta su copertina e chiusura, dove non si parla; `--boomerang` quando la clip deriva e nessuna dissolvenza fa combaciare testa e coda); **suono**; **scala**.
-- **Il suono entra nel motore** con `packages/core/src/blocks/DeckAudio.astro`. Nessuna API genera musica (Firefly video esce muto): la traccia è **Adobe Stock 511567171**, licenziata **dopo averlo chiesto** — licenziare consuma una licenza, quindi si chiede prima — ricucita con un acrossfade di 3s e portata da 26 MB di WAV a **1,8 MB di AAC**. Parte **spenta** col comando in vista: il browser pretende comunque un gesto, quindi «acceso di default» non esiste, esiste «acceso al primo clic», che per chi apre il link è musica a sorpresa. Sale su copertina e chiusura, velo altrove; verificato leggendo `el.volume` (0.42 / 0.10 / 0). ⚠️ Trappola: `k` della dissolvenza va clampato **anche in basso** — il primo rAF può precedere `performance.now()`, il volume negativo faceva lanciare il setter e l'audio non partiva mai, in silenzio.
-- **La scala per la parete.** Il tetto `clamp(…, 1.125rem)` della radice è già raggiunto a 1600px: oltre, **il tipo non cresceva più** (misurato: a 3840 il corpo restava a 18,4px e il contenuto copriva il 34% della larghezza). `DeckContainer` scala la radice a 20/24/28px sopra 2000/2560/3200 e **parte sopra i 1920**, per non invalidare i viewport già verificati. È **opt-in per app** (`<DeckContainer wallScale>`): accesa su tutti i deck insieme, un'altra experience usciva con dieci collisioni testo-su-testo ai soli viewport da muro. Nuovo flag **`--tv`** su `audit:deck` (2560×1440 + 3840×2160).
-- **Il comando audio va dove si cercano i comandi** (`f848e78`): nella barra centrale del deck, in coda a frecce, contatore e schermo intero, con la stessa forma degli altri — una pillola accanto a tre cerchi era un corpo estraneo. Nella barra il **marchio prende il posto del nome scritto**, così scheda del browser e barra dicono la stessa cosa, e il posto liberato porta «Adobe × Intesa Sanpaolo» da tablet in su invece che solo sopra i 1536px. Il selettore è un **guadagno generale** (0,2×–1,5×), non un volume assoluto: moltiplica i livelli per slide invece di sostituirli, così la dinamica decisa in pagina sopravvive a qualunque posizione del cursore. ⚠️ Trappola: spostare il comando dentro la barra lo porta **fuori** da ciò che `transition:persist` protegge, e al primo cambio capitolo moriva con la pagina vecchia — audio acceso e nessun modo per spegnerlo. Ora torna nel nodo persistente su `astro:before-swap`; verificato contando i nodi dopo **due** navigazioni.
-- **Il cursore non anima più la larghezza** (`fc28457`), rilievo del hook di design e legittimo: animare `width` fa ricalcolare il layout a ogni fotogramma, e la barra sta sopra una slide proiettata. Da spento semplicemente non c'è; acceso entra con opacity e transform, composite-only.
-- **La nota di fonte regge anche a dimensione muro** (`252a26a`): il flag `--tv` ha trovato **sei HARD** su `intesa-scala-umana`, tutti sulla stessa coppia di righe — fra prodotti e nota restavano 7px, sotto i 16 che `g` pretende, e `exp` li ri-misurava da aperto. Il margine è ora dichiarato **sulla coppia, in rem**, quindi cresce col tipo e non dipende da chi si ricorda la classe. 0 HARD a 1920/1440/1280 **e** a 2560/3840.
-- **Verifica complessiva**: 16 app buildate, typecheck pulito, audit a 0 HARD su cinque viewport per intesa e poste, screenshot letti a 1920 e 2560, audio e link provati a runtime.
-
-
-
-
-
-
----
