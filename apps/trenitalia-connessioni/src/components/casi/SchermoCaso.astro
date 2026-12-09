@@ -27,21 +27,23 @@ interface Props {
 const { caso: c, versione, mini = false, class: className } = Astro.props as Props;
 const app = c.superfici.length === 1 && c.superfici[0] === 'app';
 const con = versione === 'con';
+const report = c.cornice === 'report';
+const badge = c.schermo.badge ?? (c.id === 'geo' ? 'per questa area' : c.config === 'c' ? 'per questo profilo' : 'per chi ha già cercato');
 ---
 <div
-  class:list={['sc', app ? 'sc--app' : 'sc--web', con ? 'sc--con' : 'sc--oggi', mini && 'sc--mini', className]}
+  class:list={['sc', app ? 'sc--app' : 'sc--web', con ? 'sc--con' : 'sc--oggi', report && 'sc--report', mini && 'sc--mini', className]}
   aria-hidden="true"
 >
   {!app && (
     <div class="sc-url">
-      <span>{c.schermo.dove}</span>
+      <span>{report && !con ? 'Adobe Analytics' : c.schermo.dove}</span>
     </div>
   )}
   <div class="sc-top">
-    <span class="sc-top-m">Trenitalia</span>
+    <span class="sc-top-m">{report ? (con ? 'Customer Journey Analytics' : 'Adobe Analytics') : 'Trenitalia'}</span>
     <span class="sc-top-r"><i></i><i></i></span>
   </div>
-  {!app && !mini && (
+  {!app && !mini && !report && (
     <div class="sc-cerca">
       <span>Da</span><span>A</span><span>Data</span><b>Cerca</b>
     </div>
@@ -52,7 +54,7 @@ const con = versione === 'con';
       <>
         <p class="sc-h">
           <span>{lega(c.schermo.titolo)}</span>
-          <em class="sc-badge">{c.id === 'geo' ? 'per questa area' : c.config === 'c' ? 'per questo profilo' : 'per chi ha già cercato'}</em>
+          <em class="sc-badge">{badge}</em>
         </p>
         <ul class="sc-tess">
           {c.schermo.tessere.map((t) => (
@@ -103,6 +105,8 @@ const con = versione === 'con';
     display: flex; align-items: center; justify-content: space-between;
     padding: 0.45rem 0.8rem; background: var(--color-rosso);
   }
+  /* Il report: stessa cornice, senza il rosso di marchio, che è del sito. */
+  .sc--report .sc-top { background: var(--color-ardesia); }
   .sc-top-m { font-family: var(--font-display); font-weight: 700; font-size: clamp(0.95rem, 1vw, 1.08rem); color: var(--color-bianco); }
   .sc-top-r { display: flex; gap: 0.3rem; }
   .sc-top-r i { width: 0.7rem; height: 0.7rem; border-radius: 0.15rem; background: rgba(255, 255, 255, 0.45); }

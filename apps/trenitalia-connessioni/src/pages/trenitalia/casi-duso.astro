@@ -33,7 +33,7 @@ import SchermoCaso from '../../components/casi/SchermoCaso.astro';
 import FlussoCaso from '../../components/casi/FlussoCaso.astro';
 import { href } from '@edf/core/utils/url.js';
 import { rotte, CORTO } from '../../data/percorso';
-import { CASI, CONFIG } from '../../data/casi-duso';
+import { CASI, CASI_STRADE, CONFIG } from '../../data/casi-duso';
 
 const base = import.meta.env.BASE_URL;
 const { next, prev } = rotte('trenitalia/casi-duso');
@@ -42,8 +42,9 @@ const { next, prev } = rotte('trenitalia/casi-duso');
    casi diversi» nomina: ci si arriva da lì per ancora (#slide-caso-<id>) e lì si
    torna. Copertina, matrice e chiusura parlano ancora di fasi in fila e restano
    spente; il quinto caso (sito e app) non è citato nelle due strade. */
-const CITATI = ['geo', 'interesse', 'oro', 'upgrade'];
-const visti = CORTO ? CASI.filter((c) => CITATI.includes(c.id)) : CASI;
+const ORDINE_STRADE = ['perdita', 'geo', 'interesse', 'ripresa', 'venduto', 'oro', 'upgrade'];
+const tutti = [...CASI, ...CASI_STRADE];
+const visti = CORTO ? ORDINE_STRADE.map((id) => tutti.find((c) => c.id === id)!) : CASI;
 const ritorno = href(base, '/trenitalia/convergenza') + '#slide-casi';
 const avanti = CORTO ? ritorno : href(base, next);
 const indietro = CORTO ? ritorno : href(base, prev);
@@ -53,7 +54,8 @@ const currentPath = Astro.url.pathname;
 const QUANDO: Record<string, string> = CORTO
   ? { a: 'da subito, con gli strumenti di oggi', b: 'utenti, anche senza login', c: 'clienti conosciuti, con il login' }
   : { a: 'con gli strumenti di oggi', b: 'dalla fase 1', c: 'dalla fase 2, con il login' };
-const serveA = (id: string) => CONFIG.find((k) => k.id === id)?.serveBreve ?? '';
+const SERVE_STRADE: Record<string, string> = { b: 'Una chiave condivisa fra i due siti e Real-\u2060Time\u00a0Activation.' };
+const serveA = (id: string) => (CORTO && SERVE_STRADE[id]) || (CONFIG.find((k) => k.id === id)?.serveBreve ?? '');
 
 
 /**
@@ -68,6 +70,9 @@ const SFONDI: Record<string, string> = {
   oro: 'tc-quiete',
   upgrade: 'tc-acciaio',
   app: 'rl-pensilina',
+  perdita: 'tr-tetto',
+  ripresa: 'rl-banchina',
+  venduto: 'tc-strati',
 };
 ---
 <BaseLayout title="Che cosa ci faccio — i casi d'uso" branch="trenitalia">
@@ -180,8 +185,8 @@ const SFONDI: Record<string, string> = {
             per ogni caso, cinque volte lo stesso schema. Il percorso del dato si
             mostra una volta, sul primo caso; gli altri stanno in appendice. */}
         <dl class="cs-fascia" data-reveal data-reveal-delay="0.28">
-          <div><dt>Serve</dt><dd>{lega(serveA(c.config))}</dd></div>
-          <div><dt>Si misura su</dt><dd>{lega(c.kpi.slice(0, 2).map((k, n) => (n ? k.charAt(0).toLowerCase() + k.slice(1) : k)).join('; '))}</dd></div>
+          <div><dt>Serve</dt><dd>{lega(c.serve ?? serveA(c.config))}</dd></div>
+          <div><dt>Si misura su</dt><dd>{lega(c.kpi.slice(0, 2).filter(Boolean).map((k, n) => (n ? k.charAt(0).toLowerCase() + k.slice(1) : k)).join('; '))}</dd></div>
         </dl>
       </Slide>
 

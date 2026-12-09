@@ -192,7 +192,13 @@ export interface Caso {
     titolo: string;
     /** Le tessere che cambiano: una cosa e la sua cifra. */
     tessere: { t: string; n: string }[];
+    /** L'etichetta accanto al titolo, quando non è quella di default. */
+    badge?: string;
   };
+  /** `report`: a destra non c'è la pagina del sito ma il report che si legge. */
+  cornice?: 'report';
+  /** Che cosa serve, quando non è quello della sua configurazione. */
+  serve?: string;
   /**
    * I tre gesti, ciascuno col prodotto che lo esegue. Sono tre e non quattro
    * perché il quarto nessuno se lo ricorda, e il terzo — la misura — è quello
@@ -564,6 +570,94 @@ export const CASI: Caso[] = [
  * accanto ai gesti sono quelle che la documentazione pubblica elenca, non
  * etichette nostre.
  */
+/**
+ * I TRE CASI DELLE DUE STRADE CHE NON AVEVANO UN DETTAGLIO, 9 dic 2026.
+ *
+ * La slide «Ogni strada accende casi diversi» nomina sette voci; quattro erano
+ * già casi scritti, queste tre no. Due sono LETTURE e non proposte a chi viaggia
+ * (`cornice: 'report'`): a destra c'è il report, non la pagina del sito.
+ *
+ * ⚠️ Gli esempi sono NOSTRI, scritti per la sala del 10 dic: non vengono dalle
+ * call e non sono passati dal panel. Stanno fuori da `CASI` di proposito: la
+ * matrice, il flusso e la sessione con Coworker non li conoscono, e i campi che
+ * servono solo a quelle figure qui restano vuoti.
+ */
+const vuoto = {
+  leva: 'conversione' as const, marketer: '', fonti: [] as Fonte[], superfici: ['tcom'] as Superficie[],
+  conversazione: [], push: '', ponte: '', arricchimento: '',
+  flusso: [{ k: '', v: '', e: '' }, { k: '', v: '', e: '' }, { k: '', v: '', e: '' }, { k: '', v: '', e: '' }] as Caso['flusso'],
+  passi: [{ t: '', dove: 'CJA', skill: '' }, { t: '', dove: 'CJA', skill: '' }, { t: '', dove: 'CJA', skill: '' }] as Caso['passi'],
+  giudizio: { misura: '' }, origine: 'adobe' as const,
+};
+export const CASI_STRADE: Caso[] = [
+  {
+    ...vuoto,
+    id: 'perdita', config: 'a', cornice: 'report',
+    titolo: 'Dove si perde la vendita, tratta per tratta',
+    punto: 'I due report diventano una lettura sola: per ogni tratta, quante ricerche arrivano all’acquisto.',
+    oggi: 'Le ricerche stanno in un report e le conferme in un altro: il rapporto fra i due si fa a mano.',
+    viaggiatore: 'Per ogni tratta si vede in quale passaggio cala, e da lì si sceglie il test.',
+    profilo: [
+      { k: 'Ricerche', v: 'per tratta e per giorno' },
+      { k: 'Arrivi e conferme', v: 'per tratta e per giorno' },
+      { k: 'Legame fra le visite', v: 'nessuno' },
+    ],
+    varianti: [
+      { t: 'Ricerche, su trenitalia.com', n: 'un report' },
+      { t: 'Conferme, su Le Frecce', n: 'un altro' },
+    ],
+    oggiSchermo: { titolo: 'Due report separati', nota: 'per tratta, il rapporto non si vede' },
+    schermo: {
+      dove: 'Customer Journey Analytics', titolo: 'Napoli Centrale → Roma Termini', badge: 'esempio',
+      tessere: [{ t: 'Dalla ricerca all’arrivo', n: 'qui cala' }, { t: 'Dall’arrivo alla conferma', n: 'tiene' }],
+    },
+    kpi: ['Ricerche che arrivano all’acquisto, per tratta', 'Il passaggio in cui cala', ''],
+    serve: 'L’accordo sui due Analytics.',
+  },
+  {
+    ...vuoto,
+    id: 'ripresa', config: 'b',
+    titolo: 'L’offerta riproposta a chi ha cercato e non ha comprato',
+    punto: 'Con le visite legate fra i due siti si sa chi ha cercato e non ha comprato: la proposta va solo a loro.',
+    oggi: 'Chi cerca e non compra, alla visita dopo ritrova la home di chiunque. Chi ha comprato, anche.',
+    viaggiatore: 'Alla visita dopo ritrova la sua ricerca, già pronta. Chi ha comprato non la vede.',
+    profilo: [
+      { k: 'Login', v: 'no' },
+      { k: 'Ha cercato', v: 'Torino → Milano, venerdì' },
+      { k: 'Ha comprato', v: 'no' },
+    ],
+    varianti: [{ t: 'La home di oggi', n: 'uguale per tutti' }],
+    oggiSchermo: { titolo: 'Le offerte del momento', nota: 'la stessa pagina anche per chi ha già comprato' },
+    schermo: {
+      dove: 'trenitalia.com', titolo: 'Torino → Milano, venerdì', badge: 'per chi non ha comprato',
+      tessere: [{ t: 'Riprendi la ricerca', n: 'un clic' }, { t: 'I treni di venerdì', n: 'già scelti' }],
+    },
+    kpi: ['Conferme del gruppo, contro un gruppo di controllo', 'Chi avrebbe comprato comunque', ''],
+  },
+  {
+    ...vuoto,
+    id: 'venduto', config: 'b', cornice: 'report',
+    titolo: 'I test misurati sul venduto',
+    punto: 'Oggi un test su trenitalia.com si giudica sui clic. Con le visite legate si giudica sulle conferme.',
+    oggi: 'Il test si chiude sul clic verso Le Frecce: se una variante ha venduto di più non si sa.',
+    viaggiatore: 'Per ogni variante si leggono le conferme d’acquisto, non solo i clic.',
+    profilo: [
+      { k: 'Variante vista', v: 'A o B' },
+      { k: 'Ricerca', v: 'la tratta e il giorno' },
+      { k: 'Conferma su Le Frecce', v: 'sì o no' },
+    ],
+    varianti: [{ t: 'Variante A', n: 'clic' }, { t: 'Variante B', n: 'clic' }],
+    oggiSchermo: { titolo: 'Esito del test', nota: 'le conferme stanno nell’altro report' },
+    schermo: {
+      dove: 'Customer Journey Analytics', titolo: 'Esito del test', badge: 'sul venduto',
+      tessere: [{ t: 'Variante A', n: 'conferme' }, { t: 'Variante B', n: 'conferme' }],
+    },
+    kpi: ['Conferme per variante', 'Ricavo, se la conferma porta l’importo', ''],
+    // La misura chiede solo il legame fra le visite: l'attivazione serve agli altri casi della strada.
+    serve: 'Una chiave condivisa fra i due siti.',
+  },
+];
+
 export const FONTI_CAPITOLO = [
   {
     cosa: 'Status CartaFreccia Oro e vantaggi',

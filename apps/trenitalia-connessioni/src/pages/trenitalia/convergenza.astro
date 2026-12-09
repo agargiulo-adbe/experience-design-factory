@@ -89,24 +89,23 @@ const aree: [Area, Area, Area] = [
    spegne: qui restano i titoli, e che cosa serve per accenderli. I primi due della
    prima colonna si provano già con Analytics e Target; la fase 0 dice su quali
    tratte conviene. L'app resta fuori: come è tracciata è da verificare. */
-/* Dal 9 dic 2026 ogni voce può portare al suo dettaglio. Quattro hanno un caso
-   scritto nel capitolo dei casi (`caso` è il suo id), una è la lettura della
-   tratta che apre il deck (`vai`). Le altre due non hanno ancora un dettaglio,
-   e per questo non si cliccano: un collegamento a una pagina che dice altro
-   sarebbe peggio di nessun collegamento. */
+/* Dal 9 dic 2026 ogni voce porta al suo dettaglio, e i dettagli sono sette pagine
+   con lo stesso telaio (`caso` è l'id nella pagina dei casi). Una voce senza `caso`
+   resta testo, un tono sotto: meglio nessun collegamento che uno a una pagina che
+   dice altro. */
 type Voce = { t: string; caso?: string; vai?: string };
 const casi: { area: string; nome: string; sotto: string; voci: Voce[]; serve: string }[] = [
   { area: 'base', nome: 'Da subito', sotto: 'la fase 0 e gli strumenti di oggi',
     voci: [
-      { t: 'Dove si perde la vendita, tratta per tratta', vai: '/trenitalia/partenza#slide-due-siti' },
+      { t: 'Dove si perde la vendita, tratta per tratta', caso: 'perdita' },
       { t: 'La home con le tratte più cercate dall’area', caso: 'geo' },
       { t: 'La home che riconosce chi ha già cercato', caso: 'interesse' },
     ],
     serve: 'L’accordo sui due Analytics' },
   { area: 'a', nome: 'Utenti, anche senza login', sotto: 'visite legate fra i due siti',
     voci: [
-      { t: 'L’offerta riproposta a chi ha cercato e non ha comprato' },
-      { t: 'I test misurati sul venduto' },
+      { t: 'L’offerta riproposta a chi ha cercato e non ha comprato', caso: 'ripresa' },
+      { t: 'I test misurati sul venduto', caso: 'venduto' },
     ],
     serve: 'Una chiave condivisa e Real-\u2060Time\u00a0Activation' },
   { area: 'b', nome: 'Clienti conosciuti', sotto: 'con il login',
@@ -231,7 +230,7 @@ const versoVoce = (v: Voce) => {
       <h2 class="text-center text-[var(--ink-primary)] mb-5 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
         Ogni strada accende casi&nbsp;diversi.
       </h2>
-      <p class="cv-casi-guida" data-reveal data-reveal-delay="0.14">Le voci con la freccia si aprono nel&nbsp;dettaglio.</p>
+      <p class="cv-casi-guida" data-reveal data-reveal-delay="0.14">Ogni voce si apre nel suo&nbsp;dettaglio.</p>
       <div class="cv-casi" data-stagger>
         {casi.map((c) => (
           <section class="cv-caso" data-area={c.area}>
