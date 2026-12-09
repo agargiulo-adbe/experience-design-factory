@@ -132,13 +132,19 @@ export const SERIE = (() => {
   const arrivi = ricerche.map((v, i) => +(v * (0.62 + 0.02 * Math.sin(i / 3))).toFixed(2));
   const conferme = arrivi.map((v, i) => +(v * (i === 18 ? 0.18 : 0.52 + 0.015 * Math.cos(i / 2))).toFixed(2));
   const previsione = Array.from({ length: 7 }, (_, j) => giorno(n + j, 100, 1) * 0.62 * 0.52);
-  return { n, ricerche, arrivi, conferme, previsione: previsione.map((v) => +v.toFixed(2)), anomalia: 18 };
+  /* L'app, dal 9 dic 2026: una quarta linea, con un ritmo suo (più piatto nella
+     settimana) e SENZA il cedimento del giorno 19. È il punto della figura: se le
+     conferme sul web cedono e l'app tiene, il guasto è sul web. Il livello è
+     d'ipotesi come gli altri e non dice una quota: le chiamate non sono visite. */
+  const app = Array.from({ length: n }, (_, i) => +(giorno(i, 44, 0.55) * (1 + 0.03 * Math.sin(i / 2.2))).toFixed(2));
+  return { n, ricerche, arrivi, conferme, app, previsione: previsione.map((v) => +v.toFixed(2)), anomalia: 18 };
 })();
 
 export const LINEE = [
   { id: 'ricerche', nome: 'Ricerche su trenitalia.com', p: 'a' },
   { id: 'arrivi', nome: 'Arrivi su Le Frecce da trenitalia.com', p: 'b' },
-  { id: 'conferme', nome: 'Conferme d’acquisto su Le Frecce', p: 'c' },
+  { id: 'conferme', nome: 'Conferme su Le Frecce, web', p: 'c' },
+  { id: 'app', nome: 'Conferme in app', p: 'd' },
 ] as const;
 
 /* ── Dove si perde, tratta per tratta ────────────────────────────────── */
