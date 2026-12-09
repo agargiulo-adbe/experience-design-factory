@@ -79,9 +79,9 @@ const tabella = [
 const aree: [Area, Area, Area] = [
   { id: 'base', nome: 'Tutte le visite', sotto: 'la fase 0',
     sa: 'Quante ricerche diventano acquisti, tratta per tratta.' },
-  { id: 'a', nome: 'Visite legate fra i due siti', sotto: 'clienti non riconosciuti',
+  { id: 'a', nome: 'Utenti, anche senza login', sotto: 'visite legate fra i due siti',
     sa: 'Quale ricerca ha portato all’acquisto, senza un nome.' },
-  { id: 'b', nome: 'Clienti con il login', sotto: 'clienti riconosciuti',
+  { id: 'b', nome: 'Clienti conosciuti', sotto: 'con il login',
     sa: 'Chi è il cliente, con il suo status fedeltà.' },
 ];
 
@@ -89,21 +89,42 @@ const aree: [Area, Area, Area] = [
    spegne: qui restano i titoli, e che cosa serve per accenderli. I primi due della
    prima colonna si provano già con Analytics e Target; la fase 0 dice su quali
    tratte conviene. L'app resta fuori: come è tracciata è da verificare. */
-const casi = [
+/* Dal 9 dic 2026 ogni voce può portare al suo dettaglio. Quattro hanno un caso
+   scritto nel capitolo dei casi (`caso` è il suo id), una è la lettura della
+   tratta che apre il deck (`vai`). Le altre due non hanno ancora un dettaglio,
+   e per questo non si cliccano: un collegamento a una pagina che dice altro
+   sarebbe peggio di nessun collegamento. */
+type Voce = { t: string; caso?: string; vai?: string };
+const casi: { area: string; nome: string; sotto: string; voci: Voce[]; serve: string }[] = [
   { area: 'base', nome: 'Da subito', sotto: 'la fase 0 e gli strumenti di oggi',
-    voci: ['Dove si perde la vendita, tratta per tratta', 'La home con le tratte più cercate dall’area', 'La home che riconosce chi ha già cercato'],
+    voci: [
+      { t: 'Dove si perde la vendita, tratta per tratta', vai: '/trenitalia/partenza#slide-due-siti' },
+      { t: 'La home con le tratte più cercate dall’area', caso: 'geo' },
+      { t: 'La home che riconosce chi ha già cercato', caso: 'interesse' },
+    ],
     serve: 'L’accordo sui due Analytics' },
-  { area: 'a', nome: 'Clienti non riconosciuti', sotto: 'visite legate fra i due siti',
-    voci: ['L’offerta riproposta a chi ha cercato e non ha comprato', 'I test misurati sul venduto'],
+  { area: 'a', nome: 'Utenti, anche senza login', sotto: 'visite legate fra i due siti',
+    voci: [
+      { t: 'L’offerta riproposta a chi ha cercato e non ha comprato' },
+      { t: 'I test misurati sul venduto' },
+    ],
     serve: 'Una chiave condivisa e Real-\u2060Time\u00a0Activation' },
-  { area: 'b', nome: 'Clienti riconosciuti', sotto: 'con il login',
-    voci: ['Lo status fedeltà riconosciuto al ritorno', 'L’upgrade proposto al cliente giusto'],
+  { area: 'b', nome: 'Clienti conosciuti', sotto: 'con il login',
+    voci: [
+      { t: 'Lo status fedeltà riconosciuto al ritorno', caso: 'oro' },
+      { t: 'L’upgrade proposto al cliente giusto', caso: 'upgrade' },
+    ],
     serve: 'Il login, il CRM e Real-\u2060Time\u00a0Activation' },
 ];
+const versoVoce = (v: Voce) => {
+  if (v.caso) return href(base, '/trenitalia/casi-duso') + '#slide-caso-' + v.caso;
+  if (v.vai) { const [pagina, ancora] = v.vai.split('#'); return href(base, pagina) + '#' + ancora; }
+  return undefined;
+};
 ---
 <BaseLayout
   title="Le due strade"
-  description="Dopo la fase 0, due strade: i clienti riconosciuti, con il login e il CRM, e quelli non riconosciuti, con una chiave condivisa fra i due siti. L’ordine lo sceglie Trenitalia."
+  description="Dopo la fase 0, due strade: i clienti conosciuti, con il login e il CRM, e gli utenti anche senza login, con una chiave condivisa fra i due siti. L’ordine lo sceglie Trenitalia."
   pageSolutions={['cja']}
   branch="trenitalia"
 >
@@ -207,14 +228,26 @@ const casi = [
         <div class="fs-grid"></div>
       </div>
       <Sfondo slot="backdrop" id="tc-strati" forza="media" />
-      <h2 class="text-center text-[var(--ink-primary)] mb-8 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
+      <h2 class="text-center text-[var(--ink-primary)] mb-5 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
         Ogni strada accende casi&nbsp;diversi.
       </h2>
+      <p class="cv-casi-guida" data-reveal data-reveal-delay="0.14">Le voci con la freccia si aprono nel&nbsp;dettaglio.</p>
       <div class="cv-casi" data-stagger>
         {casi.map((c) => (
           <section class="cv-caso" data-area={c.area}>
             <h3 class="cv-caso-n">{c.nome}<span>{c.sotto}</span></h3>
-            <ul>{c.voci.map((v) => <li>{lega(v)}</li>)}</ul>
+            <ul>
+              {c.voci.map((v) => {
+                const verso = versoVoce(v);
+                return (
+                  <li>
+                    {verso
+                      ? <a class="cv-voce" href={verso}><span>{lega(v.t)}</span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                      : <span class="cv-voce">{lega(v.t)}</span>}
+                  </li>
+                );
+              })}
+            </ul>
             <p class="cv-caso-s"><b>Serve</b> {c.serve}</p>
           </section>
         ))}
@@ -348,7 +381,18 @@ const casi = [
   .cv-caso-n { margin: 0 0 clamp(0.8rem, 2vh, 1.3rem); display: grid; gap: 0.2rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.6vw, 1.7rem); line-height: 1.15; color: var(--ink-primary); }
   .cv-caso-n span { font-family: var(--font-body); font-weight: 500; font-size: clamp(1rem, 1.05vw, 1.15rem); color: var(--area); }
   .cv-caso ul { list-style: none; margin: 0; padding: 0; flex: 1; }
-  .cv-caso li { padding: clamp(0.65rem, 1.7vh, 1rem) 0; border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); font-size: clamp(1.08rem, 1.25vw, 1.36rem); line-height: 1.3; color: var(--ink-primary); text-wrap: balance; }
+  [data-slide] p.cv-casi-guida { margin: 0 auto clamp(1.2rem, 3vh, 2rem); max-width: none; text-align: center; font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.4; color: var(--ink-secondary); }
+  .cv-caso li { border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); font-size: clamp(1.08rem, 1.25vw, 1.36rem); line-height: 1.3; color: var(--ink-primary); }
+  /* Una voce è una riga intera: con il dettaglio è un collegamento e porta la
+     freccia, senza è testo e si legge un tono sotto. Stessa altezza per tutte. */
+  .cv-voce { display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; min-height: 3.4rem; padding: clamp(0.65rem, 1.7vh, 1rem) 0; text-wrap: balance; }
+  span.cv-voce { color: var(--ink-secondary); }
+  a.cv-voce { --luce: transparent; color: var(--ink-primary); text-decoration: none; border-radius: 0.3rem; background: var(--luce); box-shadow: -0.6rem 0 0 var(--luce), 0.6rem 0 0 var(--luce); transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out; }
+  a.cv-voce svg { flex: none; color: var(--area); transition: transform 0.2s ease-out; }
+  a.cv-voce:hover { --luce: color-mix(in srgb, var(--area) 14%, transparent); }
+  a.cv-voce:hover svg { transform: translateX(4px); }
+  a.cv-voce:focus-visible { outline: 2px solid var(--area); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { a.cv-voce, a.cv-voce svg { transition: none; } }
   [data-slide] .cv-casi p.cv-caso-s { margin: clamp(0.8rem, 2vh, 1.2rem) 0 0; max-width: none; width: 100%; align-self: stretch; text-align: left; text-wrap: balance; padding-top: clamp(0.7rem, 1.8vh, 1rem); border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.4; color: var(--ink-secondary); }
   .cv-caso-s b { font-weight: 600; color: var(--area); margin-right: 0.35em; }
   @media (max-width: 900px) { .cv-casi { grid-template-columns: minmax(0, 1fr); } }

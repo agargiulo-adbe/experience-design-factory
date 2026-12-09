@@ -95,7 +95,7 @@ export interface Config {
 export const CONFIG: Config[] = [
   { id: 'a', nome: 'Fase 0, vista unica', quando: 'Si parte da qui', legge: 'i due Analytics, per giorno e per tratta', agisce: 'trenitalia.com, con le prime prove', serve: 'i due Analytics in CJA; l’accordo di FS Technology e di Le Frecce', breve: 'con gli strumenti di oggi', serveBreve: 'Analytics e Target, già a contratto. Le tratte le approva il revenue management.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati'], agisceL: ['trenitalia.com'] },
   { id: 'b', nome: 'Fase 1, la conferma', quando: 'Dopo le prime letture', legge: 'chi ha cercato e poi ha comprato', agisce: 'trenitalia.com, con i gruppi di Analytics', serve: 'una chiave comune fra i due siti, con un rilascio su entrambi; nessuna licenza nuova', breve: 'la misura sul venduto', serveBreve: 'Una chiave comune fra i due siti: un rilascio su entrambi, nessuna licenza nuova.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati', 'L’acquisto, legato alla ricerca'], agisceL: ['trenitalia.com'] },
-  { id: 'c', nome: 'Fase 2, il login', quando: 'Con il login sul sito', legge: 'la stessa persona sui due siti, con lo status', agisce: 'trenitalia.com, Le Frecce e app', serve: 'il login su trenitalia.com e Real-Time CDP; per Le Frecce e l’app, il nuovo portale: decisioni del Gruppo', breve: 'il cliente, anche in app', serveBreve: 'Il login su trenitalia.com e Real-Time CDP. Per Le Frecce e l’app, il nuovo portale.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati', 'L’acquisto, legato alla ricerca', 'CRM e fedeltà', 'Le Frecce, il percorso'], agisceL: ['trenitalia.com', 'Le Frecce', 'App Trenitalia'] },
+  { id: 'c', nome: 'Fase 2, il login', quando: 'Con il login sul sito', legge: 'la stessa persona sui due siti, con lo status', agisce: 'trenitalia.com, Le Frecce e app', serve: 'il login su trenitalia.com e Real-Time CDP; per Le Frecce e l’app, il nuovo portale: decisioni del Gruppo', breve: 'il cliente, anche in app', serveBreve: 'Il login, il CRM e Real-\u2060Time\u00a0Activation.', leggeL: ['trenitalia.com', 'Le Frecce e app, aggregati', 'L’acquisto, legato alla ricerca', 'CRM e fedeltà', 'Le Frecce, il percorso'], agisceL: ['trenitalia.com', 'Le Frecce', 'App Trenitalia'] },
 ];
 
 /** I passi sono in fila: un caso vale dal suo passo in poi. */
@@ -308,7 +308,7 @@ export const CASI: Caso[] = [
     // stessa misura scelta nel primo test su Target, le ricerche nella pagina
     // dell'offerta, regge senza l'acquisto (call del 23 nov).
     titolo: 'La home riconosce chi ha già cercato',
-    punto: 'Il gruppo nasce in Analytics, come oggi. La fase 1 toglierà chi ha già comprato.',
+    punto: 'Il gruppo nasce in Analytics, come oggi. Con le visite legate fra i due siti si toglie chi ha già comprato.',
     oggi: 'Chi apre il dettaglio di un abbonamento e se ne va, alla visita dopo ritrova la home di chiunque.',
     viaggiatore: 'Alla visita dopo trova in cima l’abbonamento sulla tratta che cercava.',
     marketer: 'Un gruppo costruito su un gesto preciso, l’apertura del dettaglio, e sulla tratta cercata. Si prepara una volta.',

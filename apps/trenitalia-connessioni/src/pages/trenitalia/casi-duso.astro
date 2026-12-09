@@ -37,12 +37,22 @@ import { CASI, CONFIG } from '../../data/casi-duso';
 
 const base = import.meta.env.BASE_URL;
 const { next, prev } = rotte('trenitalia/casi-duso');
-// Taglio corto (4 dic 2026): fuori percorso, la pagina rimanda alla home.
-if (CORTO) return Astro.redirect(href(import.meta.env.BASE_URL, '/'));
+/* Taglio corto, dal 9 dic 2026: la pagina resta fuori dal percorso ma non rimanda
+   più alla home. È il dettaglio dei quattro casi che la slide «Ogni strada accende
+   casi diversi» nomina: ci si arriva da lì per ancora (#slide-caso-<id>) e lì si
+   torna. Copertina, matrice e chiusura parlano ancora di fasi in fila e restano
+   spente; il quinto caso (sito e app) non è citato nelle due strade. */
+const CITATI = ['geo', 'interesse', 'oro', 'upgrade'];
+const visti = CORTO ? CASI.filter((c) => CITATI.includes(c.id)) : CASI;
+const ritorno = href(base, '/trenitalia/convergenza') + '#slide-casi';
+const avanti = CORTO ? ritorno : href(base, next);
+const indietro = CORTO ? ritorno : href(base, prev);
 const currentPath = Astro.url.pathname;
 
 /* Da quando il caso si può fare: è l'unica cosa che l'etichetta deve dire. */
-const QUANDO: Record<string, string> = { a: 'con gli strumenti di oggi', b: 'dalla fase 1', c: 'dalla fase 2, con il login' };
+const QUANDO: Record<string, string> = CORTO
+  ? { a: 'da subito, con gli strumenti di oggi', b: 'utenti, anche senza login', c: 'clienti conosciuti, con il login' }
+  : { a: 'con gli strumenti di oggi', b: 'dalla fase 1', c: 'dalla fase 2, con il login' };
 const serveA = (id: string) => CONFIG.find((k) => k.id === id)?.serveBreve ?? '';
 
 
@@ -65,9 +75,10 @@ const SFONDI: Record<string, string> = {
     <TreniNavigation currentPath={currentPath} base={base} branch="trenitalia" />
   </div>
 
-  <DeckContainer nextHref={href(base, next)} prevHref={href(base, prev)}>
+  <DeckContainer nextHref={avanti} prevHref={indietro}>
 
     <!-- ── Copertina ──────────────────────────────────────────────────── -->
+    {!CORTO && (
     <Slide id="slide-cover" bg="primary" align="center">
       <div slot="backdrop" class="absolute inset-0">
         <Sfondo id="rl-banchina" forza="media" />
@@ -82,11 +93,13 @@ const SFONDI: Record<string, string> = {
         signature={false}
       />
     </Slide>
+    )}
 
     <!-- ── La matrice: una colonna alla volta ─────────────────────────── -->
     {/* Il primo ↓ accende la fase 0, il secondo la conferma d'acquisto, il
         terzo il login. Il punto rosso dice da dove nasce il caso; il punto
         chiaro che resta valido anche nei passi dopo. */}
+    {!CORTO && (
     <Slide id="slide-matrice" bg="secondary" align="center">
       <div slot="backdrop" class="absolute inset-0">
         <div class="fs-bg-soft"></div>
@@ -108,9 +121,10 @@ const SFONDI: Record<string, string> = {
         <span class="cs-leg"><i></i>resta valido nelle fasi dopo; la fase 1 lo misura sul venduto</span>
       </p>
     </Slide>
+    )}
 
     <!-- ── I cinque casi ──────────────────────────────────────────────── -->
-    {CASI.map((c, i) => (
+    {visti.map((c, i) => (
       <>
       {/* ── Come si fa: la sessione con Coworker, e che cosa vede chi viaggia ── */}
       <Slide id={`slide-caso-${c.id}`} bg={i % 2 === 0 ? 'primary' : 'secondary'} align="center">
@@ -119,9 +133,19 @@ const SFONDI: Record<string, string> = {
           <div class="fs-grid"></div>
         </div>
         <Sfondo slot="backdrop" id={SFONDI[c.id]} forza="forte" />
-        <p class="fs-panel-tag text-center mb-3" data-reveal>
-          Caso {i + 1}, {QUANDO[c.config]}
-        </p>
+        {CORTO ? (
+          <p class="cs-torna" data-reveal>
+            <a href={ritorno}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Le due strade
+            </a>
+            <span>Caso {i + 1} di {visti.length}, {QUANDO[c.config]}</span>
+          </p>
+        ) : (
+          <p class="fs-panel-tag text-center mb-3" data-reveal>
+            Caso {i + 1}, {QUANDO[c.config]}
+          </p>
+        )}
         <h2
           class="text-center text-[var(--ink-primary)] mb-4 font-[family-name:var(--font-display)]"
           style="font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em;"
@@ -162,7 +186,7 @@ const SFONDI: Record<string, string> = {
       </Slide>
 
       {/* ── Dietro le quinte: il dato, e che cosa muove il caso ───────────── */}
-      {i === 0 && (
+      {i === 0 && !CORTO && (
       <Slide id={`slide-dietro-${c.id}`} bg={i % 2 === 0 ? 'primary' : 'secondary'} align="center">
         <div slot="backdrop" class="absolute inset-0">
           <div class="fs-bg-soft"></div>
@@ -191,6 +215,7 @@ const SFONDI: Record<string, string> = {
     ))}
 
     <!-- ── Che cosa viene dopo ────────────────────────────────────────── -->
+    {!CORTO && (
     <Slide id="slide-scelta" bg="primary" align="center">
       <div slot="backdrop" class="absolute inset-0">
         <div class="fs-bg"></div>
@@ -211,11 +236,26 @@ const SFONDI: Record<string, string> = {
         <a href={href(base, next)} class="edf-sig-cta" data-reveal data-reveal-delay="0.3">La fase 0, da vicino</a>
       </div>
     </Slide>
+    )}
 
   </DeckContainer>
 </BaseLayout>
 
 <style is:global>
+  /* Il ritorno alle due strade, in testa a ogni caso del taglio corto. */
+  [data-slide] p.cs-torna {
+    margin: 0 auto 1rem; max-width: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 0.4rem 1.1rem; font-size: clamp(0.98rem, 1.02vw, 1.1rem); line-height: 1.3; color: var(--ink-secondary);
+  }
+  .cs-torna a {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 0.9rem;
+    border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink-primary) 34%, transparent);
+    color: var(--ink-primary); font-weight: 600; text-decoration: none;
+    transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+  }
+  .cs-torna a:hover { background: color-mix(in srgb, var(--ink-primary) 10%, transparent); border-color: color-mix(in srgb, var(--ink-primary) 60%, transparent); }
+  .cs-torna a:focus-visible { outline: 2px solid var(--color-verde-chiaro); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .cs-torna a { transition: none; } }
   /* La riga «Oggi»: il punto di partenza, in chiaro e non dietro un blocco.
      La pastiglia è un pseudo-elemento, così la riga resta UN solo elemento di
      testo e il check «testo su testo» non ha niente da misurare. */
