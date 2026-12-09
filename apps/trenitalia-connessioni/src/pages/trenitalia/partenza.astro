@@ -27,7 +27,7 @@ import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
 import Slide from '@edf/core/blocks/immersive/Slide.astro';
 import CoverHero from '@edf/core/blocks/CoverHero.astro';
 import DiagSoglia from '../../components/diagrammi/DiagSoglia.astro';
-import GraficoFunnel from '../../components/figure/GraficoFunnel.astro';
+import GraficoOggiDopo from '../../components/figure/GraficoOggiDopo.astro';
 import { href } from '@edf/core/utils/url.js';
 import { rotte, CORTO } from '../../data/percorso';
 import { TRATTE } from '../../data/vista-unica';
@@ -43,12 +43,12 @@ const h2 = 'font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-heig
    rosso: nel deck il rosso vuol dire «adesso», il verde acqua «dopo». */
 const sintesi = [
   { k: 'Proponiamo', v: 'Leggere insieme i due siti, senza toccarli.' },
-  { k: 'Si vede subito', v: 'Dove la ricerca non arriva all’acquisto, tratta per tratta.' },
-  { k: 'Serve per partire', ora: true, v: 'Due sì: al contratto e all’uso dei dati.' },
+  { k: 'Si vede subito', v: 'Dove la ricerca non arriva all’acquisto, tratta per tratta: una misura su cui agire.' },
+  { k: 'Serve per partire', ora: true, v: 'Due sì: il contratto e il via libera sui dati.' },
 ];
 
 /* Una tratta sola, la stessa che torna nel capitolo sulla fase 0 con le altre. */
-const tratta = [TRATTE[1]];
+const tratta = TRATTE[1];
 
 const senzaLogin = [
   'Quante ricerche diventano acquisti, per giorno e per tratta',
@@ -104,15 +104,11 @@ const conIlLogin = [
       <div slot="backdrop" class="fs-bg-soft"></div>
       <Sfondo slot="backdrop" id="rl-alba" forza="forte" />
       <div slot="backdrop" class="fs-grid"></div>
-      <h2 class="text-center text-[var(--ink-primary)] mb-4 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
+      <h2 class="text-center text-[var(--ink-primary)] mb-6 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
         Su una tratta, quante ricerche avviate arrivano all’acquisto&nbsp;diretto?
       </h2>
-      <p class="pt-lead text-center fs-card-body max-w-3xl mx-auto mb-7" data-reveal data-reveal-delay="0.14">
-        {lega('Oggi i due numeri stanno in due report separati. Affiancati, dicono dove guardare.')}
-      </p>
-      <div class="w-full" data-reveal data-reveal-delay="0.2">
-        <GraficoFunnel righe={tratta}
-          gradini={['Ricerche su trenitalia.com', 'Arrivi su Le Frecce', 'Conferme d’acquisto']}
+      <div class="w-full" data-reveal data-reveal-delay="0.16">
+        <GraficoOggiDopo riga={tratta}
           avvertenza="Esempio illustrativo: tratta vera, valori d’ipotesi. App, biglietteria e agenzie restano fuori dal conto." />
       </div>
     </Slide>
@@ -183,12 +179,6 @@ const conIlLogin = [
   #slide-cover [data-cover] p { text-wrap: balance; }
   [data-slide] .pt-lead { text-wrap: balance; }
   /* Una tratta sola: la riga cresce, perché qui è lei la slide. */
-  #slide-due-siti .gf-riga { padding-block: clamp(1.2rem, 3vh, 2rem); }
-  #slide-due-siti .gf-barra { height: clamp(1rem, 2.2vh, 1.5rem); }
-  #slide-due-siti .gf-barre { gap: 0.55rem; }
-  #slide-due-siti .gf-tratta { font-size: clamp(1.2rem, 1.5vw, 1.6rem); }
-  #slide-due-siti .gf-lettura strong { font-size: clamp(1.15rem, 1.35vw, 1.45rem); }
-  #slide-due-siti .gf-lettura span { font-size: clamp(1.02rem, 1.1vw, 1.18rem); }
 
   /* Il binario in copertina: due stazioni, e in mezzo il tratto che manca. */
   .pt-linea {

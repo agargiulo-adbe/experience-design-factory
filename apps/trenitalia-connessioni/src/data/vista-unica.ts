@@ -46,7 +46,7 @@ export const FONTI = {
     sotto: 'i due siti in un’unica vista',
     funzioni: ['la stessa tratta, scritta uguale', 'un numero fra i due siti', 'previsione e anomalie'],
   },
-  resta: 'Non cambia nessun tag e non si collega nessuna persona: si leggono i totali per giorno e per tratta. Il parere del DPO serve già in questa fase.',
+  resta: 'Non cambia nessun tag e non si collega nessuna persona: si leggono i totali per giorno e per tratta.',
 };
 
 /* L'ipotesi sui tempi: è nostra e lo dice. La mappatura fra organizzazioni si
@@ -71,7 +71,7 @@ export const PRIMA = [
   { k: 'A contratto',
     v: ['Customer Journey Analytics, che oggi non è nel vostro contratto: la licenza parte con un periodo iniziale senza costo.',
         'La fase 1 non chiede licenze nuove: chiede un rilascio sui due siti. Real-Time CDP serve dalla fase 2, per portare i gruppi di clienti a Target.'] },
-  { k: 'Al DPO e a FS Technology',
+  { k: 'A FS Technology',
     v: ['I campi che entrano e quelli esclusi, la conservazione, la regione dell’istanza, la finalità di consenso.',
         'La connessione, gli accessi e la sicurezza, che autorizza FS Technology.',
         'Per Target in home: nessuna finalità nuova, da verificare con il gestore del consenso; gli spazi li assegna il marketing.'] },
@@ -136,7 +136,8 @@ export const LINEE = [
 export const TRATTE = [
   { tratta: 'Roma Termini → Milano Centrale', ricerche: 100, arrivi: 64, conferme: 35 },
   { tratta: 'Napoli Centrale → Roma Termini', ricerche: 100, arrivi: 38, conferme: 21,
-    lettura: 'cala nel passaggio fra i due siti', chi: 'chi governa il percorso d’acquisto' },
+    lettura: 'cala nel passaggio fra i due siti', chi: 'chi governa il percorso d’acquisto',
+    azione: 'Un test sul passaggio a Le Frecce, a partire da questa tratta' },
   { tratta: 'Milano Centrale → Venezia Santa Lucia', ricerche: 100, arrivi: 66, conferme: 17,
     lettura: 'cala dopo l’arrivo: prezzo, disponibilità o percorso?', chi: 'il revenue management' },
   /* La terza lettura è della call del 26 nov: su una tratta le conferme possono

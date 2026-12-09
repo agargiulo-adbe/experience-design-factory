@@ -1,0 +1,111 @@
+---
+/**
+ * GraficoOggiDopo — la stessa tratta letta due volte: com'è oggi, e con la fase 0.
+ *
+ * NASCE IL 9 DIC 2026. La figura di prima metteva tre barre in una riga sola sotto
+ * una frase che cominciava con «Oggi»: non si capiva se quelle barre affiancate
+ * fossero lo stato di oggi o quello proposto. Erano il secondo, e la slide non lo
+ * diceva. Qui i due stati hanno ciascuno il suo nome e la sua forma.
+ *
+ * OGGI sono due riquadri staccati, uno per report, in grigio: dentro Le Frecce il
+ * rapporto fra arrivi e conferme si vede già, ed è disegnato; quello fra ricerche
+ * e arrivi no, perché i due numeri vivono in due posti. CON LA FASE 0 è un
+ * riquadro solo, a colori, su una scala sola, e il punto in cui cala ha un nome.
+ *
+ * I valori sono indici d'ipotesi (ricerche = 100) e la nota lo dice, sempre.
+ */
+import { lega } from '../../utils/lega';
+
+interface Riga { tratta: string; ricerche: number; arrivi: number; conferme: number; lettura?: string; azione?: string }
+interface Props { riga: Riga; avvertenza: string; class?: string }
+const { riga, avvertenza, class: className } = Astro.props as Props;
+/* Oggi, dentro il report di Le Frecce, le conferme si leggono sugli arrivi. */
+const confSuArrivi = Math.round((riga.conferme / riga.arrivi) * 100);
+const voce = `${riga.tratta}. Oggi: le ricerche stanno nel report di trenitalia.com, arrivi e conferme in quello di Le Frecce, e i due non si confrontano. Con la fase 0: ricerche, arrivi e conferme su una scala sola${riga.lettura ? `; ${riga.lettura}` : ''}${riga.azione ? `. Che cosa si fa: ${riga.azione}` : ''}. ${avvertenza}`;
+---
+<figure class:list={['god', className]} role="img" aria-label={voce}>
+  <p class="god-tratta" aria-hidden="true">{lega(riga.tratta)}</p>
+  <div class="god-stati" aria-hidden="true">
+    <div class="god-stato god-stato--oggi">
+      <p class="god-quando">Oggi<span>due report separati</span></p>
+      <div class="god-box">
+        <p class="god-dove">Nel report di trenitalia.com</p>
+        <p class="god-k">Ricerche</p>
+        <span class="god-barra" style="--w:100%"></span>
+      </div>
+      <p class="god-stacco">il rapporto fra i due non si vede</p>
+      <div class="god-box">
+        <p class="god-dove">Nel report di Le Frecce</p>
+        <p class="god-k">Arrivi</p>
+        <span class="god-barra" style="--w:100%"></span>
+        <p class="god-k">Conferme d’acquisto</p>
+        <span class="god-barra" style={`--w:${confSuArrivi}%`}></span>
+      </div>
+    </div>
+
+    <div class="god-stato god-stato--dopo">
+      <p class="god-quando">Con la fase 0<span>una lettura sola</span></p>
+      <div class="god-box">
+        <p class="god-k">Ricerche su trenitalia.com</p>
+        <span class="god-barra god-k1" style={`--w:${riga.ricerche}%`}></span>
+        {riga.lettura && <p class="god-qui">Qui {lega(riga.lettura)}</p>}
+        <p class="god-k">Arrivi su Le Frecce</p>
+        <span class="god-barra god-k2" style={`--w:${riga.arrivi}%`}></span>
+        <p class="god-k">Conferme d’acquisto</p>
+        <span class="god-barra god-k3" style={`--w:${riga.conferme}%`}></span>
+        {riga.azione && <p class="god-az"><span>Che cosa si fa</span>{lega(riga.azione)}</p>}
+      </div>
+    </div>
+  </div>
+  <p class="god-avv" aria-hidden="true">{lega(avvertenza)}</p>
+</figure>
+
+<style is:global>
+  .god {
+    --god-ora: var(--color-rosso-chiaro);
+    --god-filo: color-mix(in srgb, var(--ink-primary) 20%, transparent);
+    --god-muto: color-mix(in srgb, var(--ink-primary) 42%, transparent);
+    width: 100%; max-width: 78rem; margin: 0 auto; display: grid; gap: clamp(0.7rem, 1.8vh, 1.1rem); text-align: left;
+  }
+  [data-slide] .god p { margin: 0; max-width: none; text-align: left; }
+  [data-slide] .god p.god-tratta, [data-slide] .god p.god-avv, [data-slide] .god p.god-stacco { text-align: center; }
+  .god-tratta { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.3vw, 1.4rem); color: var(--ink-secondary); }
+
+  .god-stati { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 3.4vw, 3.6rem); align-items: stretch; }
+  .god-stato { display: grid; grid-template-rows: auto 1fr; gap: 0.7rem; align-content: start; }
+  .god-stato--oggi { grid-template-rows: auto auto auto 1fr; }
+
+  .god-quando { font-family: var(--font-display); font-weight: 600; line-height: 1.2; font-size: clamp(1.35rem, 1.8vw, 1.95rem); color: var(--ink-primary); }
+  .god-quando span { margin-left: 0.6em; font-family: var(--font-body); font-weight: 500; font-size: clamp(1rem, 1.08vw, 1.18rem); color: var(--ink-secondary); }
+  .god-stato--dopo .god-quando { color: var(--god-ora); }
+
+  .god-box {
+    display: grid; align-content: center; gap: 0.4rem; padding: clamp(0.8rem, 2vh, 1.25rem) clamp(0.9rem, 1.4vw, 1.4rem);
+    border-radius: 0.6rem; border: 1px solid var(--god-filo);
+    background: color-mix(in srgb, var(--color-ardesia-notte) 50%, transparent);
+  }
+  .god-stato--dopo .god-box { border: 2px solid var(--god-ora); }
+  .god-dove { font-weight: 600; font-size: clamp(1rem, 1.08vw, 1.18rem); color: var(--ink-primary); margin-bottom: 0.2rem !important; }
+  .god-k { font-size: clamp(1rem, 1.05vw, 1.14rem); line-height: 1.3; color: var(--ink-secondary); }
+  .god-barra + .god-k, .god-qui + .god-k { margin-top: 0.45rem !important; }
+  .god-barra { display: block; width: var(--w); height: clamp(0.85rem, 1.9vh, 1.2rem); border-radius: 2px; background: var(--god-muto); }
+  .god-k1 { background: var(--color-rosso-chiaro); }
+  .god-k2 { background: color-mix(in srgb, var(--ink-primary) 85%, transparent); }
+  .god-k3 { background: var(--color-verde-chiaro); }
+  /* Lo stacco fra i due report è il punto della figura: una riga tratteggiata
+     con dentro quello che manca. */
+  .god-stacco {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.8rem;
+    font-size: clamp(1rem, 1.05vw, 1.14rem); color: var(--ink-secondary);
+  }
+  .god-stacco::before, .god-stacco::after { content: ''; border-top: 2px dashed var(--god-muto); }
+  .god-qui { margin-top: 0.35rem !important; font-weight: 600; font-size: clamp(1.05rem, 1.2vw, 1.3rem); line-height: 1.3; color: var(--god-ora); }
+  .god-az {
+    margin-top: 0.7rem !important; padding-top: 0.7rem; border-top: 1px solid var(--god-filo);
+    font-weight: 600; font-size: clamp(1.05rem, 1.2vw, 1.3rem); line-height: 1.3; color: var(--ink-primary);
+  }
+  .god-az span { display: block; font-weight: 500; font-size: clamp(1rem, 1.05vw, 1.14rem); color: var(--ink-secondary); }
+  .god-avv { font-size: clamp(0.95rem, 1vw, 1.08rem); color: var(--ink-tertiary); }
+
+  @media (max-width: 900px) { .god-stati { grid-template-columns: minmax(0, 1fr); } }
+</style>
