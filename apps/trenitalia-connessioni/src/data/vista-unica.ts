@@ -67,7 +67,7 @@ export const TEMPI = [
 export const MVP = [
   { id: 'dentro', k: 'Dentro', v: ['I due Analytics di oggi, app compresa.', 'I totali per giorno e per tratta.'] },
   { id: 'fuori', k: 'Fuori', v: ['Nessun tag nuovo, nessun rilascio sui siti o sull’app.', 'Nessun legame fra le visite.'] },
-  { id: 'esito', k: 'In mano, alla fine', v: ['Dove la ricerca non arriva all’acquisto, tratta per tratta.', 'Quanto pesa ciascuna strada: il numero con cui si sceglie.'] },
+  { id: 'esito', k: 'In mano, alla fine', v: ['Dove la ricerca non arriva all’acquisto, tratta per tratta.', 'Quanto pesa ciascuna strada: il numero con cui si sceglie.', 'La vista resta in produzione: tenerla oltre il periodo iniziale è una scelta di contratto.'] },
 ];
 
 /* ── Prima di accendere, e prima di proseguire ───────────────────────── */
