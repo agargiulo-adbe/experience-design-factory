@@ -40,6 +40,7 @@ import DiagDisegno from '../../components/diagrammi/DiagDisegno.astro';
 import FiguraBinario from '../../components/figure/FiguraBinario.astro';
 import ComeFunziona from '../../components/ComeFunziona.astro';
 import { href } from '@edf/core/utils/url.js';
+import { OCCORRE_STRADE } from '../../data/casi-duso';
 import { rotte, CORTO } from '../../data/percorso';
 
 const base = import.meta.env.BASE_URL;
@@ -247,7 +248,11 @@ const versoVoce = (v: Voce) => {
                 );
               })}
             </ul>
-            <p class="cv-caso-s"><b>Serve</b> {c.serve}</p>
+            <dl class="cv-occorre">
+              <div><dt>Già in uso</dt><dd>{OCCORRE_STRADE[c.area].uso}</dd></div>
+              <div class="cv-nuovo"><dt>Si aggiunge</dt><dd>{OCCORRE_STRADE[c.area].aggiunge}</dd></div>
+              <div><dt>Da fare</dt><dd>{OCCORRE_STRADE[c.area].fare}</dd></div>
+            </dl>
           </section>
         ))}
       </div>
@@ -384,7 +389,7 @@ const versoVoce = (v: Voce) => {
   .cv-caso li { border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); font-size: clamp(1.08rem, 1.25vw, 1.36rem); line-height: 1.3; color: var(--ink-primary); }
   /* Una voce è una riga intera: con il dettaglio è un collegamento e porta la
      freccia, senza è testo e si legge un tono sotto. Stessa altezza per tutte. */
-  .cv-voce { display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; min-height: 3.4rem; padding: clamp(0.65rem, 1.7vh, 1rem) 0; text-wrap: balance; }
+  .cv-voce { display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; min-height: 3rem; padding: clamp(0.45rem, 1.2vh, 0.8rem) 0; text-wrap: balance; }
   span.cv-voce { color: var(--ink-secondary); }
   a.cv-voce { --luce: transparent; color: var(--ink-primary); text-decoration: none; border-radius: 0.3rem; background: var(--luce); box-shadow: -0.6rem 0 0 var(--luce), 0.6rem 0 0 var(--luce); transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out; }
   a.cv-voce svg { flex: none; color: var(--area); transition: transform 0.2s ease-out; }
@@ -393,6 +398,12 @@ const versoVoce = (v: Voce) => {
   a.cv-voce:focus-visible { outline: 2px solid var(--area); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { a.cv-voce, a.cv-voce svg { transition: none; } }
   [data-slide] .cv-casi p.cv-caso-s { margin: clamp(0.8rem, 2vh, 1.2rem) 0 0; max-width: none; width: 100%; align-self: stretch; text-align: left; text-wrap: balance; padding-top: clamp(0.7rem, 1.8vh, 1rem); border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.4; color: var(--ink-secondary); }
+  /* Che cosa occorre, per strada: tre voci con la stessa etichetta in ogni colonna. */
+  .cv-occorre { margin: clamp(0.6rem, 1.6vh, 1rem) 0 0; padding-top: clamp(0.5rem, 1.4vh, 0.8rem); border-top: 1px solid color-mix(in srgb, var(--ink-primary) 20%, transparent); display: grid; gap: 0.35rem; }
+  .cv-occorre > div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 0.7rem; align-items: baseline; }
+  .cv-occorre dt { font-size: clamp(0.92rem, 0.96vw, 1.04rem); font-weight: 600; color: var(--ink-secondary); }
+  .cv-occorre dd { margin: 0; font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.34; color: var(--ink-primary); text-wrap: pretty; }
+  .cv-occorre .cv-nuovo dt { color: var(--area); }
   .cv-caso-s b { font-weight: 600; color: var(--area); margin-right: 0.35em; }
   @media (max-width: 900px) { .cv-casi { grid-template-columns: minmax(0, 1fr); } }
 

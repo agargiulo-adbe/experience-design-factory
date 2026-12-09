@@ -658,6 +658,34 @@ export const CASI_STRADE: Caso[] = [
   },
 ];
 
+/**
+ * CHE COSA OCCORRE, 9 dic 2026: al posto del «Serve» in una riga sola, che
+ * mescolava un accordo, un'attività e un prodotto. Tre voci, sempre le stesse:
+ * che cosa è già in uso, quale prodotto si aggiunge, che cosa c'è da fare.
+ * «Da fare» dice l'attività, non chi la fa né quanto costa (scelta dell'owner).
+ *
+ * Decisioni dell'owner, 9 dic: Target oggi è solo su trenitalia.com; Real-Time
+ * Activation serve all'offerta riproposta e non alla misura dei test.
+ * `OCCORRE_STRADE` è la sintesi per colonna, `OCCORRE` il dettaglio per caso:
+ * dove le due differiscono è voluto (le due home non chiedono l'accordo).
+ */
+export interface Occorre { uso: string; aggiunge: string; fare: string }
+const RTA = 'Real-\u2060Time\u00a0Activation';
+export const OCCORRE_STRADE: Record<string, Occorre> = {
+  base: { uso: 'Analytics e Target su trenitalia.com', aggiunge: 'Customer Journey Analytics, per la lettura per tratta', fare: 'Collegare i due Analytics, con l’accordo' },
+  a: { uso: 'Target su trenitalia.com', aggiunge: `${RTA}, per l’offerta riproposta`, fare: 'La chiave condivisa, con un rilascio sui due siti' },
+  b: { uso: 'Il CRM e il programma fedeltà', aggiunge: `${RTA}; Target su Le\u00a0Frecce e in app`, fare: 'Il login su trenitalia.com e il CRM collegato' },
+};
+export const OCCORRE: Record<string, Occorre> = {
+  perdita: { uso: 'I due Analytics, di trenitalia.com e di Le\u00a0Frecce.', aggiunge: 'Customer Journey Analytics.', fare: 'Collegare i due Analytics, con l’accordo, e dare alla tratta lo stesso nome.' },
+  geo: { uso: 'Analytics e Target su trenitalia.com.', aggiunge: 'Nessun prodotto nuovo.', fare: 'Un’attività su Target; le tratte le approva il revenue management.' },
+  interesse: { uso: 'Analytics e Target su trenitalia.com.', aggiunge: 'Nessun prodotto nuovo.', fare: 'Il gruppo in Analytics e un’attività su Target.' },
+  ripresa: { uso: 'Target su trenitalia.com; Customer Journey Analytics, dalla fase 0.', aggiunge: `${RTA}.`, fare: 'La chiave condivisa, con un rilascio sui due siti.' },
+  venduto: { uso: 'Target su trenitalia.com; Customer Journey Analytics, dalla fase 0.', aggiunge: 'Nessun prodotto nuovo.', fare: 'La chiave condivisa, con un rilascio sui due siti.' },
+  oro: { uso: 'Il CRM e il programma fedeltà; Target su trenitalia.com.', aggiunge: `${RTA}.`, fare: 'Il login su trenitalia.com e il CRM collegato.' },
+  upgrade: { uso: 'Il CRM e il programma fedeltà.', aggiunge: `${RTA}; Target su Le\u00a0Frecce e in app.`, fare: 'Il login e il CRM collegato; prezzo e posti dal revenue management.' },
+};
+
 export const FONTI_CAPITOLO = [
   {
     cosa: 'Status CartaFreccia Oro e vantaggi',
