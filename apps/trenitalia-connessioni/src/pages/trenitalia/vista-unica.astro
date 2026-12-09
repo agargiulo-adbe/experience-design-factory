@@ -33,7 +33,7 @@ import GraficoLinea from '../../components/figure/GraficoLinea.astro';
 import GraficoFunnel from '../../components/figure/GraficoFunnel.astro';
 import { href } from '@edf/core/utils/url.js';
 import { rotte, CORTO } from '../../data/percorso';
-import { FONTI, TEMPI, SERIE, LINEE, TRATTE, ANALISI, DESTINATARI, CICLO } from '../../data/vista-unica';
+import { FONTI, TEMPI, MVP, SERIE, LINEE, TRATTE, ANALISI, DESTINATARI, CICLO } from '../../data/vista-unica';
 
 const base = import.meta.env.BASE_URL;
 const { next, prev } = rotte('trenitalia/vista-unica');
@@ -199,12 +199,12 @@ const h2 = 'font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-heig
       <div slot="backdrop" class="absolute inset-0"><div class="fs-bg-soft"></div><div class="fs-grid"></div></div>
       <Sfondo slot="backdrop" id="tc-acciaio" forza="forte" />
       <h2 class="text-center text-[var(--ink-primary)] mb-4 font-[family-name:var(--font-display)]" style={h2} data-reveal data-reveal-delay="0.08">
-        Settimane, non mesi, da quando contratto e via libera ci&nbsp;sono.
+        La fase 0 è un MVP: quattro passi sui dati, e&nbsp;in fondo il numero per scegliere la&nbsp;strada.
       </h2>
-      <p class="vu-lead text-center fs-card-body max-w-3xl mx-auto mb-7" data-reveal data-reveal-delay="0.14">
-        {lega('Si lavora solo sui dati: nessun rilascio sui siti o sull’app.')}
+      <p class="vu-lead text-center fs-card-body max-w-5xl mx-auto mb-6" data-reveal data-reveal-delay="0.14">
+        {lega('In settimane, non in mesi, da quando contratto e accordo ci sono. La durata di ogni passo si stima insieme.')}
       </p>
-      {/* Quattro fermate sulla stessa linea: la prima, rossa, è quella di adesso. */}
+      {/* Il come: quattro fermate sulla stessa linea; la prima, rossa, è quella di adesso. */}
       <ol class="vu-passi" data-reveal data-reveal-delay="0.2">
         {TEMPI.map((t, i) => (
           <li class:list={['vu-passo', i === 0 && 'vu-passo--ora']}>
@@ -213,12 +213,15 @@ const h2 = 'font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-heig
           </li>
         ))}
       </ol>
-      <p class="fs-panel-src text-center mt-5" data-reveal data-reveal-delay="0.3">
-        La durata di ogni passo si stima&nbsp;insieme.
-      </p>
-      <div class="mt-6 text-center" data-reveal data-reveal-delay="0.38">
-        <a href={href(base, next)} class="edf-sig-cta">Le due strade</a>
-      </div>
+      {/* Il cosa: il perimetro dell'MVP. L'ultima cella è quella che conta, e si vede. */}
+      <dl class="vu-mvp" data-reveal data-reveal-delay="0.3">
+        {MVP.map((m) => (
+          <div class:list={['vu-mvp-c', `vu-mvp-c--${m.id}`]}>
+            <dt>{m.k}</dt>
+            {m.v.map((r) => <dd>{lega(r)}</dd>)}
+          </div>
+        ))}
+      </dl>
     </Slide>
 
   </DeckContainer>
@@ -252,6 +255,23 @@ const h2 = 'font-size: clamp(1.7rem, 2.7vw, 2.4rem); font-weight: 600; line-heig
     .vu-passo { border-top: 0; border-left: 2.5px solid var(--passo); padding: 0 0 1.4rem 1.4rem; }
     .vu-passo::before { left: -0.62rem; top: 0.15rem; }
   }
+  /* Il perimetro dell'MVP sotto la linea: dentro, fuori, e che cosa resta in mano. */
+  .vu-mvp {
+    width: 100%; max-width: 78rem; margin: clamp(1.2rem, 3.4vh, 2.2rem) auto 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.8rem, 1.4vw, 1.5rem); text-align: left;
+  }
+  .vu-mvp-c {
+    padding: clamp(0.9rem, 2vh, 1.3rem) clamp(1rem, 1.3vw, 1.4rem); border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--color-ardesia-notte) 60%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ink-primary) 18%, transparent);
+  }
+  .vu-mvp-c--fuori { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--ink-primary) 50%, transparent); }
+  .vu-mvp-c--esito { border: 1.5px solid var(--color-verde-chiaro); background: color-mix(in srgb, var(--color-verde-chiaro) 10%, transparent); }
+  .vu-mvp dt { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.3vw, 1.4rem); line-height: 1.2; color: var(--ink-primary); }
+  .vu-mvp-c--esito dt { color: var(--color-verde-chiaro); }
+  .vu-mvp dd { margin: 0.45rem 0 0; font-size: clamp(1.02rem, 1.1vw, 1.18rem); line-height: 1.38; color: var(--ink-secondary); text-wrap: pretty; }
+  .vu-mvp-c--esito dd { color: var(--ink-primary); }
+  @media (max-width: 900px) { .vu-mvp { grid-template-columns: minmax(0, 1fr); max-width: 26rem; } }
   [data-slide] .gf-tratta { text-wrap: balance; }
   [data-slide] .vu-analisi p, [data-slide] .vu-chi p, [data-slide] .vu-ciclo p { margin: 0; max-width: none; text-align: left; }
 
