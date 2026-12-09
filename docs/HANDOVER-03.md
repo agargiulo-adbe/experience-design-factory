@@ -5,6 +5,11 @@
 
 ## 11. Change log recente
 
+### 2026-12-04 / 2026-12-09 · «Connessioni Intelligenti» si accorcia: fase 0 come MVP e due strade al posto delle fasi 1 e 2 (`7211f8b3`, `2bf6dc75`, `75c76c19`, `20d63e2b`, `71fb0bb1`, `c28aff70`, `6e4ce1fa`, `40215bf0`, `2f2e8155`, `cc1532d6`, `d804214f`, `e4a77ca7`, `a43ca619`)
+<!-- scritta da /handover il 2026-12-09 dai messaggi di commit: chi possiede l'experience la completi in §36 (Parte 8) -->
+- **4 dic sera, taglio corto:** dopo la fase 0 non ci sono più fase 1 e fase 2 in fila ma **due strade** (clienti riconosciuti e non riconosciuti), con l'ordine scelto da chi commissiona; deck a dieci slide in quattro capitoli (`CORTO` in `data/percorso.ts`, casi e appendici fuori percorso). Figura nuova `DiagCerchi`: una base e due insiemi che si sovrappongono, aree dichiarate non in scala. Esce il meccanismo di collegamento fra i due siti, resta «una chiave condivisa» da definire con FS Technology. «Real-Time Activation» al posto di Real-Time CDP è **scelta dell'owner, non nome ufficiale di prodotto**. Nessuna promessa di durata: «settimane, non mesi». Meno testo su cinque slide, nuova slide «Ogni strada accende casi diversi». audit:deck 0 HARD sulle rotte attive.
+- **9 dic:** la tratta in due stati (oggi / con la fase 0) con un test nominato; le tre funzioni della vista unica dette in chiaro; l'app letta accanto alla misura; la fase 0 presentata come **MVP minimo e in produzione**, con l'accordo sui due Analytics al posto del via libera; le strade cambiano nome e i **sette casi** tornano con sette pagine di dettaglio sullo stesso telaio; la linea del tempo torna nella fase 0 con l'app come quarta linea; «che cosa occorre» in tre voci (già in uso, si aggiunge, da fare). ⚠️ Nessun panel sullo stato nuovo (P0 in Parte 2).
+
 ### 2026-12-03 · AXA «Quando serve» nasce in una giornata, «Connessioni Intelligenti» riscrive la fase 1, `compose.py` innesta slide ufficiali (`1cae1206`, `8abf17e2`, `3a68ada1`, `8b7bde2f`, `3fb71138`, `0fae6363`, `c3a36298`)
 
 Sette commit di tre sessioni, tutti pubblicati (`main` = `origin/main`).
