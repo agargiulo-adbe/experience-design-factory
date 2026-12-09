@@ -44,7 +44,7 @@ export const FONTI = {
   cja: {
     nome: 'Customer Journey Analytics',
     sotto: 'i due siti in un’unica vista',
-    funzioni: ['la stessa tratta, scritta uguale', 'un numero fra i due siti', 'previsione e anomalie'],
+    funzioni: ['le tratte con lo stesso nome sui due siti', 'quante ricerche diventano acquisti', 'un avviso quando il numero si discosta'],
   },
   resta: 'Non cambia nessun tag e non si collega nessuna persona: si leggono i totali per giorno e per tratta.',
 };
