@@ -137,7 +137,11 @@ export const TRATTE = [
   { tratta: 'Roma Termini → Milano Centrale', ricerche: 100, arrivi: 64, conferme: 35 },
   { tratta: 'Napoli Centrale → Roma Termini', ricerche: 100, arrivi: 38, conferme: 21,
     lettura: 'cala nel passaggio fra i due siti', chi: 'chi governa il percorso d’acquisto',
-    azione: 'Un test sul passaggio a Le Frecce, a partire da questa tratta' },
+    /* L'esempio di test è nostro, non del cliente: sta dentro ciò che la fase 0
+       permette (Target su trenitalia.com) e riprende il caso «la home che riconosce
+       chi ha già cercato». */
+    azione: 'A chi ha cercato questa tratta e torna in home, la ricerca già pronta: un clic e arriva a Le Frecce.',
+    perche: 'Si perde prima dell’arrivo: la leva è su trenitalia.com, dove Target lavora già, non sul prezzo.' },
   { tratta: 'Milano Centrale → Venezia Santa Lucia', ricerche: 100, arrivi: 66, conferme: 17,
     lettura: 'cala dopo l’arrivo: prezzo, disponibilità o percorso?', chi: 'il revenue management' },
   /* La terza lettura è della call del 26 nov: su una tratta le conferme possono

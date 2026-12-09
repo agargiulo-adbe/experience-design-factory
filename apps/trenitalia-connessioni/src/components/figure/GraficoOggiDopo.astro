@@ -16,15 +16,14 @@
  */
 import { lega } from '../../utils/lega';
 
-interface Riga { tratta: string; ricerche: number; arrivi: number; conferme: number; lettura?: string; azione?: string }
+interface Riga { tratta: string; ricerche: number; arrivi: number; conferme: number; lettura?: string; azione?: string; perche?: string }
 interface Props { riga: Riga; avvertenza: string; class?: string }
 const { riga, avvertenza, class: className } = Astro.props as Props;
 /* Oggi, dentro il report di Le Frecce, le conferme si leggono sugli arrivi. */
 const confSuArrivi = Math.round((riga.conferme / riga.arrivi) * 100);
-const voce = `${riga.tratta}. Oggi: le ricerche stanno nel report di trenitalia.com, arrivi e conferme in quello di Le Frecce, e i due non si confrontano. Con la fase 0: ricerche, arrivi e conferme su una scala sola${riga.lettura ? `; ${riga.lettura}` : ''}${riga.azione ? `. Che cosa si fa: ${riga.azione}` : ''}. ${avvertenza}`;
+const voce = `${riga.tratta}. Oggi: le ricerche stanno nel report di trenitalia.com, arrivi e conferme in quello di Le Frecce, e i due non si confrontano. Con la fase 0: ricerche, arrivi e conferme su una scala sola${riga.lettura ? `; ${riga.lettura}` : ''}${riga.azione ? `. Un test, per esempio: ${riga.azione}` : ''}${riga.perche ? ` Perché: ${riga.perche}` : ''}. ${avvertenza}`;
 ---
 <figure class:list={['god', className]} role="img" aria-label={voce}>
-  <p class="god-tratta" aria-hidden="true">{lega(riga.tratta)}</p>
   <div class="god-stati" aria-hidden="true">
     <div class="god-stato god-stato--oggi">
       <p class="god-quando">Oggi<span>due report separati</span></p>
@@ -53,7 +52,8 @@ const voce = `${riga.tratta}. Oggi: le ricerche stanno nel report di trenitalia.
         <span class="god-barra god-k2" style={`--w:${riga.arrivi}%`}></span>
         <p class="god-k">Conferme d’acquisto</p>
         <span class="god-barra god-k3" style={`--w:${riga.conferme}%`}></span>
-        {riga.azione && <p class="god-az"><span>Che cosa si fa</span>{lega(riga.azione)}</p>}
+        {riga.azione && <p class="god-az"><span>Un test, per esempio</span>{lega(riga.azione)}</p>}
+        {riga.perche && <p class="god-pc"><span>Perché questo.</span> {lega(riga.perche)}</p>}
       </div>
     </div>
   </div>
@@ -101,9 +101,11 @@ const voce = `${riga.tratta}. Oggi: le ricerche stanno nel report di trenitalia.
   .god-stacco::before, .god-stacco::after { content: ''; border-top: 2px dashed var(--god-muto); }
   .god-qui { margin-top: 0.35rem !important; font-weight: 600; font-size: clamp(1.05rem, 1.2vw, 1.3rem); line-height: 1.3; color: var(--god-ora); }
   .god-az {
-    margin-top: 0.7rem !important; padding-top: 0.7rem; border-top: 1px solid var(--god-filo);
-    font-weight: 600; font-size: clamp(1.05rem, 1.2vw, 1.3rem); line-height: 1.3; color: var(--ink-primary);
+    margin-top: 0.55rem !important; padding-top: 0.55rem; border-top: 1px solid var(--god-filo);
+    font-weight: 600; font-size: clamp(1.05rem, 1.15vw, 1.25rem); line-height: 1.3; color: var(--ink-primary);
   }
+  .god-pc { margin-top: 0.3rem !important; font-size: clamp(1rem, 1.08vw, 1.18rem); line-height: 1.35; color: var(--ink-secondary); }
+  .god-pc span { font-weight: 600; color: var(--ink-primary); }
   .god-az span { display: block; font-weight: 500; font-size: clamp(1rem, 1.05vw, 1.14rem); color: var(--ink-secondary); }
   .god-avv { font-size: clamp(0.95rem, 1vw, 1.08rem); color: var(--ink-tertiary); }
 
