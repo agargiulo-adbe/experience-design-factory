@@ -78,7 +78,8 @@ const tabella = [
 
 /* Le tre aree della figura: la base, che è la fase 0, e le due strade. Nessuna
    cifra: quante visite stanno in ogni area lo dice la fase 0. */
-const tappe = ['Cerca sul sito', 'Passa a Le\u00a0Frecce', 'Compra', 'Torna sul sito'];
+const tappe = ['Cerca', 'Passa', 'Compra', 'Torna'];
+const siti: [string, string] = ['trenitalia.com', 'Le\u00a0Frecce'];
 const livelli: [Livello, Livello, Livello] = [
   { id: 'base', nome: 'La fase 0', sotto: 'la base: resta in produzione', tappe: [0, 1, 2],
     vede: 'Si contano i passaggi, non chi li fa',
@@ -87,7 +88,7 @@ const livelli: [Livello, Livello, Livello] = [
     vede: 'Lo stesso dispositivo, dalla ricerca all’acquisto',
     puo: 'Riproporre la ricerca a chi non ha comprato, e misurare i test sul venduto.' },
   { id: 'b', nome: 'Clienti conosciuti', sotto: 'con il login', tappe: [0, 1, 2, 3],
-    vede: 'La stessa persona, con il nome e lo status',
+    vede: 'La stessa persona, con il nome e lo status', chi: 'Cliente Oro',
     puo: 'Riconoscere lo status fedeltà e proporre al cliente giusto.' },
 ];
 
@@ -195,6 +196,7 @@ const versoVoce = (v: Voce) => {
       <div class="w-full" data-reveal data-reveal-delay="0.16">
 <DiagLivelli
           tappe={tappe}
+          siti={siti}
           livelli={livelli.map((x) => ({ ...x, puo: lega(x.puo) })) as [Livello, Livello, Livello]}
           scelta="Poi, a vostra scelta: una strada, l’altra o tutte e due"
           nota={lega('Quanti viaggiatori stanno su ciascuna strada lo misura la fase 0.')} />

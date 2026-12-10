@@ -22,6 +22,21 @@
  * Per questo le due righe stanno sotto la stessa etichetta, alla pari.
  *
  * IL COLORE è quello del deck: rosso quello che si fa adesso, verde acqua il dopo.
+ *
+ * RIVISTA LO STESSO GIORNO per leggibilità e immediatezza:
+ *  · i due siti si vedono. Sopra le tappe c'è la fascia «trenitalia.com / Le Frecce /
+ *    trenitalia.com», e il tratto di Le Frecce è tinto in ogni riga: «fra i due
+ *    siti» smette di essere una frase e diventa un confine che si attraversa;
+ *  · il viaggiatore si muove. Nella base ogni tappa pulsa per conto suo: si conta,
+ *    e niente passa da una all'altra. Sulla prima strada un punto senza nome
+ *    percorre il filo; sulla seconda lo percorre un cliente, con il suo status.
+ *    È il movimento a dire «staccati, uniti, con un nome», prima delle parole;
+ *  · le righe si accendono una alla volta con ↓ (`data-substep`): prima la base, poi
+ *    la scelta con la prima strada, poi la seconda. Prima del loro passo restano in
+ *    ombra, non nascoste: i tre livelli si vedono dal primo istante. Chi presenta racconta in ordine;
+ *    chi legge da solo, o stampa, vede tutto.
+ * Lo spostamento usa `cqi` sul contenitore del tracciato: si anima `transform`,
+ * mai `left`. Con il movimento ridotto restano i punti e il filo, fermi.
  */
 export interface Livello {
   id: 'base' | 'a' | 'b';
@@ -33,51 +48,86 @@ export interface Livello {
   puo: string;
   /** Quali tappe si vedono (indici nelle tappe). */
   tappe: number[];
+  /** Chi percorre il filo, per la strada che ha un nome. */
+  chi?: string;
 }
 interface Props {
   tappe: string[];
+  /** I due siti, nell'ordine in cui il viaggio li attraversa: [primo, secondo]. */
+  siti: [string, string];
   livelli: [Livello, Livello, Livello];
   /** L'etichetta sopra le due strade. */
   scelta: string;
   nota: string;
   class?: string;
 }
-const { tappe, livelli, scelta, nota, class: className } = Astro.props as Props;
-const [base, ...strade] = livelli;
-const voce = `Il viaggio di chi compra: ${tappe.join(', ')}. ` +
+const { tappe, siti, livelli, scelta, nota, class: className } = Astro.props as Props;
+const [base, a, b] = livelli;
+const voce = `Il viaggio di chi compra, fra ${siti[0]} e ${siti[1]}: ${tappe.join(', ')}. ` +
   livelli.map((l) => `${l.nome}, ${l.sotto}: ${l.vede}. Si può: ${l.puo}`).join(' ') + ` ${scelta}. ${nota}`;
+/* Un segno per tappa: cercare, passare, comprare, tornare. */
+const SEGNI = [
+  'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm5 11.5L20 20',
+  'M4 12h14m-5-5 5 5-5 5',
+  'M5 7h14v3a2 2 0 0 0 0 4v3H5v-3a2 2 0 0 0 0-4V7Zm4.5 5 2 2 3.5-4',
+  'M20 12H6m5 5-5-5 5-5',
+];
 ---
 <div class:list={['dg-liv', className]} role="img" aria-label={voce}>
   <div class="dg-liv-in" aria-hidden="true">
     <div class="dg-liv-testa">
-      <span></span>
-      <ol class="dg-liv-tappe">{tappe.map((t) => <li>{t}</li>)}</ol>
+      <span class="dg-liv-k">Il viaggio di chi compra</span>
+      <div class="dg-liv-viaggio">
+        <p class="dg-liv-siti"><span>{siti[0]}</span><span class="dg-liv-altro">{siti[1]}</span><span>{siti[0]}</span></p>
+        <ol class="dg-liv-tappe">
+          {tappe.map((t, i) => (
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d={SEGNI[i]} stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              {t}
+            </li>
+          ))}
+        </ol>
+      </div>
       <span class="dg-liv-k">Che cosa si può fare</span>
     </div>
 
-    {[base].map((l) => (
-      <div class="dg-liv-r" data-liv={l.id}>
-        <p class="dg-liv-n">{l.nome}<span>{l.sotto}</span></p>
-        <div class="dg-liv-via">
-          <div class="dg-liv-punti">{tappe.map((_, i) => <i class:list={[!l.tappe.includes(i) && 'dg-liv-no']}></i>)}</div>
-          <p class="dg-liv-v">{l.vede}</p>
-        </div>
-        <p class="dg-liv-p">{l.puo}</p>
+    <div class="dg-liv-r" data-liv="base">
+      <p class="dg-liv-n">{base.nome}<span>{base.sotto}</span></p>
+      <div class="dg-liv-via">
+        <div class="dg-liv-punti">{tappe.map((_, i) => <i class:list={[!base.tappe.includes(i) && 'dg-liv-no']} style={`--i:${i}`}></i>)}</div>
+        <p class="dg-liv-v">{base.vede}</p>
       </div>
-    ))}
+      <p class="dg-liv-p">{base.puo}</p>
+    </div>
 
-    <p class="dg-liv-scelta"><span>{scelta}</span></p>
-
-    {strade.map((l) => (
-      <div class="dg-liv-r" data-liv={l.id}>
-        <p class="dg-liv-n">{l.nome}<span>{l.sotto}</span></p>
+    <div class="dg-liv-passo" data-substep>
+      <p class="dg-liv-scelta"><span>{scelta}</span></p>
+      <div class="dg-liv-r" data-liv="a">
+        <p class="dg-liv-n">{a.nome}<span>{a.sotto}</span></p>
         <div class="dg-liv-via">
-          <div class="dg-liv-punti dg-liv-punti--filo">{tappe.map((_, i) => <i class:list={[!l.tappe.includes(i) && 'dg-liv-no']}></i>)}</div>
-          <p class="dg-liv-v">{l.vede}</p>
+          <div class="dg-liv-punti dg-liv-punti--filo">
+            {tappe.map(() => <i></i>)}
+            <b class="dg-liv-tok"></b>
+          </div>
+          <p class="dg-liv-v">{a.vede}</p>
         </div>
-        <p class="dg-liv-p">{l.puo}</p>
+        <p class="dg-liv-p">{a.puo}</p>
       </div>
-    ))}
+    </div>
+
+    <div class="dg-liv-passo" data-substep>
+      <div class="dg-liv-r" data-liv="b">
+        <p class="dg-liv-n">{b.nome}<span>{b.sotto}</span></p>
+        <div class="dg-liv-via">
+          <div class="dg-liv-punti dg-liv-punti--filo">
+            {tappe.map(() => <i></i>)}
+            <b class="dg-liv-tok dg-liv-tok--chi">{b.chi}</b>
+          </div>
+          <p class="dg-liv-v">{b.vede}</p>
+        </div>
+        <p class="dg-liv-p">{b.puo}</p>
+      </div>
+    </div>
   </div>
   <p class="dg-liv-nota" aria-hidden="true">{nota}</p>
 </div>
@@ -86,36 +136,46 @@ const voce = `Il viaggio di chi compra: ${tappe.join(', ')}. ` +
   .dg-liv {
     --liv-ora: var(--color-rosso-chiaro);
     --liv-poi: var(--color-verde-chiaro);
-    --liv-col: minmax(0, 0.95fr) minmax(0, 1.5fr) minmax(0, 1.15fr);
-    width: 100%; max-width: 82rem; margin-inline: auto; text-align: left;
+    --liv-col: minmax(0, 0.88fr) minmax(0, 1.85fr) minmax(0, 1.1fr);
+    --liv-pad: clamp(0.7rem, 1.2vw, 1.2rem);
+    --liv-altro: color-mix(in srgb, var(--ink-primary) 9%, transparent);
+    width: 100%; max-width: 84rem; margin-inline: auto; text-align: left;
   }
   [data-slide] .dg-liv p { margin: 0; max-width: none; text-align: left; }
   .dg-liv-in { display: grid; gap: 0; }
-  .dg-liv-testa, .dg-liv-r { display: grid; grid-template-columns: var(--liv-col); column-gap: clamp(1rem, 2.2vw, 2.4rem); align-items: center; padding-inline: clamp(0.7rem, 1.2vw, 1.2rem); }
-  [data-slide] .dg-liv p.dg-liv-scelta, [data-slide] .dg-liv p.dg-liv-scelta { padding-inline: clamp(0.7rem, 1.2vw, 1.2rem); }
+  .dg-liv-testa, .dg-liv-r { display: grid; grid-template-columns: var(--liv-col); column-gap: clamp(1rem, 2.2vw, 2.4rem); align-items: center; padding-inline: var(--liv-pad); }
 
-  /* ── Il viaggio, in testa: è lo stesso per tutte le righe ───────────── */
-  .dg-liv-testa { padding-bottom: clamp(0.5rem, 1.4vh, 0.9rem); }
+  /* ── Il viaggio, in testa: due siti, quattro tappe ─────────────────── */
+  .dg-liv-testa { align-items: end; padding-bottom: clamp(0.4rem, 1.2vh, 0.8rem); }
+  .dg-liv-k { padding-bottom: 0.15rem; font-size: clamp(0.98rem, 1.02vw, 1.12rem); line-height: 1.25; font-weight: 600; color: var(--ink-secondary); }
+  .dg-liv-viaggio { display: grid; gap: 0.45rem; }
+  [data-slide] .dg-liv p.dg-liv-siti { display: grid; grid-template-columns: 1fr 2fr 1fr; text-align: center; font-size: clamp(0.9rem, 0.94vw, 1.02rem); line-height: 1.2; color: var(--ink-secondary); }
+  .dg-liv-siti span { padding-block: 0.3rem; white-space: nowrap; }
+  .dg-liv-siti .dg-liv-altro { border-radius: 0.5rem 0.5rem 0 0; background: var(--liv-altro); color: var(--ink-primary); font-weight: 600; }
   .dg-liv-tappe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .dg-liv-tappe li, .dg-liv-k { font-size: clamp(0.98rem, 1.02vw, 1.12rem); line-height: 1.25; font-weight: 600; color: var(--ink-secondary); }
-  .dg-liv-tappe li { min-width: 0; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+  .dg-liv-tappe li { min-width: 0; display: grid; justify-items: center; gap: 0.2rem; font-size: clamp(0.98rem, 1.02vw, 1.12rem); line-height: 1.2; font-weight: 600; color: var(--ink-primary); }
+  .dg-liv-tappe svg { color: var(--ink-secondary); }
 
   /* ── Una riga, un livello ──────────────────────────────────────────── */
   .dg-liv-r {
     --liv: var(--liv-poi);
-    padding: clamp(0.8rem, 2.2vh, 1.4rem) 0;
+    padding-block: clamp(0.75rem, 2vh, 1.3rem);
     border-top: 1px solid color-mix(in srgb, var(--ink-primary) 18%, transparent);
   }
   .dg-liv-r[data-liv='base'] {
     --liv: var(--liv-ora);
-    border-top: 2.5px solid var(--liv); border-bottom: 0;
+    border-top: 2.5px solid var(--liv);
     background: color-mix(in srgb, var(--liv) 9%, transparent);
     border-radius: 0 0 0.6rem 0.6rem;
   }
   .dg-liv-n { display: grid; gap: 0.2rem; font-family: var(--font-display); font-weight: 600; line-height: 1.15; font-size: clamp(1.2rem, 1.55vw, 1.7rem); color: var(--ink-primary); }
   .dg-liv-n span { font-family: var(--font-body); font-weight: 500; font-size: clamp(0.98rem, 1.02vw, 1.12rem); color: var(--liv); }
-  .dg-liv-via { display: grid; gap: 0.5rem; }
-  .dg-liv-punti { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; height: 1.5rem; }
+  .dg-liv-via { display: grid; gap: 0.45rem; }
+  /* Il tratto di Le Frecce è tinto in ogni riga: il confine fra i siti si vede. */
+  .dg-liv-punti {
+    container-type: inline-size; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; height: 2.2rem;
+    background: linear-gradient(to right, transparent 25%, var(--liv-altro) 25%, var(--liv-altro) 75%, transparent 75%);
+  }
   .dg-liv-punti i {
     justify-self: center; position: relative; z-index: 1; width: 1.15rem; height: 1.15rem; border-radius: 50%;
     border: 2.5px solid var(--liv); background: var(--surface-secondary);
@@ -131,15 +191,62 @@ const voce = `Il viaggio di chi compra: ${tappe.join(', ')}. ` +
   .dg-liv-v { text-align: center !important; font-size: clamp(0.98rem, 1.02vw, 1.12rem); line-height: 1.3; color: var(--ink-secondary); text-wrap: balance; }
   .dg-liv-p { font-size: clamp(1.04rem, 1.15vw, 1.26rem); line-height: 1.36; color: var(--ink-primary); text-wrap: pretty; }
 
+  /* ── Il movimento ──────────────────────────────────────────────────── */
+  /* La base: ogni tappa si conta per conto suo. Un'onda parte da ciascun punto,
+     una dopo l'altra, e niente passa dall'uno all'altro. */
+  .dg-liv-r[data-liv='base'] .dg-liv-punti i::after {
+    content: ''; position: absolute; inset: -2.5px; border-radius: 50%; border: 2.5px solid var(--liv);
+    opacity: 0; animation: dg-liv-conta 4.2s ease-out infinite; animation-delay: calc(var(--i) * 1.1s);
+  }
+  @keyframes dg-liv-conta {
+    0% { opacity: 0.9; transform: scale(1); }
+    38% { opacity: 0; transform: scale(2.3); }
+    100% { opacity: 0; transform: scale(2.3); }
+  }
+  /* Le strade: qualcuno percorre il filo. Senza nome sulla prima, con lo status
+     sulla seconda. Si ferma a ogni tappa, poi riparte. */
+  .dg-liv-tok {
+    position: absolute; z-index: 2; left: 12.5%; top: 50%; width: 1.7rem; height: 1.7rem; border-radius: 999px;
+    border: 2.5px solid var(--ink-primary); background: var(--liv);
+    transform: translate(-50%, -50%); animation: dg-liv-corsa 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .dg-liv-tok--chi {
+    width: auto; height: auto; padding: 0.12rem 0.6rem; border-color: var(--liv); background: var(--ink-primary); color: var(--color-ardesia-notte);
+    font-style: normal; font-weight: 700; font-size: clamp(0.86rem, 0.9vw, 0.98rem); line-height: 1.3; white-space: nowrap;
+    animation-delay: 0.9s;
+  }
+  @keyframes dg-liv-corsa {
+    0% { opacity: 0; transform: translate(-50%, -50%); }
+    6%, 12% { opacity: 1; transform: translate(-50%, -50%); }
+    30%, 38% { opacity: 1; transform: translate(calc(-50% + 25cqi), -50%); }
+    56%, 64% { opacity: 1; transform: translate(calc(-50% + 50cqi), -50%); }
+    82%, 92% { opacity: 1; transform: translate(calc(-50% + 75cqi), -50%); }
+    100% { opacity: 0; transform: translate(calc(-50% + 75cqi), -50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dg-liv-tok { display: none; }
+    .dg-liv-r[data-liv='base'] .dg-liv-punti i::after { animation: none; }
+  }
+
+  /* Prima del loro passo le due strade si intravedono, ferme e in ombra: chi guarda
+     capisce subito che i livelli sono tre, e chi presenta li accende uno alla volta. */
+  .dg-liv .dg-liv-passo[data-substep] { opacity: 0.24; transform: none; }
+  .dg-liv .dg-liv-passo[data-substep][data-substep-active] { opacity: 1; }
+  .dg-liv-passo[data-substep]:not([data-substep-active]) .dg-liv-tok { animation-play-state: paused; visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .dg-liv .dg-liv-passo[data-substep] { opacity: 1; } }
+  html:not(.js) .dg-liv .dg-liv-passo[data-substep] { opacity: 1; }
+  html:not(.js) .dg-liv-tok { visibility: visible !important; }
+
   /* ── La scelta: le due strade stanno alla pari sotto la stessa riga ─── */
   [data-slide] .dg-liv p.dg-liv-scelta {
-    display: flex; align-items: center; gap: 1rem; margin: clamp(0.9rem, 2.6vh, 1.6rem) 0 clamp(0.3rem, 1vh, 0.6rem);
+    display: flex; align-items: center; gap: 1rem; padding-inline: var(--liv-pad);
+    margin: clamp(0.8rem, 2.2vh, 1.4rem) 0 clamp(0.2rem, 0.8vh, 0.5rem);
     font-size: clamp(1rem, 1.08vw, 1.18rem); font-weight: 600; color: var(--liv-poi);
   }
   .dg-liv-scelta::after { content: ''; flex: 1; border-top: 1.5px dashed color-mix(in srgb, var(--liv-poi) 70%, transparent); }
   .dg-liv-scelta + .dg-liv-r { border-top: 0; }
 
-  [data-slide] .dg-liv p.dg-liv-nota { margin-top: clamp(0.6rem, 1.8vh, 1.1rem); text-align: center; font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.4; color: var(--ink-secondary); }
+  [data-slide] .dg-liv p.dg-liv-nota { margin-top: clamp(0.5rem, 1.6vh, 1rem); text-align: center; font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.4; color: var(--ink-secondary); }
 
   @media (max-width: 900px) {
     .dg-liv-testa { display: none; }
