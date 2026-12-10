@@ -53,7 +53,7 @@ const currentPath = Astro.url.pathname;
 
 /* Da quando il caso si può fare: è l'unica cosa che l'etichetta deve dire. */
 const QUANDO: Record<string, string> = CORTO
-  ? { a: 'da subito, con gli strumenti di oggi', b: 'utenti, anche senza login', c: 'clienti conosciuti, con il login' }
+  ? { a: 'da subito', b: 'utenti, anche senza login', c: 'clienti conosciuti, con il login' }
   : { a: 'con gli strumenti di oggi', b: 'dalla fase 1', c: 'dalla fase 2, con il login' };
 const SERVE_STRADE: Record<string, string> = { b: 'Una chiave condivisa fra i due siti e Real-\u2060Time\u00a0Activation.' };
 const serveA = (id: string) => (CORTO && SERVE_STRADE[id]) || (CONFIG.find((k) => k.id === id)?.serveBreve ?? '');
@@ -76,7 +76,8 @@ const SFONDI: Record<string, string> = {
   venduto: 'tc-strati',
 };
 ---
-<BaseLayout title="Che cosa ci faccio — i casi d'uso" branch="trenitalia">
+<BaseLayout title={CORTO ? 'I casi, uno per uno' : "Che cosa ci faccio — i casi d'uso"} branch="trenitalia"
+  description="I sette casi delle due strade, uno per pagina: com’è oggi, che cosa si sa, che cosa cambia, e che cosa occorre.">
   <div class="fixed top-0 left-0 right-0 z-50">
     <TreniNavigation currentPath={currentPath} base={base} branch="trenitalia" />
   </div>

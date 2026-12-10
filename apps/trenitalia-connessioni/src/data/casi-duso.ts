@@ -617,7 +617,7 @@ export const CASI_STRADE: Caso[] = [
   {
     ...vuoto,
     id: 'ripresa', config: 'b',
-    titolo: 'L’offerta riproposta a chi ha cercato e non ha comprato',
+    titolo: 'La ricerca riproposta a chi non ha comprato',
     punto: 'Con le visite legate fra i due siti si sa chi ha cercato e non ha comprato: la proposta va solo a loro.',
     oggi: 'Chi cerca e non compra, alla visita dopo ritrova la home di chiunque. Chi ha comprato, anche.',
     viaggiatore: 'Alla visita dopo ritrova la sua ricerca, già pronta. Chi ha comprato non la vede.',
@@ -656,6 +656,25 @@ export const CASI_STRADE: Caso[] = [
     // La misura chiede solo il legame fra le visite: l'attivazione serve agli altri casi della strada.
     serve: 'Una chiave condivisa fra i due siti.',
   },
+  /* Tre ritocchi per il taglio corto, dalla revisione di coerenza del 10 dic 2026:
+     i titoli sono quelli delle voci nella slide delle strade; la didascalia di
+     «Oggi» è un'affermazione come nelle altre pagine (nel caso per area era una
+     domanda al cliente, che resta nel caso originale); il caso per area è «da
+     subito», quindi non dice che lo aggiunge la fase 0. */
+  {
+    ...CASI.find((c) => c.id === 'geo')!,
+    punto: 'Target riconosce l’area da sé. Che cosa si cerca da lì lo dice già Analytics.',
+    oggi: 'La home è la stessa in tutta Italia, da qualunque area si arrivi.',
+  },
+  { ...CASI.find((c) => c.id === 'interesse')!, titolo: 'La home che riconosce chi ha già cercato' },
+  {
+    ...CASI.find((c) => c.id === 'oro')!,
+    titolo: 'Lo status fedeltà riconosciuto al ritorno',
+    schermo: {
+      ...CASI.find((c) => c.id === 'oro')!.schermo,
+      tessere: [{ t: 'Ingresso FrecciaLounge', n: 'con lo status' }, { t: 'I vantaggi del livello', n: 'dal programma' }],
+    },
+  },
   /* L'upgrade nel taglio corto, 10 dic 2026. Il caso scritto a novembre propone
      l'upgrade DOPO l'acquisto, cioè su Le Frecce e in app, dove Target non c'è.
      Se le azioni si fanno solo su trenitalia.com la proposta arriva al ritorno
@@ -691,7 +710,7 @@ export const CASI_STRADE: Caso[] = [
  * Decisioni dell'owner, 9 dic: Target oggi è solo su trenitalia.com, e per fare
  * azioni solo lì non va portato né su Le Frecce né in app (verificato il 10 dic
  * sulla pagina della destinazione Adobe Target: serve dove si mostra l'esperienza). Real-Time
- * Activation serve all'offerta riproposta e non alla misura dei test.
+ * Activation serve alla ricerca riproposta e non alla misura dei test.
  * `OCCORRE_STRADE` è la sintesi per colonna, `OCCORRE` il dettaglio per caso:
  * dove le due differiscono è voluto (le due home non chiedono l'accordo).
  */
@@ -699,7 +718,7 @@ export interface Occorre { uso: string; aggiunge: string; fare: string }
 const RTA = 'Real-\u2060Time\u00a0Activation';
 export const OCCORRE_STRADE: Record<string, Occorre> = {
   base: { uso: 'Analytics e Target su trenitalia.com', aggiunge: 'Customer Journey Analytics, per la lettura per tratta', fare: 'Collegare i due Analytics, con l’accordo' },
-  a: { uso: 'Target su trenitalia.com', aggiunge: `${RTA}, per l’offerta riproposta`, fare: 'La chiave condivisa, con un rilascio sui due siti' },
+  a: { uso: 'Target su trenitalia.com', aggiunge: `${RTA}, per la ricerca riproposta`, fare: 'La chiave condivisa, con un rilascio sui due siti' },
   b: { uso: 'Il CRM e il programma fedeltà', aggiunge: RTA, fare: 'Il login su trenitalia.com e il CRM collegato' },
 };
 export const OCCORRE: Record<string, Occorre> = {
