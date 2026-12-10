@@ -715,20 +715,28 @@ export const CASI_STRADE: Caso[] = [
  * dove le due differiscono è voluto (le due home non chiedono l'accordo).
  */
 export interface Occorre { uso: string; aggiunge: string; fare: string }
-const RTA = 'Real-\u2060Time\u00a0Activation';
+/* Dal 10 dic 2026 il prodotto non si nomina nei casi: per chi dirige i canali è
+   un tubo, e il nome («Real-Time Activation», scelto dall'owner per Real-Time CDP)
+   sta in un posto solo, la slide delle licenze. Qui si dice la funzione, e che è
+   un prodotto in più.
+   Lo status fedeltà fa eccezione: Target riceve gli attributi del CRM con una
+   funzione sua (Customer Attributes, verificata su Experience League il 10 dic:
+   5 attributi con Target Standard, 200 con Premium; il profilo vale solo a login
+   fatto). Quindi per quel caso non si aggiunge nessun prodotto. */
+const PONTE = 'Un prodotto che porta i gruppi a Target';
 export const OCCORRE_STRADE: Record<string, Occorre> = {
   base: { uso: 'Analytics e Target su trenitalia.com', aggiunge: 'Customer Journey Analytics, per la lettura per tratta', fare: 'Collegare i due Analytics, con l’accordo' },
-  a: { uso: 'Target su trenitalia.com', aggiunge: `${RTA}, per la ricerca riproposta`, fare: 'La chiave condivisa, con un rilascio sui due siti' },
-  b: { uso: 'Il CRM e il programma fedeltà', aggiunge: RTA, fare: 'Il login su trenitalia.com e il CRM collegato' },
+  a: { uso: 'Target su trenitalia.com', aggiunge: `${PONTE}, per la ricerca riproposta`, fare: 'La chiave condivisa, con un rilascio sui due siti' },
+  b: { uso: 'Il CRM e il programma fedeltà', aggiunge: 'Per lo status, niente. Per l’upgrade, un prodotto che porta i gruppi a Target', fare: 'Il login su trenitalia.com e il CRM collegato' },
 };
 export const OCCORRE: Record<string, Occorre> = {
   perdita: { uso: 'I due Analytics, di trenitalia.com e di Le\u00a0Frecce.', aggiunge: 'Customer Journey Analytics.', fare: 'Collegare i due Analytics, con l’accordo, e dare alla tratta lo stesso nome.' },
   geo: { uso: 'Analytics e Target su trenitalia.com.', aggiunge: 'Nessun prodotto nuovo.', fare: 'Un’attività su Target; le tratte le approva il revenue management.' },
   interesse: { uso: 'Analytics e Target su trenitalia.com.', aggiunge: 'Nessun prodotto nuovo.', fare: 'Il gruppo in Analytics e un’attività su Target.' },
-  ripresa: { uso: 'Target su trenitalia.com; Customer Journey Analytics, dalla fase 0.', aggiunge: `${RTA}.`, fare: 'La chiave condivisa, con un rilascio sui due siti.' },
+  ripresa: { uso: 'Target su trenitalia.com; Customer Journey Analytics, dalla fase 0.', aggiunge: `${PONTE}.`, fare: 'La chiave condivisa, con un rilascio sui due siti.' },
   venduto: { uso: 'Target su trenitalia.com; Customer Journey Analytics, dalla fase 0.', aggiunge: 'Nessun prodotto nuovo.', fare: 'La chiave condivisa, con un rilascio sui due siti.' },
-  oro: { uso: 'Il CRM e il programma fedeltà; Target su trenitalia.com.', aggiunge: `${RTA}.`, fare: 'Il login su trenitalia.com e il CRM collegato.' },
-  upgrade: { uso: 'Il CRM e il programma fedeltà; Target su trenitalia.com.', aggiunge: `${RTA}.`, fare: 'Il login e il CRM collegato; l’offerta la approva il revenue management.' },
+  oro: { uso: 'Il CRM e il programma fedeltà; Target su trenitalia.com.', aggiunge: 'Nessun prodotto nuovo: lo status arriva a Target dal CRM.', fare: 'Il login su trenitalia.com e il caricamento dello status.' },
+  upgrade: { uso: 'Il CRM e il programma fedeltà; Target su trenitalia.com.', aggiunge: `${PONTE}.`, fare: 'Il login e il CRM collegato; l’offerta la approva il revenue management.' },
 };
 
 export const FONTI_CAPITOLO = [
