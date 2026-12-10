@@ -5,6 +5,12 @@
 
 ## 11. Change log recente
 
+### 2026-12-10 · «Connessioni Intelligenti»: le due strade come un viaggio a tre livelli, e una revisione di coerenza (`4adf7278`, `30c20c37`, `e52fd01f`, `b90e6940`)
+<!-- scritta da /handover il 2026-12-10 dai messaggi di commit e dai file toccati: chi possiede l'experience la completi in §36 (Parte 8) -->
+- **Figura nuova `DiagLivelli`** (`src/components/diagrammi/DiagLivelli.astro`, in `convergenza.astro`): le due strade sono lo stesso viaggio letto a tre livelli, con i siti in vista, il viaggiatore che percorre il filo e le righe che si accendono. **Target compare solo su trenitalia.com** (`4adf7278`, `30c20c37`).
+- **Revisione di coerenza** su sei pagine del ramo Trenitalia e sul registro dell'Admin (`admin.astro`): nomi dei casi allineati fra deck, dettaglio e registro (`e52fd01f`). Nei casi la **funzione** al posto del nome del prodotto, e lo status senza prodotti nuovi (`b90e6940`, `data/casi-duso.ts`).
+- Quattro commit della mattina del 10, tutti su `main`. ⚠️ Nessun panel sullo stato nuovo: resta il P0 in Parte 2. Nel resto del repo nessun commit: il lavoro del 9-10 dic è stato operativo d'account (registri sotto `docs/<Account>/`, git-ignorati).
+
 ### 2026-12-04 / 2026-12-09 · «Connessioni Intelligenti» si accorcia: fase 0 come MVP e due strade al posto delle fasi 1 e 2 (`7211f8b3`, `2bf6dc75`, `75c76c19`, `20d63e2b`, `71fb0bb1`, `c28aff70`, `6e4ce1fa`, `40215bf0`, `2f2e8155`, `cc1532d6`, `d804214f`, `e4a77ca7`, `a43ca619`)
 <!-- scritta da /handover il 2026-12-09 dai messaggi di commit: chi possiede l'experience la completi in §36 (Parte 8) -->
 - **4 dic sera, taglio corto:** dopo la fase 0 non ci sono più fase 1 e fase 2 in fila ma **due strade** (clienti riconosciuti e non riconosciuti), con l'ordine scelto da chi commissiona; deck a dieci slide in quattro capitoli (`CORTO` in `data/percorso.ts`, casi e appendici fuori percorso). Figura nuova `DiagCerchi`: una base e due insiemi che si sovrappongono, aree dichiarate non in scala. Esce il meccanismo di collegamento fra i due siti, resta «una chiave condivisa» da definire con FS Technology. «Real-Time Activation» al posto di Real-Time CDP è **scelta dell'owner, non nome ufficiale di prodotto**. Nessuna promessa di durata: «settimane, non mesi». Meno testo su cinque slide, nuova slide «Ogni strada accende casi diversi». audit:deck 0 HARD sulle rotte attive.

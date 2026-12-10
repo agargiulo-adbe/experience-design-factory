@@ -7,14 +7,14 @@
 
 > Ordinato per priorità (P0 blocca/adesso · P1 prossimo · P2 dopo/nice-to-have). Questa è la
 > fonte di verità **persistente** delle cose da fare; `/handover` la mantiene e ne proietta le
-> voci P0/P1 nella task list di sessione (effimera). Aggiornato **2026-12-09**: 21 P0 e 47 P1 qui,
+> voci P0/P1 nella task list di sessione (effimera). Aggiornato **2026-12-10**: 21 P0 e 47 P1 qui,
 > più 38 P1 di fondo nella Parte 10 e 50 P2 con le note nella Parte 22 (scorporata l'11 nov).
 > Le voci chiuse non restano qui: diventano una riga nel change log datato (§11).
 
 **P0 — adesso**
 
 - **[P0] `axa-quando-serve` — panel review mai lanciata** (gate 3.4) — §45 (Parte 27) · nata e riscritta il 3 dic (`3a68ada1`, `c3a36298`), incontro il 20 gen 2027: `/panel-review apps/axa-quando-serve`; seed `0047` da applicare a mano (da verificare) (agg. 2026-12-04)
-- **[P0] `trenitalia-connessioni` — panel review mancante per lo stato corrente** (gate 3.4) — §36 (Parte 8) · ultimo giro il 27 nov; dal 3 al 9 dic il deck è cambiato di struttura (fase 0 come MVP, due strade, sette casi con dettaglio, `7211f8b3`…`a43ca619`): `/panel-review apps/trenitalia-connessioni` prima dell'incontro sui casi d'uso (agg. 2026-12-09)
+- **[P0] `trenitalia-connessioni` — panel review mancante per lo stato corrente** (gate 3.4) — §36 (Parte 8) · ultimo giro il 27 nov; dal 3 al 9 dic il deck è cambiato di struttura (fase 0 come MVP, due strade, sette casi con dettaglio, `7211f8b3`…`a43ca619`; il 10 dic la figura a tre livelli `DiagLivelli` e la revisione di coerenza, `4adf7278`…`b90e6940`): `/panel-review apps/trenitalia-connessioni` prima dell'incontro sui casi d'uso (agg. 2026-12-10)
 - **[P0] `insalute-assicurato` — panel review mai lanciata, e il deck è già online** (gate 3.4) — §44 (Parte 24) · committata il 22 nov (`4c1c4403`): `/insalute-assicurato/` risponde a chiunque abbia l'URL, card nell'hub. Check interno il 23, cliente il 24: `/panel-review apps/insalute-assicurato` prima del check, poi `/preflight-sala insalute-assicurato` (agg. 2026-11-22)
 - **[P0] `trenitalia-ciascuno-conta` — panel review mancante per lo stato corrente (gate 3.4)** — `/panel-review apps/trenitalia-ciascuno-conta` · nessun giro dal 12 nov; dal 19 nov il deck è a tredici slide (`1147bce`, strato v8) e va rivisto **con il token in sessione** (`DECK_SESSION`): senza si vede solo la copertina (agg. 2026-11-22)
 - **[P0] `intesa-esperienza-cliente` — prima del 19: le risposte che il panel del 12 nov ha lasciato all'AE e al Solutions Consulting** — §42.15 (Parte 19) · mesi dal sì al primo invio e dal sì all'estensione; licenza di fase 1 (prodotti, Decisioning come componente aggiuntivo di Journey Optimizer, uscita a fine trimestre, chi paga la fase 0, data della stima di costo); squadra di fase 0; ruoli dei 14 invitati senza funzione nota; presenza o ibrido. Non si inventano: se mancano il 19, la slide dice quando arrivano (agg. 2026-11-12)
