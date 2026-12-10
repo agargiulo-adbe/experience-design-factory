@@ -656,6 +656,30 @@ export const CASI_STRADE: Caso[] = [
     // La misura chiede solo il legame fra le visite: l'attivazione serve agli altri casi della strada.
     serve: 'Una chiave condivisa fra i due siti.',
   },
+  /* L'upgrade nel taglio corto, 10 dic 2026. Il caso scritto a novembre propone
+     l'upgrade DOPO l'acquisto, cioè su Le Frecce e in app, dove Target non c'è.
+     Se le azioni si fanno solo su trenitalia.com la proposta arriva al ritorno
+     sul sito, prima della ricerca, e senza un prezzo: quello sta nel percorso
+     d'acquisto. I campi delle figure spente restano quelli del caso originale. */
+  {
+    ...CASI.find((c) => c.id === 'upgrade')!,
+    superfici: ['tcom'],
+    titolo: 'L’upgrade proposto al cliente giusto',
+    punto: 'Target sceglie a chi mostrarlo; l’offerta la decide il revenue management.',
+    oggi: 'Chi viaggia ogni mese in Standard trova la stessa home di chi viaggia una volta l’anno.',
+    viaggiatore: 'Chi viaggia spesso in Standard, al ritorno sul sito, trova la proposta di Business.',
+    profilo: [
+      { k: 'Classe', v: 'sempre Standard' },
+      { k: 'Viaggi', v: '2 al mese' },
+      { k: 'Tratta abituale', v: 'Roma → Milano' },
+    ],
+    varianti: [{ t: 'La home di oggi', n: 'uguale per tutti' }],
+    oggiSchermo: { titolo: 'Le offerte del momento', nota: 'la stessa pagina per chi viaggia una volta l’anno' },
+    schermo: {
+      dove: 'trenitalia.com', titolo: 'Roma → Milano, in Business',
+      tessere: [{ t: 'Di solito viaggi in', n: 'Standard' }, { t: 'La proposta', n: 'Business' }],
+    },
+  },
 ];
 
 /**
@@ -664,7 +688,9 @@ export const CASI_STRADE: Caso[] = [
  * che cosa è già in uso, quale prodotto si aggiunge, che cosa c'è da fare.
  * «Da fare» dice l'attività, non chi la fa né quanto costa (scelta dell'owner).
  *
- * Decisioni dell'owner, 9 dic: Target oggi è solo su trenitalia.com; Real-Time
+ * Decisioni dell'owner, 9 dic: Target oggi è solo su trenitalia.com, e per fare
+ * azioni solo lì non va portato né su Le Frecce né in app (verificato il 10 dic
+ * sulla pagina della destinazione Adobe Target: serve dove si mostra l'esperienza). Real-Time
  * Activation serve all'offerta riproposta e non alla misura dei test.
  * `OCCORRE_STRADE` è la sintesi per colonna, `OCCORRE` il dettaglio per caso:
  * dove le due differiscono è voluto (le due home non chiedono l'accordo).
@@ -674,7 +700,7 @@ const RTA = 'Real-\u2060Time\u00a0Activation';
 export const OCCORRE_STRADE: Record<string, Occorre> = {
   base: { uso: 'Analytics e Target su trenitalia.com', aggiunge: 'Customer Journey Analytics, per la lettura per tratta', fare: 'Collegare i due Analytics, con l’accordo' },
   a: { uso: 'Target su trenitalia.com', aggiunge: `${RTA}, per l’offerta riproposta`, fare: 'La chiave condivisa, con un rilascio sui due siti' },
-  b: { uso: 'Il CRM e il programma fedeltà', aggiunge: `${RTA}; Target su Le\u00a0Frecce e in app`, fare: 'Il login su trenitalia.com e il CRM collegato' },
+  b: { uso: 'Il CRM e il programma fedeltà', aggiunge: RTA, fare: 'Il login su trenitalia.com e il CRM collegato' },
 };
 export const OCCORRE: Record<string, Occorre> = {
   perdita: { uso: 'I due Analytics, di trenitalia.com e di Le\u00a0Frecce.', aggiunge: 'Customer Journey Analytics.', fare: 'Collegare i due Analytics, con l’accordo, e dare alla tratta lo stesso nome.' },
@@ -683,7 +709,7 @@ export const OCCORRE: Record<string, Occorre> = {
   ripresa: { uso: 'Target su trenitalia.com; Customer Journey Analytics, dalla fase 0.', aggiunge: `${RTA}.`, fare: 'La chiave condivisa, con un rilascio sui due siti.' },
   venduto: { uso: 'Target su trenitalia.com; Customer Journey Analytics, dalla fase 0.', aggiunge: 'Nessun prodotto nuovo.', fare: 'La chiave condivisa, con un rilascio sui due siti.' },
   oro: { uso: 'Il CRM e il programma fedeltà; Target su trenitalia.com.', aggiunge: `${RTA}.`, fare: 'Il login su trenitalia.com e il CRM collegato.' },
-  upgrade: { uso: 'Il CRM e il programma fedeltà.', aggiunge: `${RTA}; Target su Le\u00a0Frecce e in app.`, fare: 'Il login e il CRM collegato; prezzo e posti dal revenue management.' },
+  upgrade: { uso: 'Il CRM e il programma fedeltà; Target su trenitalia.com.', aggiunge: `${RTA}.`, fare: 'Il login e il CRM collegato; l’offerta la approva il revenue management.' },
 };
 
 export const FONTI_CAPITOLO = [

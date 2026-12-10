@@ -17,7 +17,8 @@
  *     e Target, è una valutazione di FS Technology: si nomina per differenza e si
  *     attribuisce a chi la sta facendo.
  *
- * LA FIGURA è `DiagCerchi`: due insiemi che si sovrappongono dentro una base, e
+ * LA FIGURA, dal 10 dic 2026, è `DiagLivelli` (lo stesso viaggio a tre livelli).
+ * Prima era `DiagCerchi`: due insiemi che si sovrappongono dentro una base, e
  * non cerchi concentrici (il perché sta nel componente). Il binario, la tabella
  * delle tre fasi, il disegno dei prodotti e Coworker sono spenti dal taglio corto
  * (`CORTO` in `data/percorso.ts`) e portano ancora la copia di prima.
@@ -35,7 +36,7 @@ import TreniNavigation from '../../components/TreniNavigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
 import Slide from '@edf/core/blocks/immersive/Slide.astro';
 import CoverHero from '@edf/core/blocks/CoverHero.astro';
-import DiagCerchi, { type Area } from '../../components/diagrammi/DiagCerchi.astro';
+import DiagLivelli, { type Livello } from '../../components/diagrammi/DiagLivelli.astro';
 import DiagDisegno from '../../components/diagrammi/DiagDisegno.astro';
 import FiguraBinario from '../../components/figure/FiguraBinario.astro';
 import ComeFunziona from '../../components/ComeFunziona.astro';
@@ -77,13 +78,17 @@ const tabella = [
 
 /* Le tre aree della figura: la base, che è la fase 0, e le due strade. Nessuna
    cifra: quante visite stanno in ogni area lo dice la fase 0. */
-const aree: [Area, Area, Area] = [
-  { id: 'base', nome: 'Tutte le visite', sotto: 'la fase 0',
-    sa: 'Quante ricerche diventano acquisti, tratta per tratta.' },
-  { id: 'a', nome: 'Utenti, anche senza login', sotto: 'visite legate fra i due siti',
-    sa: 'Quale ricerca ha portato all’acquisto, senza un nome.' },
-  { id: 'b', nome: 'Clienti conosciuti', sotto: 'con il login',
-    sa: 'Chi è il cliente, con il suo status fedeltà.' },
+const tappe = ['Cerca sul sito', 'Passa a Le\u00a0Frecce', 'Compra', 'Torna sul sito'];
+const livelli: [Livello, Livello, Livello] = [
+  { id: 'base', nome: 'La fase 0', sotto: 'la base: resta in produzione', tappe: [0, 1, 2],
+    vede: 'Si contano i passaggi, non chi li fa',
+    puo: 'Vedere dove si perde la vendita, tratta per tratta.' },
+  { id: 'a', nome: 'Utenti, anche senza login', sotto: 'visite legate fra i due siti', tappe: [0, 1, 2, 3],
+    vede: 'Lo stesso dispositivo, dalla ricerca all’acquisto',
+    puo: 'Riproporre la ricerca a chi non ha comprato, e misurare i test sul venduto.' },
+  { id: 'b', nome: 'Clienti conosciuti', sotto: 'con il login', tappe: [0, 1, 2, 3],
+    vede: 'La stessa persona, con il nome e lo status',
+    puo: 'Riconoscere lo status fedeltà e proporre al cliente giusto.' },
 ];
 
 /* I casi, strada per strada. Vengono dal capitolo dei casi, che il taglio corto
@@ -185,13 +190,14 @@ const versoVoce = (v: Voce) => {
       </div>
       <Sfondo slot="backdrop" id="tc-quiete" forza="forte" />
       <h2 class="text-center text-[var(--ink-primary)] mb-5 font-[family-name:var(--font-display)]" style={h2 + ' text-wrap: balance;'} data-reveal data-reveal-delay="0.08">
-        Dopo la fase 0, due strade. L’ordine lo scegliete&nbsp;voi.
+        La fase 0 è la base e resta. Poi due strade, nell’ordine che scegliete&nbsp;voi.
       </h2>
       <div class="w-full" data-reveal data-reveal-delay="0.16">
-        <DiagCerchi
-          aree={aree.map((x) => ({ ...x, sa: lega(x.sa) })) as [Area, Area, Area]}
-          insieme="con un nome, e legata"
-          nota={lega('Le aree non sono in scala: le misura la fase 0.')} />
+<DiagLivelli
+          tappe={tappe}
+          livelli={livelli.map((x) => ({ ...x, puo: lega(x.puo) })) as [Livello, Livello, Livello]}
+          scelta="Poi, a vostra scelta: una strada, l’altra o tutte e due"
+          nota={lega('Quanti viaggiatori stanno su ciascuna strada lo misura la fase 0.')} />
       </div>
     </Slide>
 

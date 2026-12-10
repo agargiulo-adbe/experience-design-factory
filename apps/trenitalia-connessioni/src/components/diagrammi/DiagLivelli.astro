@@ -1,0 +1,148 @@
+---
+/**
+ * DiagLivelli — lo stesso viaggio, visto a tre livelli di riconoscimento.
+ *
+ * NASCE IL 10 DIC 2026 e prende il posto dei cerchi nella slide delle due strade.
+ * I cerchi erano una figura da analista: tre unità diverse nello stesso disegno
+ * (visite, utenti, clienti), un'intersezione che andava spiegata a voce, e nessun
+ * segno del percorso di chi viaggia. Chi dirige i canali digitali deve uscirne con
+ * tre cose: la fase 0 è la base e resta; quello che si riconosce di chi viaggia
+ * cresce da un livello all'altro; le due strade dopo la base sono a sua scelta.
+ *
+ * COME LO DICE. In testa c'è UN viaggio solo, quello di chi compra: cerca, passa
+ * a Le Frecce, compra, torna. Ogni riga è quello che se ne vede:
+ *  · la base: tre punti staccati. Si contano i passaggi, non chi li fa;
+ *  · la prima strada: gli stessi punti uniti da un filo. È lo stesso dispositivo;
+ *  · la seconda: il filo è pieno e i punti anche. È la stessa persona, con un nome.
+ * Staccati, uniti, pieni: la crescita si vede senza una scala, che direbbe un
+ * ordine di lavoro che non c'è.
+ *
+ * PERCHÉ NON È UNA SCALA A GRADINI. Chi fa il login non è «sopra» chi passa da un
+ * sito all'altro: sono due strade, e si possono fare in qualsiasi ordine o insieme.
+ * Per questo le due righe stanno sotto la stessa etichetta, alla pari.
+ *
+ * IL COLORE è quello del deck: rosso quello che si fa adesso, verde acqua il dopo.
+ */
+export interface Livello {
+  id: 'base' | 'a' | 'b';
+  nome: string;
+  sotto: string;
+  /** Che cosa si riconosce del viaggio: una riga sotto il tracciato. */
+  vede: string;
+  /** Che cosa si può fare, con parole d'esito. */
+  puo: string;
+  /** Quali tappe si vedono (indici nelle tappe). */
+  tappe: number[];
+}
+interface Props {
+  tappe: string[];
+  livelli: [Livello, Livello, Livello];
+  /** L'etichetta sopra le due strade. */
+  scelta: string;
+  nota: string;
+  class?: string;
+}
+const { tappe, livelli, scelta, nota, class: className } = Astro.props as Props;
+const [base, ...strade] = livelli;
+const voce = `Il viaggio di chi compra: ${tappe.join(', ')}. ` +
+  livelli.map((l) => `${l.nome}, ${l.sotto}: ${l.vede}. Si può: ${l.puo}`).join(' ') + ` ${scelta}. ${nota}`;
+---
+<div class:list={['dg-liv', className]} role="img" aria-label={voce}>
+  <div class="dg-liv-in" aria-hidden="true">
+    <div class="dg-liv-testa">
+      <span></span>
+      <ol class="dg-liv-tappe">{tappe.map((t) => <li>{t}</li>)}</ol>
+      <span class="dg-liv-k">Che cosa si può fare</span>
+    </div>
+
+    {[base].map((l) => (
+      <div class="dg-liv-r" data-liv={l.id}>
+        <p class="dg-liv-n">{l.nome}<span>{l.sotto}</span></p>
+        <div class="dg-liv-via">
+          <div class="dg-liv-punti">{tappe.map((_, i) => <i class:list={[!l.tappe.includes(i) && 'dg-liv-no']}></i>)}</div>
+          <p class="dg-liv-v">{l.vede}</p>
+        </div>
+        <p class="dg-liv-p">{l.puo}</p>
+      </div>
+    ))}
+
+    <p class="dg-liv-scelta"><span>{scelta}</span></p>
+
+    {strade.map((l) => (
+      <div class="dg-liv-r" data-liv={l.id}>
+        <p class="dg-liv-n">{l.nome}<span>{l.sotto}</span></p>
+        <div class="dg-liv-via">
+          <div class="dg-liv-punti dg-liv-punti--filo">{tappe.map((_, i) => <i class:list={[!l.tappe.includes(i) && 'dg-liv-no']}></i>)}</div>
+          <p class="dg-liv-v">{l.vede}</p>
+        </div>
+        <p class="dg-liv-p">{l.puo}</p>
+      </div>
+    ))}
+  </div>
+  <p class="dg-liv-nota" aria-hidden="true">{nota}</p>
+</div>
+
+<style is:global>
+  .dg-liv {
+    --liv-ora: var(--color-rosso-chiaro);
+    --liv-poi: var(--color-verde-chiaro);
+    --liv-col: minmax(0, 0.95fr) minmax(0, 1.5fr) minmax(0, 1.15fr);
+    width: 100%; max-width: 82rem; margin-inline: auto; text-align: left;
+  }
+  [data-slide] .dg-liv p { margin: 0; max-width: none; text-align: left; }
+  .dg-liv-in { display: grid; gap: 0; }
+  .dg-liv-testa, .dg-liv-r { display: grid; grid-template-columns: var(--liv-col); column-gap: clamp(1rem, 2.2vw, 2.4rem); align-items: center; padding-inline: clamp(0.7rem, 1.2vw, 1.2rem); }
+  [data-slide] .dg-liv p.dg-liv-scelta, [data-slide] .dg-liv p.dg-liv-scelta { padding-inline: clamp(0.7rem, 1.2vw, 1.2rem); }
+
+  /* ── Il viaggio, in testa: è lo stesso per tutte le righe ───────────── */
+  .dg-liv-testa { padding-bottom: clamp(0.5rem, 1.4vh, 0.9rem); }
+  .dg-liv-tappe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dg-liv-tappe li, .dg-liv-k { font-size: clamp(0.98rem, 1.02vw, 1.12rem); line-height: 1.25; font-weight: 600; color: var(--ink-secondary); }
+  .dg-liv-tappe li { min-width: 0; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+
+  /* ── Una riga, un livello ──────────────────────────────────────────── */
+  .dg-liv-r {
+    --liv: var(--liv-poi);
+    padding: clamp(0.8rem, 2.2vh, 1.4rem) 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink-primary) 18%, transparent);
+  }
+  .dg-liv-r[data-liv='base'] {
+    --liv: var(--liv-ora);
+    border-top: 2.5px solid var(--liv); border-bottom: 0;
+    background: color-mix(in srgb, var(--liv) 9%, transparent);
+    border-radius: 0 0 0.6rem 0.6rem;
+  }
+  .dg-liv-n { display: grid; gap: 0.2rem; font-family: var(--font-display); font-weight: 600; line-height: 1.15; font-size: clamp(1.2rem, 1.55vw, 1.7rem); color: var(--ink-primary); }
+  .dg-liv-n span { font-family: var(--font-body); font-weight: 500; font-size: clamp(0.98rem, 1.02vw, 1.12rem); color: var(--liv); }
+  .dg-liv-via { display: grid; gap: 0.5rem; }
+  .dg-liv-punti { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; height: 1.5rem; }
+  .dg-liv-punti i {
+    justify-self: center; position: relative; z-index: 1; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+    border: 2.5px solid var(--liv); background: var(--surface-secondary);
+  }
+  .dg-liv-punti i.dg-liv-no { visibility: hidden; }
+  /* Il filo: da una strada in su le tappe sono dello stesso viaggiatore. */
+  .dg-liv-punti--filo::before {
+    content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 2.5px; transform: translateY(-50%);
+    background: var(--liv);
+  }
+  .dg-liv-r[data-liv='b'] .dg-liv-punti i { background: var(--liv); }
+  .dg-liv-r[data-liv='b'] .dg-liv-punti--filo::before { height: 5px; }
+  .dg-liv-v { text-align: center !important; font-size: clamp(0.98rem, 1.02vw, 1.12rem); line-height: 1.3; color: var(--ink-secondary); text-wrap: balance; }
+  .dg-liv-p { font-size: clamp(1.04rem, 1.15vw, 1.26rem); line-height: 1.36; color: var(--ink-primary); text-wrap: pretty; }
+
+  /* ── La scelta: le due strade stanno alla pari sotto la stessa riga ─── */
+  [data-slide] .dg-liv p.dg-liv-scelta {
+    display: flex; align-items: center; gap: 1rem; margin: clamp(0.9rem, 2.6vh, 1.6rem) 0 clamp(0.3rem, 1vh, 0.6rem);
+    font-size: clamp(1rem, 1.08vw, 1.18rem); font-weight: 600; color: var(--liv-poi);
+  }
+  .dg-liv-scelta::after { content: ''; flex: 1; border-top: 1.5px dashed color-mix(in srgb, var(--liv-poi) 70%, transparent); }
+  .dg-liv-scelta + .dg-liv-r { border-top: 0; }
+
+  [data-slide] .dg-liv p.dg-liv-nota { margin-top: clamp(0.6rem, 1.8vh, 1.1rem); text-align: center; font-size: clamp(1rem, 1.05vw, 1.15rem); line-height: 1.4; color: var(--ink-secondary); }
+
+  @media (max-width: 900px) {
+    .dg-liv-testa { display: none; }
+    .dg-liv-r { grid-template-columns: minmax(0, 1fr); row-gap: 0.7rem; }
+  }
+</style>
