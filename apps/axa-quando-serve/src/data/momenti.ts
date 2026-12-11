@@ -40,6 +40,28 @@
  * with Real-Time CDP» («Two identities are merged»). L'assistente AI NON compare fra i
  * canali della scheda: una domanda fatta a un'AI esterna AXA non la vede.
  *
+ * ── LA COERENZA DELLA STORIA (giro E2E del 12 dic 2026, owner) ───────
+ *  · UN ANNO VERO: novembre (spot in onda dal 9 al 29 nov, CS AXA 9 nov 2026) →
+ *    il sabato dopo in agenzia → febbraio il sinistro → marzo a sinistro chiuso →
+ *    novembre la campagna successiva (le ondate sono ricorrenti: mar, lug, nov 2026).
+ *    Prima i sette momenti stavano in sei settimane sotto un titolo che diceva «un anno».
+ *  · IL CORSO DI CUCINA esiste prima: Marta lo fa il sabato (slide di Elena). È il
+ *    presente; la scuola per cui si risparmia è il futuro. Prima compariva solo all'8:10
+ *    di un lunedì, l'ora della scuola.
+ *  · UN SINISTRO, NON UN GUASTO: un tamponamento. Un guasto si chiude con l'assistenza
+ *    stradale, senza denuncia, perizia né liquidazione. Con l'indennizzo diretto la
+ *    liquida la sua compagnia.
+ *  · «LA DENUNCIA SI PERDE» è il difetto vero, dalle recensioni negative di My AXA su
+ *    App Store (passando a un'altra app per una foto, la denuncia si perde): non si
+ *    ammorbidisce. Fonte: docs/AXA/fonti/ricerca-pubblica_20261203.md.
+ *  · JOURNEY OPTIMIZER SI VEDE AGIRE: la denuncia persa fa partire «Ti chiamiamo noi?».
+ *  · IL 05 È DEL CLIENTE: nessun prodotto Adobe al telefono. CJA legge dopo, e sta al 07.
+ *  · L'OFFERTA TRATTENUTA al 06 è l'aumento del piano per Marta (Elena ha già la casa
+ *    assicurata): è la stessa che l'agente porta al 07, e il terzo atto nasce dal secondo.
+ *  · LA MISURA HA DUE LIVELLI: lo spot e le risposte AI si misurano sulla campagna, in
+ *    aggregato (nessuno sa se Elena ha visto lo spot, e l'AI esterna AXA non la vede);
+ *    il percorso di Elena parte dal primo clic.
+ *
  * AEM (Assets, Sites, Forms) NON compare nelle slide: entra a domanda, e il sito
  * italiano è su Liferay. La riga «Il filo» per ogni momento sta nel dossier.
  */
@@ -56,9 +78,10 @@ export interface Momento {
   canale: { it: string; en: string };
   elena: { it: string; en: string };
   axa: { it: string; en: string };
-  prodotto: string;
+  /** Il prodotto Adobe del momento. Assente dove il momento è del cliente (05: il contact center è suo). */
+  prodotto?: string;
   /** Che cosa fa il prodotto, in quattro parole: la pillola sola era un nome senza verbo. */
-  funzione: { it: string; en: string };
+  funzione?: { it: string; en: string };
 }
 
 export const ATTI: Record<Atto, { n: string; it: string; en: string }> = {
@@ -70,7 +93,7 @@ export const ATTI: Record<Atto, { n: string; it: string; en: string }> = {
 export const MOMENTI: Momento[] = [
   {
     n: '01', atto: 'promessa', porta: 'trovare',
-    quando: { it: 'Una sera, dopo lo spot', en: 'One evening, after the ad' },
+    quando: { it: 'Novembre, una sera dopo lo spot', en: 'November, one evening after the ad' },
     short: { it: 'Chiede all’AI', en: 'Asks AI' },
     canale: { it: 'Assistente AI', en: 'AI assistant' },
     elena: { it: 'Chiede a un assistente AI. Nella risposta c’è AXA', en: 'She asks an AI assistant. AXA is in the answer' },
@@ -83,44 +106,42 @@ export const MOMENTI: Momento[] = [
     quando: { it: 'Il mattino dopo, sul telefono', en: 'The next morning, on her phone' },
     short: { it: 'Vede l’annuncio', en: 'Sees the ad' },
     canale: { it: 'Social', en: 'Social' },
-    elena: { it: 'Vede un annuncio per i genitori di Milano, nel tono dello spot', en: 'She sees an ad for parents in Milan, in the tone of the TV spot' },
+    elena: { it: 'Vede un annuncio per i genitori di Milano e lo apre', en: 'She sees an ad for parents in Milan and opens it' },
     axa: { it: 'Una variante della campagna per ogni pubblico, controllata sul marchio', en: 'A campaign variant for every audience, checked against the brand' },
     prodotto: 'GenStudio for Performance Marketing',
     funzione: { it: 'Varianti di campagna sul marchio', en: 'On-brand campaign variants' },
   },
   {
     n: '03', atto: 'promessa', porta: 'conoscere',
-    quando: { it: 'Sabato, in agenzia', en: 'Saturday, at the agency' },
+    quando: { it: 'Il sabato dopo, in agenzia', en: 'The following Saturday, at the agency' },
     short: { it: 'Apre il piano', en: 'Opens the plan' },
     canale: { it: 'Agenzia', en: 'Agency' },
-    elena: { it: 'L’agente sa già chi è e che cosa cercava. Insieme aprono un piano per Marta', en: 'The agent already knows who she is and what she looked for. They open a savings plan for Marta' },
+    elena: { it: 'In agenzia l’agente sa già che cosa cercava. Insieme aprono un piano per Marta', en: 'At the agency, the agent already knows what she was looking for. Together they open a plan for Marta' },
     axa: { it: 'Quello che ha guardato da anonima si unisce al suo profilo appena entra nell’area clienti', en: 'What she browsed anonymously joins her profile the moment she logs in' },
     prodotto: 'Real-Time CDP',
     funzione: { it: 'Da anonima a un profilo solo', en: 'From anonymous to one profile' },
   },
   {
     n: '04', atto: 'prova', porta: 'sinistro',
-    quando: { it: 'Lunedì, 8:10, verso il corso di cucina', en: 'Monday, 8:10, on the way to cooking class' },
-    short: { it: 'L’auto si ferma', en: 'The car stops' },
+    quando: { it: 'Febbraio, un sabato alle 9:10', en: 'February, a Saturday at 9:10' },
+    short: { it: 'Viene tamponata', en: 'Rear-ended' },
     canale: { it: 'App', en: 'App' },
-    elena: { it: 'L’auto si ferma. Apre la denuncia nell’app, esce per una foto e la lascia a metà', en: 'The car breaks down. She starts the claim in the app, leaves to take a photo and never finishes it' },
-    axa: { it: 'La denuncia interrotta è un segnale: l’assistenza parte da lì', en: 'The abandoned claim is a signal: assistance starts there' },
+    elena: { it: 'Un’auto la tampona. Apre la denuncia nell’app, esce per una foto e la denuncia si perde', en: 'A car rear-ends her. She starts the claim in the app, leaves to take a photo and the claim is lost' },
+    axa: { it: 'La denuncia persa è un segnale: subito le arriva «Ti chiamiamo noi?»', en: 'The lost claim is a signal: she gets “Shall we call you?” straight away' },
     prodotto: 'Adobe Journey Optimizer',
     funzione: { it: 'Percorsi che partono da un segnale', en: 'Journeys triggered by a signal' },
   },
   {
     n: '05', atto: 'prova', porta: 'sinistro',
-    quando: { it: 'Alle 8:14, al telefono', en: 'At 8:14, on the phone' },
-    short: { it: 'Chiama', en: 'Calls' },
+    quando: { it: 'Alle 9:14, al telefono', en: 'At 9:14, on the phone' },
+    short: { it: 'La richiamano', en: 'Gets a call' },
     canale: { it: 'Telefono', en: 'Phone' },
-    elena: { it: 'L’operatrice sa già dove si era fermata. Il carro attrezzi parte', en: 'The agent already knows where she stopped. The tow truck is on its way' },
-    axa: { it: 'Il contact center è già vostro. CJA ne legge i dati accanto a quelli di app e sito', en: 'The contact centre is already yours. CJA reads its data alongside the app and the site' },
-    prodotto: 'Customer Journey Analytics',
-    funzione: { it: 'Il percorso su tutti i canali', en: 'The journey across every channel' },
+    elena: { it: 'Tocca «sì». L’operatrice che la chiama sa già dove si era fermata, e il carro attrezzi parte', en: 'She taps “yes”. The agent who calls already knows where she stopped, and the tow truck sets off' },
+    axa: { it: 'La chiamata è del vostro contact center, con la denuncia a metà già sullo schermo', en: 'The call comes from your own contact centre, with the half-finished claim already on screen' },
   },
   {
     n: '06', atto: 'prova', porta: 'sinistro',
-    quando: { it: 'I giorni dopo', en: 'The days after' },
+    quando: { it: 'I dieci giorni dopo', en: 'The ten days after' },
     short: { it: 'Segue il sinistro', en: 'Follows the claim' },
     canale: { it: 'Notifiche', en: 'Notifications' },
     elena: { it: 'Sa sempre a che punto è il sinistro, e finché è aperto non riceve offerte', en: 'She always knows where the claim stands, and gets no offers while it is open' },
@@ -130,11 +151,11 @@ export const MOMENTI: Momento[] = [
   },
   {
     n: '07', atto: 'mantenuta', porta: 'misura',
-    quando: { it: 'Il mese dopo', en: 'A month later' },
+    quando: { it: 'Marzo, a sinistro chiuso', en: 'March, with the claim closed' },
     short: { it: 'Aumenta il piano', en: 'Grows the plan' },
     canale: { it: 'Agenzia', en: 'Agency' },
-    elena: { it: 'L’agente la chiama a sinistro chiuso. Elena aumenta il piano per Marta', en: 'The agent calls once the claim is closed. Elena grows Marta’s plan' },
-    axa: { it: 'AXA vede in una vista sola il percorso dallo spot alla liquidazione, e quanto ha reso la campagna', en: 'AXA sees the path from the ad to settlement in one view, and what the campaign returned' },
+    elena: { it: 'L’agente la chiama con la proposta rimasta in attesa. Elena aumenta il piano per Marta', en: 'The agent calls with the proposal that was on hold. Elena grows Marta’s plan' },
+    axa: { it: 'Il percorso di Elena in una vista sola, dal primo clic alla liquidazione, e quanto ha contato lo spot', en: 'Elena’s journey in one view, from first click to settlement, and how much the ad counted' },
     prodotto: 'Customer Journey Analytics',
     funzione: { it: 'Il percorso su tutti i canali', en: 'The journey across every channel' },
   },

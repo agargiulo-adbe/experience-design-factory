@@ -36,35 +36,34 @@ const SCENA: Record<Atto, ImageMetadata> = { promessa: scenaPromessa, prova: sce
 /* Le frasi degli atti: le stesse delle slide d'atto (promessa/prova/mantenuta.astro). */
 const FRASE: Record<Atto, string> = {
   promessa: 'Lo spot dice che il futuro inizia dai sogni, ed Elena pensa a quello di sua figlia.',
-  prova: 'Lunedì mattina, sulla strada per il corso di cucina, l’auto si ferma.',
-  mantenuta: 'Dopo un sinistro chiuso bene Elena si fida di più, e il piano per Marta cresce.',
+  prova: 'Un sabato di febbraio, mentre porta Marta al corso di cucina, un’auto la tampona.',
+  mantenuta: 'A marzo il sinistro è chiuso. Elena si fida di più, e il piano per Marta cresce.',
 };
 
 const CAPACITA: Record<string, string> = {
   '01': 'Mostra in quali risposte AI compare AXA e quali contenuti mancano',
   '02': 'Crea le varianti della campagna e le controlla sulle regole del marchio',
   '03': 'Unisce quello che Elena ha visto da anonima al suo profilo, appena fa il login',
-  '04': 'Fa partire un percorso da un evento, come una denuncia lasciata a metà',
-  '05': 'Legge i dati del contact center insieme a quelli di app e sito',
+  '04': 'Fa partire un percorso da un evento, come una denuncia che si perde',
   '06': 'Manda gli avvisi del sinistro e ferma i messaggi commerciali finché è aperto',
-  '07': 'Lega lo spot al sinistro chiuso e al piano che cresce, e dice quanto ha reso la campagna',
+  '07': 'Mette in un percorso solo canali e telefono, dal primo clic al piano che cresce',
 };
 
 /* I minuti del 04 e del 05, gli stessi della slide «Cinque minuti» (prova.astro). */
 const MINUTI: Record<string, { ora: string; elena: string; axa: string; }[]> = {
   '04': [
-    { ora: '8:10', elena: 'L’auto si ferma', axa: 'Comincia la denuncia nell’app' },
-    { ora: '8:12', elena: 'Esce dall’app per una foto', axa: 'La denuncia interrotta è un segnale' },
+    { ora: '9:10', elena: 'Un’auto la tampona', axa: 'Comincia la denuncia nell’app' },
+    { ora: '9:12', elena: 'Esce dall’app per una foto', axa: 'La denuncia persa fa partire «Ti chiamiamo noi?»' },
   ],
   '05': [
-    { ora: '8:14', elena: 'Chiama il contact center', axa: 'L’operatrice vede dove si era fermata' },
-    { ora: '8:15', elena: 'Il carro attrezzi parte', axa: 'Nessuna domanda ripetuta' },
+    { ora: '9:14', elena: 'Tocca «sì» e la chiamano', axa: 'L’operatrice vede dove si era fermata' },
+    { ora: '9:15', elena: 'Il carro attrezzi parte', axa: 'Nessuna domanda ripetuta' },
   ],
 };
 
 /* Le righe di AXA che nel deck parlano al «voi»: qui il testo è in terza persona. */
 const AXA_TELEFONO: Record<string, string> = {
-  '05': 'Il contact center è già di AXA. CJA ne legge i dati accanto a quelli di app e sito',
+  '05': 'La chiamata è del contact center di AXA, con la denuncia a metà già sullo schermo',
 };
 
 /* Le figure del telefono: le stesse cose delle slide, dette in meno. */
@@ -74,11 +73,12 @@ const VARIANTI = [
   { pub: 'Over 55 · Roma', t: 'Il momento per pensarci è adesso' },
 ];
 const AVVISI = [
-  { ora: '8:40', t: 'Il carro attrezzi è arrivato' },
-  { ora: 'mar', t: 'Perizia fissata per giovedì' },
-  { ora: 'lun', t: 'Liquidazione accreditata' },
+  { ora: '9:40', t: 'Il carro attrezzi è arrivato' },
+  { ora: 'lun', t: 'Perizia fissata per mercoledì' },
+  { ora: 'mar', t: 'Liquidazione accreditata' },
 ];
-const CATENA = ['Spot', 'Risposta AI', 'Annuncio', 'Piano aperto', 'Sinistro', 'Liquidazione', 'Piano cresciuto'];
+/* Il percorso di Elena parte dal primo clic: lo spot e le risposte AI si misurano sulla campagna (vedi mantenuta.astro). */
+const CATENA = ['Annuncio', 'Piano aperto', 'Denuncia', 'Chiamata', 'Liquidazione', 'Piano cresciuto'];
 
 const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
 ---
@@ -95,7 +95,7 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
         <CoBrand variant="hero" class="br-lockup edf-cobrand--on-dark" />
         <div class="br-cop-giu">
           <h1 class="br-t">{SITE.name}</h1>
-          <p class="br-s">Un anno di una cliente AXA, dallo spot al sinistro chiuso</p>
+          <p class="br-s">Un anno di una cliente AXA, da una campagna alla successiva</p>
           <a class="br-sfoglia" href="#br-prologo">Sfoglia la storia<span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -105,8 +105,8 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
     <section class="br-pg br-pro" id="br-prologo" aria-labelledby="br-pro-t">
       <h2 class="br-pro-t" id="br-pro-t">Elena, 41&nbsp;anni</h2>
       <span class="br-pill">personaggio di fantasia</span>
-      <p class="br-pro-l">Vive a Milano ed è cliente AXA da sei anni, con un agente, per l’auto e la casa. Sua figlia Marta sogna una scuola di cucina.</p>
-      <p class="br-pro-l">Sette momenti del suo anno. In ognuno si vede la sua parte e quella di AXA, che usa le soluzioni Adobe.</p>
+      <p class="br-pro-l">Vive a Milano ed è cliente AXA da sei anni, con un agente, per l’auto e la casa. Il sabato porta la figlia Marta, nove anni, al corso di cucina: Marta vuole fare la chef.</p>
+      <p class="br-pro-l">Sette momenti del suo anno, visti da lei e da AXA.</p>
       <ol class="br-indice">
         {MOMENTI.map((m) => (
           <li><a href={`#m-${m.n}`}><span class="br-ind-n">{m.n}</span><span class="br-ind-t">{m.short.it}</span></a></li>
@@ -182,13 +182,13 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
               {m.n === '06' && (
                 <ol class="br-not" aria-label="Esempio: gli avvisi del sinistro">
                   {AVVISI.map((a) => <li><span>{a.ora}</span>{a.t}</li>)}
-                  <li data-fermo><span>ferma</span>L’offerta casa torna a sinistro chiuso</li>
+                  <li data-fermo><span>ferma</span>L’aumento del piano per Marta torna a sinistro chiuso</li>
                 </ol>
               )}
               {m.n === '07' && (
                 <div class="br-cat" aria-label="Il percorso di Elena in una vista sola">
                   <ol>{CATENA.map((c, i) => <li data-on={i === CATENA.length - 1 ? '' : undefined}>{c}</li>)}</ol>
-                  <p>In una vista sola, con quanto ha contato lo spot e dove investire il prossimo</p>
+                  <p>Il percorso di Elena in una vista sola. Lo spot e le risposte AI si misurano sulla campagna, in aggregato</p>
                 </div>
               )}
             </div>
@@ -197,10 +197,16 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
               <p class="br-m-r">{m.elena.it}</p>
               <p class="br-m-chi">In AXA, nello stesso momento</p>
               <p class="br-m-r">{AXA_TELEFONO[m.n] ?? m.axa.it}</p>
-              <p class="br-m-pro">
-                <span class="adb-tile br-m-adb" role="img" aria-label="Adobe"></span>
-                <span class="br-m-pro-t"><strong>{m.prodotto}</strong><span>{CAPACITA[m.n]}</span></span>
-              </p>
+              {m.prodotto ? (
+                <p class="br-m-pro">
+                  <span class="adb-tile br-m-adb" role="img" aria-label="Adobe"></span>
+                  <span class="br-m-pro-t"><strong>{m.prodotto}</strong><span>{CAPACITA[m.n]}</span></span>
+                </p>
+              ) : (
+                <p class="br-m-pro br-m-pro--vostro">
+                  <span class="br-m-pro-t"><strong>Il contact center di AXA</strong><span>Nessun prodotto Adobe in questo minuto: i dati li legge dopo Customer Journey Analytics</span></span>
+                </p>
+              )}
             </div>
           </section>
         ))}
@@ -402,6 +408,7 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
   .br-m-adb { font-size: 1.1rem; }
   .br-m-pro-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
   .br-m-pro-t strong { font-size: 1rem; font-weight: 700; }
+  .br-m-pro--vostro .br-m-pro-t { padding-left: 0.8rem; border-left: 2px dashed rgb(255 255 255 / 0.35); }
   .br-m-pro-t span { font-size: 0.95rem; color: rgb(255 255 255 / 0.74); }
   @media (prefers-reduced-motion: no-preference) {
     :global(html.br-vivo) .br-m .br-fig { opacity: 0; transform: translateY(1.5rem) scale(0.98); }

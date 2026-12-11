@@ -28,12 +28,14 @@ const currentPath = Astro.url.pathname;
 const m7 = MOMENTI.find((m) => m.n === '07')!;
 const A = ATTI.mantenuta;
 
+/* Due livelli (12 dic 2026): lo spot e le risposte AI si misurano sulla campagna, in
+   aggregato — nessuno sa se Elena ha visto lo spot, e un'AI esterna AXA non la vede.
+   Il percorso di Elena comincia dal primo clic. */
 const catena = [
-  { it: 'Spot', en: 'Ad' },
-  { it: 'Risposta AI', en: 'AI answer' },
   { it: 'Annuncio', en: 'Ad variant' },
   { it: 'Piano aperto', en: 'Plan opened' },
-  { it: 'Sinistro', en: 'Claim' },
+  { it: 'Denuncia', en: 'Claim' },
+  { it: 'Chiamata', en: 'Call' },
   { it: 'Liquidazione', en: 'Settlement' },
   { it: 'Piano cresciuto', en: 'Plan grown' },
 ];
@@ -51,7 +53,7 @@ const st_bgGiro = `--bg-src: url('${bgGiro.src}')`;
 
     <Slide id="slide-atto" bg="inverse" align="left" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
       <div slot="backdrop" class="ax-scena" data-specchio style={st_bgAtto}></div>
-      <Atto n={A.n} it={A.it} en={A.en} fraseIt="Dopo un sinistro chiuso bene Elena si fida di più, e il piano per Marta cresce." fraseEn="After a claim handled well, Elena trusts AXA more, and Marta’s plan grows." />
+      <Atto n={A.n} it={A.it} en={A.en} fraseIt="A marzo il sinistro è chiuso. Elena si fida di più, e il piano per Marta cresce." fraseEn="By March the claim is closed. Elena trusts AXA more, and Marta’s plan grows." />
     </Slide>
 
     <Slide id="slide-m-07" bg="primary" align="left">
@@ -59,14 +61,19 @@ const st_bgGiro = `--bg-src: url('${bgGiro.src}')`;
       <div class="ax-mom" data-reveal>
         <Lati m={m7} />
         <div class="ax-fig ax-catena">
+          <div class="ax-catena-col">
+          <T as="p" class="ax-catena-g" it="Sulla campagna, in aggregato" en="On the campaign, in aggregate" />
+          <T as="p" class="ax-catena-agg" it="Spot · Risposte AI" en="TV spot · AI answers" />
+          <T as="p" class="ax-catena-g" it="Sul percorso di Elena" en="On Elena’s journey" />
           <ol class="ax-catena-l">
             {catena.map((c, i) => (
               <li data-fine={i === catena.length - 1 ? '' : undefined}><T as="span" it={c.it} en={c.en} /></li>
             ))}
           </ol>
+          </div>
           <div class="ax-catena-pro">
             <p class="ax-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>Customer Journey Analytics</strong></p>
-            <T as="p" class="ax-catena-d" it="Il percorso intero, canali e telefono compresi" en="The whole journey, channels and phone included" />
+            <T as="p" class="ax-catena-d" it="Il percorso di Elena, telefono compreso" en="Elena’s journey, phone included" />
             <p class="ax-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>Marketing Campaign Analytics</strong></p>
             <T as="p" class="ax-catena-d" it="Quanto ha contato lo spot, e dove investire il prossimo" en="How much the ad counted, and where to invest next" />
             <p class="ax-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>Adobe CX Enterprise Coworker</strong></p>
@@ -81,7 +88,7 @@ const st_bgGiro = `--bg-src: url('${bgGiro.src}')`;
       <div class="ax-giro" data-reveal>
         <div class="ax-giro-t">
           <T as="h2" class="ax-giro-h" it="La promessa si fa nello spot e si mantiene nel sinistro" en="The promise is made in the ad and kept in the claim" />
-          <T as="p" class="ax-giro-l" it="Quello che AXA impara dal sinistro di Elena entra nella campagna successiva." en="What AXA learns from Elena’s claim goes into the next campaign." data-reveal data-reveal-delay="0.12" />
+          <T as="p" class="ax-giro-l" it="A novembre, un anno dopo, la nuova campagna riparte da quello che il sinistro di Elena ha insegnato." en="In November, a year on, the new campaign starts from what Elena’s claim taught." data-reveal data-reveal-delay="0.12" />
         </div>
         <div class="ax-giro-r"><Ruota grande ritorno /></div>
       </div>
