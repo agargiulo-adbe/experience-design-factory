@@ -136,7 +136,7 @@ export const MOMENTI: Momento[] = [
     quando: { it: 'Alle 9:14, al telefono', en: 'At 9:14, on the phone' },
     short: { it: 'La richiamano', en: 'Gets a call' },
     canale: { it: 'Telefono', en: 'Phone' },
-    elena: { it: 'Tocca «sì». L’operatrice che la chiama sa già dove si era fermata, e il carro attrezzi parte', en: 'She taps “yes”. The agent who calls already knows where she stopped, and the tow truck sets off' },
+    elena: { it: 'Tocca «sì». L’operatrice che la chiama sa già dove si era fermata. Il carro attrezzi arriva in mezz’ora', en: 'She taps “yes”. The agent who calls already knows where she stopped. The tow truck is there in half an hour' },
     axa: { it: 'La chiamata è del vostro contact center, con la denuncia a metà già sullo schermo', en: 'The call comes from your own contact centre, with the half-finished claim already on screen' },
   },
   {
