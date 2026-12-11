@@ -5,6 +5,12 @@
 
 ## 11. Change log recente
 
+### 2026-12-11 · AXA «Quando serve»: le integrazioni del consulente di soluzione, sette scene Firefly e la ruota che si disegna (`e7f30ee6`, `1a1e8ee9`)
+- **Le integrazioni del SC sui punti 7 e 8 del dossier** (AEM, Coworker, experience modernization come tre fili; una riga «Il filo» per idea e per atto; cautele) verificate su Experience League e integrate quasi per intero nel dossier (seed riapplicato). Nell'experience: **all'8:14 nessun prodotto Adobe** (il contact center è loro; il connettore Service Cloud documentato è in **entrata**, la prima stesura diceva il contrario), **Coworker nella misura**, AEM fuori dalle slide. Tenuta la denuncia che si perde: è la prova del secondo atto (`e7f30ee6`). Dettaglio in §45.4 (Parte 27).
+- **Sette scene Firefly** (C2PA in `provenance.json`), un mondo e nessun volto; tre rigenerate al secondo giro. Scrim in tinta, respiro lento sulla slide attiva; **la ruota si disegna arco dopo arco**; movimenti brevi su chat, varianti, scheda, avvisi, catena, porte. Tutto CSS sulla slide attiva, stato di base = finale (`1a1e8ee9`).
+- ⚠️ **Gotcha Astro**: gli `import` delle immagini messi **dopo** il codice del frontmatter danno «Unterminated string literal» su una riga a caso di un'altra pagina. Vanno in testa.
+- Gate: `audit:deck`, `audit:ink`, `audit:wrap`, `copy-audit`, `audit:dossier` puliti; `audit:ritmo` 4/18 slide «con un elemento visivo» (conta solo img/svg/video). ⚠️ Panel ancora mancante: P0 in Parte 2.
+
 ### 2026-12-10 · «Connessioni Intelligenti»: le due strade come un viaggio a tre livelli, e una revisione di coerenza (`4adf7278`, `30c20c37`, `e52fd01f`, `b90e6940`)
 <!-- scritta da /handover il 2026-12-10 dai messaggi di commit e dai file toccati: chi possiede l'experience la completi in §36 (Parte 8) -->
 - **Figura nuova `DiagLivelli`** (`src/components/diagrammi/DiagLivelli.astro`, in `convergenza.astro`): le due strade sono lo stesso viaggio letto a tre livelli, con i siti in vista, il viaggiatore che percorre il filo e le righe che si accendono. **Target compare solo su trenitalia.com** (`4adf7278`, `30c20c37`).

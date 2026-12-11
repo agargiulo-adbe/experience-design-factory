@@ -39,5 +39,46 @@ Source Serif 4 al posto di Publico; marchio SVG ufficiale nel co-brand.
 `copy-audit` puliti; `audit:dossier` 0 rilievi su 5 viewport (prima stesura); `audit:ritmo` 30 SOFT
 (figure in HTML, non svg/img).
 
-**Aperto** (backlog, Parte 2): ⚠️ **panel review mai lanciata** (P0); seed `0047` da applicare a mano
-(da verificare); il resto lo scrive chi ha fatto l'experience.
+### 45.1 Il dossier gated
+Seed `0048` git-ignorato in `docs/AXA/` (generato da `dossier_build.py` + `dossier_ideas.py`, stesse
+cartelle), applicato con `supabase db query --remote --yes -f`; `0047` (riga `experiences`) applicato
+il 3 dic. Fondo chiaro (bianco + blu AXA), il primo dossier non scuro: motivato nel `DocLayout`.
+Quattordici sezioni; **«Le idee da portare»** (sei, poi sette dall'11 dic) mancava nella prima
+versione ed è stata aggiunta la sera del 3. `audit:dossier` 0 rilievi su 5 viewport, anche online.
+
+### 45.2 La scelta di racconto, e perché
+Chi deve uscire convinta è la direzione Customer e Comunicazione; che cosa le interessi non si sa.
+Per questo il finale **fa scegliere** fra cinque porte, e la porta scelta diventa il tema di mezza
+giornata di lavoro. La storia **non dice** che manca la personalizzazione (sul sito c'è Medallia),
+né che l'AI nel contact center è nuova (è premiata), né che Marketing Cloud va sostituito.
+
+### 45.3 Lezioni di metodo del 3 dic
+- Una storia vuole un **desiderio** e una **prova**: la prima stesura (sette passi uguali) era una
+  sequenza. Mai due slide di contenuto dello stesso tipo di fila, e `audit:ritmo` si lancia.
+- `lega` + `coda` nel `T` locale (`src/utils/`): le famiglie `S` e `F` di `audit:wrap` si chiudono
+  una volta sola. La coda ragiona per **gruppi fra spazi normali**, come l'audit.
+
+### 45.4 L'11 dic: le integrazioni del SC, le scene, il movimento (`e7f30ee6`, `1a1e8ee9`)
+- Il SC ha mandato i punti 7 e 8 del dossier rivisti (file in `docs/AXA/fonti/`, git-ignorato):
+  tre fili (AEM, Coworker, experience modernization), «Il filo» per idea e atto, cautele. Verificate
+  su Experience League: GenStudio↔Journey Optimizer **solo email** e a disponibilità limitata;
+  l'agente di modernizzazione copia solo l'**output** di ricerca, moduli e personalizzazione lato
+  server; Coworker Chat disponibile e compatibile con CJA, RT-CDP, AJO, MCA.
+- **Integrato** nel dossier quasi tutto (idea 7 «Il sito che regge la storia» solo dopo la chiamata
+  con l'architettura IT). **Non preso**: la denuncia che «non si perde grazie a AEM Forms» (toglie
+  la prova e presuppone un cambio non verificato del modulo dell'app); il volano «sentire, generare,
+  attivare, imparare» nelle slide (un quarto schema); AEM nelle slide (il sito è su Liferay).
+- Nell'experience: 8:14 col segno «Il contact center che avete» al posto della tessera Adobe;
+  Coworker nella catena della misura e sotto la porta della misura.
+- **Sette scene Firefly** in `backdrops.manifest.ts` → `src/assets/generated/bg/` (C2PA in
+  `provenance.json`, tre rigenerate: cupola non milanese, glifi sul cruscotto, TV accesa). Classe
+  `.ax-scena` (scrim notte da sinistra, `data-specchio`, `data-lato="c"`); `.ax-carta-scena` su Elena.
+- **Movimento**: la ruota si disegna (`pathLength="1"`, il tratteggio in frazioni d'arco), l'arco
+  di ritorno per ultimo; respiro delle scene, segno rosso, chat, varianti, scheda, avvisi, catena,
+  porte. Tutto agganciato a `[data-slide]:not([aria-hidden])`: base = stato finale.
+- ⚠️ Gli `import` delle immagini vanno **in testa** al frontmatter: dopo il codice, Astro li sposta
+  male e la build dà «Unterminated string literal» su una riga a caso.
+
+**Aperto** (backlog, Parte 2): ⚠️ **panel review mai lanciata** (P0), prima del check interno del
+14 gen 2027. Poi: scene sulle slide dei momenti (oggi solo figure su carta); `audit:ritmo` 4/18
+perché le scene sono sfondi CSS; riverificare a gennaio che cosa è in onda della campagna.
