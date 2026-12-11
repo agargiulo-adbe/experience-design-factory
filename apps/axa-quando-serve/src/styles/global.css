@@ -511,11 +511,15 @@ html[data-lang="it"] [data-lang-en] { display: none !important; }
 .ax-chip[data-gruppo='contenuto'] { background: #3b3b9c; }
 .ax-chip[data-gruppo='misura'] { background: #20252c; }
 .ax-mom-quando { font-size: clamp(1rem, 1.2vw, 1.45rem); color: var(--ink-note); font-weight: 600; }
+/* Il numero del momento come testo, non come pillola: in testa alla slide c'era una
+   pillola piena e, più sotto, quella del prodotto, e le due si contendevano l'occhio. */
+.ax-mom-n { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 1.35vw, 1.6rem); color: var(--ink-accent); font-variant-numeric: tabular-nums; }
+.ax-mom-d { color: var(--ink-note); font-weight: 600; }
 .ax-banda { padding: clamp(0.8rem, 1.8vh, 1.4rem) 0; }
 .ax-banda[data-lato='axa'] { border-top: 1px solid var(--line-default); }
-.ax-chi { display: flex; align-items: center; gap: 0.6em; font-size: clamp(0.95rem, 1.1vw, 1.35rem); font-weight: 700; color: var(--ink-note); margin-bottom: 0.7rem; }
-.ax-chi .ax-avatar { width: 1.8em; height: 1.8em; font-size: 1em; }
-.ax-chi-logo { display: inline-flex; width: 1.8em; height: 1.8em; flex: none; }
+.ax-chi { display: flex; align-items: center; gap: 0.55em; font-size: clamp(0.9rem, 1vw, 1.2rem); font-weight: 600; color: var(--ink-note); margin-bottom: 0.55rem; }
+.ax-chi .ax-avatar { width: 1.6em; height: 1.6em; font-size: 0.95em; }
+.ax-chi-logo { display: inline-flex; width: 1.6em; height: 1.6em; flex: none; }
 .ax-chi-logo svg { width: 100%; height: 100%; display: block; }
 .ax-banda-t { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 2.9vw, 3.5rem); line-height: 1.1; letter-spacing: -0.015em; color: var(--ink-primary); max-width: 30ch; }
 .ax-banda-t--axa { font-size: clamp(1.45rem, 2.2vw, 2.7rem); color: var(--ink-accent); max-width: 36ch; }
@@ -526,6 +530,23 @@ html[data-lang="it"] [data-lang-en] { display: none !important; }
 .ax-pro-c { display: flex; flex-direction: column; line-height: 1.2; }
 .ax-pro-k { font-size: 0.72em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-note); font-weight: 700; }
 .ax-pro strong { color: var(--ink-primary); }
+/* Nella banda AXA la pillola perde il bordo e guadagna il verbo: nome del prodotto e,
+   sotto, che cosa fa. Il bordo la faceva sembrare un bottone. */
+.ax-pro--lato { border: 0; padding: 0; gap: 0.6em; align-items: center; }
+.ax-pro--lato .ax-pro-c { gap: 0.1em; }
+.ax-pro-f { font-size: 0.82em; color: var(--ink-note); font-weight: 500; }
+
+/* Il passo AXA: la banda «In AXA» e ciò che nella figura le appartiene (.ax-dopo)
+   restano nascosti finché il passo non si apre. Il motore scrive soltanto lo stato
+   (data-substep-active): senza questa regola la banda era sempre visibile e il primo
+   clic del relatore non cambiava nulla. Con movimento ridotto il motore non apre
+   passi, quindi qui si nasconde solo quando il movimento è ammesso. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slide] .ax-banda[data-substep],
+  [data-slide] .ax-mom .ax-dopo { transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+  [data-slide] .ax-banda[data-substep]:not([data-substep-active]),
+  [data-slide] .ax-mom:has(.ax-banda[data-substep]:not([data-substep-active])) .ax-dopo { opacity: 0; transform: translateY(0.75rem); }
+}
 .ax-mom-dx { width: min(100%, 62vh); justify-self: center; }
 
 /* ── Il giro si chiude ───────────────────────────────────────────────── */
@@ -560,12 +581,28 @@ html[data-lang="it"] [data-lang-en] { display: none !important; }
 .ax-fig { position: relative; }
 [data-slide] p.ax-fig-nota { margin-top: 0.9rem; font-size: clamp(0.8rem, 0.85vw, 1rem); color: var(--ink-note); font-style: italic; }
 
-.ax-chat { display: grid; gap: 1rem; }
-[data-slide] .ax-chat-io { justify-self: end; max-width: 86%; padding: 0.9em 1.1em; border-radius: 1.2em 1.2em 0.3em 1.2em; background: var(--color-accent); color: #fff; font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.35; }
+.ax-chat { display: grid; gap: 0.75rem; }
+[data-slide] .ax-chat-io { justify-self: end; max-width: 86%; padding: 0.9em 1.1em; border-radius: 1.2em 1.2em 0.3em 1.2em; background: var(--color-accent); color: #fff; font-size: clamp(1rem, 1.2vw, 1.45rem); line-height: 1.35; } /* stesso corpo della risposta: una conversazione, un corpo */
 .ax-chat-ai { max-width: 92%; padding: 1em 1.2em; border-radius: 1.2em 1.2em 1.2em 0.3em; background: var(--color-paper-2); border: 1px solid var(--line-subtle); font-size: clamp(1rem, 1.2vw, 1.45rem); line-height: 1.4; color: var(--ink-primary); }
-.ax-chat-l { margin-top: 0.7em; padding-left: 1.3em; display: grid; gap: 0.45em; }
-.ax-chat-l strong { color: var(--ink-accent); }
-.ax-chat-x span { display: inline-block; width: 7em; height: 0.7em; border-radius: 0.35em; background: var(--color-grey-200); vertical-align: middle; }
+/* La risposta numerata: AXA prima, le altre due nominate per quello che sono. Le barre
+   grigie al loro posto si leggevano come un caricamento, non come concorrenti. */
+.ax-chat-l { list-style: none; margin-top: 0.55em; display: grid; gap: 0.1em; }
+.ax-chat-l li { display: flex; align-items: center; gap: 0.7em; padding: 0.2em 0.5em; }
+.ax-chat-n { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; font-size: 0.85em; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--color-grey-100); color: var(--ink-note); flex: none; }
+.ax-chat-on strong { color: var(--ink-accent); font-size: 1.12em; }
+.ax-chat-on .ax-chat-n { background: var(--color-accent); color: #fff; }
+.ax-chat-x { color: var(--ink-note); }
+
+/* Il pannello del lato AXA: tre domande, e per ciascuna se AXA c'è. Uno stato, non
+   una misura: niente numeri inventati. */
+.ax-bv { max-width: 92%; padding: 0.75em 1.1em; border: 1px solid var(--line-default); border-radius: 0.9em; background: #fff; font-size: clamp(0.9rem, 1.02vw, 1.25rem); }
+[data-slide] p.ax-bv-k { font-weight: 700; color: var(--ink-accent); margin-bottom: 0.5em; }
+.ax-bv-l { list-style: none; display: grid; }
+.ax-bv-l li { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 0.35em 0; border-top: 1px solid var(--line-subtle); }
+.ax-bv-q { color: var(--ink-primary); min-width: 0; }
+.ax-bv-s { flex: none; font-weight: 700; font-size: 0.92em; }
+.ax-bv-l li[data-stato='si'] .ax-bv-s { color: var(--ink-accent); }
+.ax-bv-l li[data-stato='no'] .ax-bv-s { color: var(--ink-note); }
 
 .ax-var-master { padding: 1.1em 1.3em; border-radius: 0.6rem; background: var(--color-accent); color: #fff; }
 .ax-var-k { display: block; font-size: clamp(0.8rem, 0.9vw, 1.05rem); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c9d1ff; }

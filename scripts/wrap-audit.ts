@@ -164,11 +164,16 @@ async function misuraPagina(page: Page, rotta: string, viewport: string, tutto: 
             // legata — cioè rifiutava il rimedio che lui stesso prescrive. Una coppia
             // unita da \u00a0 è una parola sola, perché il browser non la spezza.
             const parole = riga.split(/[^\S\u00a0]+/);
-            const ultima = parole[parole.length - 1]
-              .toLowerCase()
-              .replace(/^[«"'(\[]+|[»"'),.;:!?\]]+$/g, '');
+            const grezza = parole[parole.length - 1];
+            const nuda = grezza.replace(/^[«"'(\[]+|[»"'),.;:!?\]]+$/g, '');
+            const ultima = nuda.toLowerCase();
             if (!ultima) continue;
-            if (servizio.has(ultima)) {
+            /* Non è appesa una parola che CHIUDE il periodo («…un assistente AI.⏎»): dopo
+               il punto l'a capo è giusto. Né una sigla in maiuscolo: «AI» non è «ai».
+               Il gate segnalava entrambe come preposizione (11 dic 2026, AXA m-01). */
+            const chiude = /[.;:!?]["'»)\]]*$/.test(grezza);
+            const sigla = nuda.length > 1 && nuda === nuda.toUpperCase() && nuda !== ultima;
+            if (servizio.has(ultima) && !chiude && !sigla) {
               out.push({ rotta, viewport, slide: slide.id || '(senza id)', parola: ultima, riga, forte: conta, fam: 'S' });
             }
 

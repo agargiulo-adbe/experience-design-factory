@@ -15,7 +15,13 @@ const FINE = /(?<![^ ])((?:[^ ]+ ){0,2}[^ ]+)$/u;
 export const coda = (s: string): string => {
   let out = s.replace(FRASE, '<span class="ex-frase">$1</span>');
   if (!/[.?!:]»?$/.test(s.trim()) && !/<\/span>$/.test(out)) {
-    out = out.replace(FINE, '<span class="ex-frase">$1</span>');
+    // La coda si cerca solo DOPO l'ultimo blocco già chiuso. Prima la cercava su tutta la
+    // stringa, e quando la frase precedente era corta (lega la rende un gruppo solo, «In AXA:»)
+    // i tre gruppi finali comprendevano il tag appena inserito: a schermo usciva
+    // `class="ex-frase">` come testo.
+    const cut = out.lastIndexOf('</span>');
+    const testa = cut < 0 ? '' : out.slice(0, cut + 7);
+    out = testa + out.slice(testa.length).replace(FINE, '<span class="ex-frase">$1</span>');
   }
   return out;
 };

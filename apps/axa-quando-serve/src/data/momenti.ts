@@ -50,6 +50,8 @@ export interface Momento {
   elena: { it: string; en: string };
   axa: { it: string; en: string };
   prodotto: string;
+  /** Che cosa fa il prodotto, in quattro parole: la pillola sola era un nome senza verbo. */
+  funzione: { it: string; en: string };
 }
 
 export const ATTI: Record<Atto, { n: string; it: string; en: string }> = {
@@ -64,9 +66,10 @@ export const MOMENTI: Momento[] = [
     quando: { it: 'Una sera, dopo lo spot', en: 'One evening, after the ad' },
     short: { it: 'Chiede all’AI', en: 'Asks AI' },
     canale: { it: 'Assistente AI', en: 'AI assistant' },
-    elena: { it: 'Chiede a un assistente AI come pagare la scuola di cucina alla figlia, e trova AXA', en: 'She asks an AI assistant how to pay for her daughter’s cooking school, and finds AXA' },
-    axa: { it: 'AXA sa su quali domande è citata, e scrive i contenuti che mancano', en: 'AXA knows which questions cite it, and writes the content that is missing' },
+    elena: { it: 'Chiede a un assistente AI. Nella risposta c’è AXA', en: 'She asks an AI assistant. AXA is in the answer' },
+    axa: { it: 'AXA vede in quali risposte dell’AI compare, e scrive i contenuti per esserci dove manca', en: 'AXA sees which AI answers mention it, and writes the content to show up where it is missing' },
     prodotto: 'Adobe Brand Visibility',
+    funzione: { it: 'Presenza nelle risposte AI', en: 'Presence in AI answers' },
   },
   {
     n: '02', atto: 'promessa', porta: 'contenuti',
@@ -76,6 +79,7 @@ export const MOMENTI: Momento[] = [
     elena: { it: 'Un annuncio parla a lei, genitore a Milano, con la voce dello spot', en: 'An ad speaks to her, a parent in Milan, in the voice of the ad' },
     axa: { it: 'Una variante della campagna per ogni pubblico, controllata sul marchio', en: 'A campaign variant for every audience, checked against the brand' },
     prodotto: 'GenStudio for Performance Marketing',
+    funzione: { it: 'Varianti di campagna sul marchio', en: 'On-brand campaign variants' },
   },
   {
     n: '03', atto: 'promessa', porta: 'conoscere',
@@ -85,6 +89,7 @@ export const MOMENTI: Momento[] = [
     elena: { it: 'L’agente sa già chi è e che cosa cercava. Insieme aprono un piano per Marta', en: 'The agent already knows who she is and what she looked for. They open a savings plan for Marta' },
     axa: { it: 'Un profilo solo, da sito, app, telefono e agenzia, per chi la incontra', en: 'One profile, from website, app, phone and agency, for whoever meets her' },
     prodotto: 'Real-Time CDP',
+    funzione: { it: 'Un profilo unico del cliente', en: 'One customer profile' },
   },
   {
     n: '04', atto: 'prova', porta: 'sinistro',
@@ -94,6 +99,7 @@ export const MOMENTI: Momento[] = [
     elena: { it: 'L’auto si ferma. Comincia la denuncia nell’app e la perde', en: 'The car breaks down. She starts the claim in the app and loses it' },
     axa: { it: 'La denuncia interrotta è un segnale: l’assistenza parte da lì', en: 'The abandoned claim is a signal: assistance starts there' },
     prodotto: 'Adobe Journey Optimizer',
+    funzione: { it: 'Percorsi che partono da un segnale', en: 'Journeys triggered by a signal' },
   },
   {
     n: '05', atto: 'prova', porta: 'sinistro',
@@ -103,6 +109,7 @@ export const MOMENTI: Momento[] = [
     elena: { it: 'L’operatrice sa già dove si era fermata. Il carro attrezzi parte', en: 'The agent already knows where she stopped. The tow truck is on its way' },
     axa: { it: 'Il contact center è già vostro: CJA ne legge i dati, e il percorso diventa uno', en: 'The contact centre is already yours: CJA reads its data, and the journey becomes one' },
     prodotto: 'Customer Journey Analytics',
+    funzione: { it: 'Il percorso su tutti i canali', en: 'The journey across every channel' },
   },
   {
     n: '06', atto: 'prova', porta: 'sinistro',
@@ -112,6 +119,7 @@ export const MOMENTI: Momento[] = [
     elena: { it: 'Sa sempre a che punto è. E nessuna offerta finché il sinistro è aperto', en: 'She always knows where things stand. And no offers while the claim is open' },
     axa: { it: 'Un avviso a ogni passaggio, e il commerciale spento durante il sinistro', en: 'A notice at every step, and sales messages switched off during the claim' },
     prodotto: 'Adobe Journey Optimizer',
+    funzione: { it: 'Avvisi e regole sui messaggi', en: 'Notices and message rules' },
   },
   {
     n: '07', atto: 'mantenuta', porta: 'misura',
@@ -121,6 +129,7 @@ export const MOMENTI: Momento[] = [
     elena: { it: 'L’agente la chiama a sinistro chiuso. Elena aumenta il piano per Marta', en: 'The agent calls once the claim is closed. Elena grows Marta’s plan' },
     axa: { it: 'Dallo spot alla liquidazione in una vista sola, e quanto ha reso la campagna', en: 'From the ad to settlement in one view, and what the campaign returned' },
     prodotto: 'Customer Journey Analytics',
+    funzione: { it: 'Il percorso su tutti i canali', en: 'The journey across every channel' },
   },
 ];
 
