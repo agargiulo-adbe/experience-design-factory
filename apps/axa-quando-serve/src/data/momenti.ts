@@ -33,6 +33,13 @@
  * il connettore documentato è in ENTRATA, non verso la scrivania dell'operatore.
  * Correzione del consulente di soluzione, 11 dic 2026.
  *
+ * Il 03 racconta lo STITCHING (proposta del commerciale, 11 dic 2026): Elena guarda
+ * il sito da anonima dopo l'annuncio, entra nell'area clienti e quella navigazione si
+ * unisce al profilo che AXA ha già. Meccanismo documentato su Experience League:
+ * «Identity Service linking logic» (ECID anonimo + CRM ID al login) e «Getting started
+ * with Real-Time CDP» («Two identities are merged»). L'assistente AI NON compare fra i
+ * canali della scheda: una domanda fatta a un'AI esterna AXA non la vede.
+ *
  * AEM (Assets, Sites, Forms) NON compare nelle slide: entra a domanda, e il sito
  * italiano è su Liferay. La riga «Il filo» per ogni momento sta nel dossier.
  */
@@ -87,9 +94,9 @@ export const MOMENTI: Momento[] = [
     short: { it: 'Apre il piano', en: 'Opens the plan' },
     canale: { it: 'Agenzia', en: 'Agency' },
     elena: { it: 'L’agente sa già chi è e che cosa cercava. Insieme aprono un piano per Marta', en: 'The agent already knows who she is and what she looked for. They open a savings plan for Marta' },
-    axa: { it: 'Un profilo solo, da sito, app, telefono e agenzia, per chi la incontra', en: 'One profile, from website, app, phone and agency, for whoever meets her' },
+    axa: { it: 'Quello che ha guardato da anonima si unisce al suo profilo appena entra nell’area clienti', en: 'What she browsed anonymously joins her profile the moment she logs in' },
     prodotto: 'Real-Time CDP',
-    funzione: { it: 'Un profilo unico del cliente', en: 'One customer profile' },
+    funzione: { it: 'Da anonima a un profilo solo', en: 'From anonymous to one profile' },
   },
   {
     n: '04', atto: 'prova', porta: 'sinistro',
