@@ -1,0 +1,358 @@
+---
+/**
+ * LA PAGINA BREVE — la storia di Elena sul telefono (11 dic 2026).
+ *
+ * Stesso schema della pagina breve di Intesa (`intesa-esperienza-cliente/src/pages/
+ * breve.astro`): chi apre il link dal telefono non vede un deck rotto, vede questa
+ * pagina, che si sfoglia una schermata alla volta (scroll-snap). Serve da ANTEPRIMA
+ * dell'experience: si capisce la storia in un minuto, e la versione intera resta per lo
+ * schermo grande.
+ *   copertina → prologo (chi è Elena, i sette momenti per atto) → per ogni atto la sua
+ *   scena Firefly, poi i suoi momenti (la figura della slide, Elena, AXA, il prodotto)
+ *   → la versione intera → il piede.
+ * Le righe di Elena e di AXA vengono da `momenti.ts`, le stesse delle slide; la riga del
+ * prodotto è scritta qui (CAPACITA), per il telefono: ognuna dice un fatto che la riga
+ * di AXA non dice già. Le figure sono miniature delle slide (`public/miniature/breve/`,
+ * da `scripts/axa-miniature.ts`); il 04 e il 05 stanno nella slide «Cinque minuti», che
+ * su un telefono non si legge in miniatura: qui le sue righe sono HTML.
+ * VOCE: pulsanti al «tu» (il gesto di una persona sul suo telefono), testo in terza
+ * persona. MISURE in `svh`/`lvh` come su Intesa: un telefono vero ha ~660px utili.
+ * Un rinvio (`RinvioTelefono` in BaseLayout) porta qui i telefoni da ogni pagina del deck.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CoBrand from '../components/CoBrand.astro';
+import { MOMENTI, ATTI, type Atto } from '../data/momenti';
+import { SITE } from '../data/site';
+import copertina from '../assets/generated/bg/cover-sera.webp';
+import scenaPromessa from '../assets/generated/bg/atto-promessa.webp';
+import scenaProva from '../assets/generated/bg/atto-prova.webp';
+import scenaMantenuta from '../assets/generated/bg/atto-mantenuta.webp';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const intero = new URL(base, Astro.site).href;
+const mandami = `mailto:?subject=${encodeURIComponent(`Adobe × ${SITE.client} · ${SITE.name}`)}&body=${encodeURIComponent(intero)}`;
+
+const SCENA: Record<Atto, ImageMetadata> = { promessa: scenaPromessa, prova: scenaProva, mantenuta: scenaMantenuta };
+/* Le frasi degli atti: le stesse delle slide d'atto (promessa/prova/mantenuta.astro). */
+const FRASE: Record<Atto, string> = {
+  promessa: 'Lo spot promette che il futuro inizia dai sogni. Elena ci crede, per sua figlia.',
+  prova: 'Lunedì mattina, sulla strada per il corso di cucina, l’auto si ferma.',
+  mantenuta: 'Un sinistro chiuso bene non chiude la storia. La fa crescere.',
+};
+
+const CAPACITA: Record<string, string> = {
+  '01': 'Mostra in quali risposte AI compare AXA e quali contenuti mancano',
+  '02': 'Crea le varianti della campagna e le controlla sulle regole del marchio',
+  '03': 'Unisce quello che Elena ha visto da anonima al suo profilo, appena fa il login',
+  '04': 'Fa partire un percorso da un evento, come una denuncia lasciata a metà',
+  '05': 'Legge i dati del contact center insieme a quelli di app e sito',
+  '06': 'Manda gli avvisi del sinistro e ferma i messaggi commerciali finché è aperto',
+  '07': 'Lega lo spot al sinistro chiuso e al piano che cresce, e dice quanto ha reso la campagna',
+};
+
+/* I minuti del 04 e del 05, gli stessi della slide «Cinque minuti» (prova.astro). */
+const MINUTI: Record<string, { ora: string; elena: string; axa: string; }[]> = {
+  '04': [
+    { ora: '8:10', elena: 'L’auto si ferma', axa: 'Comincia la denuncia nell’app' },
+    { ora: '8:12', elena: 'Esce per una foto e la perde', axa: 'La denuncia interrotta è un segnale' },
+  ],
+  '05': [
+    { ora: '8:14', elena: 'Chiama il contact center', axa: 'L’operatrice vede dove si era fermata' },
+    { ora: '8:15', elena: 'Il carro attrezzi parte', axa: 'Nessuna domanda ripetuta' },
+  ],
+};
+
+/* Le righe di AXA che nel deck parlano al «voi»: qui il testo è in terza persona. */
+const AXA_TELEFONO: Record<string, string> = {
+  '05': 'Il contact center è già di AXA: CJA ne legge i dati, e il percorso diventa uno',
+};
+
+const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
+---
+<BaseLayout title="In breve">
+  <main class="br">
+    <ol class="br-filo" aria-hidden="true">
+      {MOMENTI.map((m) => <li data-filo={m.n}></li>)}
+    </ol>
+
+    {/* COPERTINA */}
+    <header class="br-pg br-cop">
+      <Image class="br-cop-foto" src={copertina} widths={[480, 800, 1200]} sizes="100vw" alt="" loading="eager" fetchpriority="high" />
+      <div class="br-cop-in">
+        <CoBrand variant="hero" class="br-lockup edf-cobrand--on-dark" />
+        <div class="br-cop-giu">
+          <h1 class="br-t">{SITE.name}</h1>
+          <p class="br-s">Un anno di una cliente AXA, dallo spot al sinistro chiuso</p>
+          <a class="br-sfoglia" href="#br-prologo">Sfoglia la storia<span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+
+    {/* PROLOGO */}
+    <section class="br-pg br-pro" id="br-prologo" aria-labelledby="br-pro-t">
+      <h2 class="br-pro-t" id="br-pro-t">Elena, 41&nbsp;anni</h2>
+      <span class="br-pill">personaggio di fantasia</span>
+      <p class="br-pro-l">Vive a Milano ed è cliente AXA da sei anni, con un agente, per l’auto e la casa. Sua figlia Marta sogna una scuola di cucina.</p>
+      <p class="br-pro-l">Un suo anno in sette momenti: in ognuno, che cosa fa lei e che cosa fa AXA con le soluzioni Adobe.</p>
+      <ol class="br-indice">
+        {MOMENTI.map((m) => (
+          <li><a href={`#m-${m.n}`}><span class="br-ind-n">{m.n}</span><span class="br-ind-t">{m.short.it}</span></a></li>
+        ))}
+      </ol>
+    </section>
+
+    {ordine.map((atto) => (
+      <>
+        {/* L'ATTO: la scena Firefly a tutto schermo, il nome, la frase. */}
+        <section class="br-pg br-atto" aria-label={`Atto ${ATTI[atto].n}: ${ATTI[atto].it}`}>
+          <Image class="br-cop-foto br-atto-foto" src={SCENA[atto]} widths={[480, 800, 1200]} sizes="100vw" alt="" loading="lazy" />
+          <p class="br-ff">Generata con Adobe Firefly</p>
+          <div class="br-atto-in">
+            <p class="br-atto-k">Atto {ATTI[atto].n}</p>
+            <h2 class="br-atto-t">{ATTI[atto].it}</h2>
+            <p class="br-atto-f">{FRASE[atto]}</p>
+          </div>
+        </section>
+
+        {/* I SUOI MOMENTI */}
+        {MOMENTI.filter((m) => m.atto === atto).map((m) => (
+          <section class="br-pg br-m" id={`m-${m.n}`} data-momento={m.n} aria-label={`Momento ${m.n}: ${m.short.it}`}>
+            <div class="br-m-testa">
+              <p class="br-m-n" aria-hidden="true">{m.n}</p>
+              <div>
+                <p class="br-m-ora">{m.quando.it}</p>
+                <p class="br-m-dove">{m.canale.it}</p>
+              </div>
+            </div>
+            {MINUTI[m.n] ? (
+              <ol class="br-min" aria-label="Minuto per minuto">
+                {MINUTI[m.n].map((x) => (
+                  <li>
+                    <span class="br-min-ora">{x.ora}</span>
+                    <span class="br-min-e">{x.elena}</span>
+                    <span class="br-min-a">{x.axa}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <img class="br-m-mock" src={`${base}miniature/breve/m-${m.n}.jpg`} alt="" loading="lazy" decoding="async" />
+            )}
+            <div class="br-m-testo">
+              <p class="br-m-chi">Elena</p>
+              <p class="br-m-r">{m.elena.it}</p>
+              <p class="br-m-chi">In AXA, nello stesso momento</p>
+              <p class="br-m-r">{AXA_TELEFONO[m.n] ?? m.axa.it}</p>
+              <p class="br-m-pro">
+                <span class="adb-tile br-m-adb" role="img" aria-label="Adobe"></span>
+                <span class="br-m-pro-t"><strong>{m.prodotto}</strong><span>{CAPACITA[m.n]}</span></span>
+              </p>
+            </div>
+          </section>
+        ))}
+      </>
+    ))}
+
+    {/* LA VERSIONE INTERA */}
+    <section class="br-pg br-pc" aria-labelledby="br-pc-t">
+      <div class="br-pc-pc" aria-hidden="true">
+        <div class="br-pc-schermo"><img src={`${base}miniature/breve/d-copertina.jpg`} alt="" loading="lazy" decoding="async" /></div>
+        <div class="br-pc-base"></div>
+      </div>
+      <div class="br-pc-testo">
+        <h2 class="br-h" id="br-pc-t">Questa è l’anteprima</h2>
+        <p class="br-l">La versione completa racconta ogni momento due volte, prima con gli occhi di Elena e poi dall’interno di AXA, e chiude su cinque porte da cui andare a fondo. È pensata per uno schermo grande.</p>
+        <div class="br-az">
+          <a class="br-btn br-btn--pieno" href={mandami}>Invia il link a te stesso</a>
+          <a class="br-btn" href={base} data-apri-comunque>Aprila qui comunque</a>
+        </div>
+      </div>
+    </section>
+
+    {/* IL PIEDE */}
+    <footer class="br-piede">
+      <CoBrand variant="hero" class="br-piede-lockup edf-cobrand--on-dark" />
+      <p class="br-piede-k">Storia preparata dal team Adobe Italia per {SITE.client}</p>
+      <dl class="br-piede-dl">
+        <div><dt>Immagini</dt><dd>Le scene sono generate con Adobe Firefly. Le schermate sono esempi costruiti per la storia: la creatività della campagna resta di AXA.</dd></div>
+        <div><dt>Stato</dt><dd>Bozza di lavoro, da rivedere prima dell’incontro.</dd></div>
+      </dl>
+    </footer>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('[data-apri-comunque]');
+      if (!a) return;
+      try { sessionStorage.setItem('edf:apri-comunque', '1'); } catch (_) {}
+    });
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('br-vivo');
+    var filo = document.querySelector('.br-filo');
+    var io = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (!v.isIntersecting) return;
+        var n = v.target.getAttribute('data-momento');
+        v.target.setAttribute('data-visto', '');
+        if (filo) {
+          filo.toggleAttribute('data-on', !!n);
+          filo.querySelectorAll('[data-filo]').forEach(function (li) {
+            li.toggleAttribute('data-fatto', !!n && li.getAttribute('data-filo') <= n);
+          });
+        }
+      });
+    }, { threshold: 0.55 });
+    document.querySelectorAll('.br-pg').forEach(function (s) { io.observe(s); });
+  })();
+</script>
+
+<style>
+  :global(html:has(.br)) { scroll-snap-type: y mandatory; overflow-x: clip; background: var(--color-night); }
+  .br { color: var(--color-paper); font-family: var(--font-body); font-size: 1rem; line-height: 1.5; background: var(--color-night); }
+  .br ::selection { background: var(--color-accent-soft); color: var(--color-night); }
+  /* Ogni pagina è alta `lvh` e il contenuto sta nei primi `svh` (la barra di Safari). */
+  .br-pg {
+    --br-barra: calc(100lvh - 100svh);
+    position: relative; min-height: 100svh; min-height: 100lvh; scroll-snap-align: start;
+    padding: max(1.6rem, env(safe-area-inset-top)) 1.25rem calc(max(1.6rem, env(safe-area-inset-bottom)) + var(--br-barra, 0px));
+    display: flex; flex-direction: column;
+  }
+
+  /* ── Copertina e atti: la foto a tutto schermo ─────────────── */
+  .br-cop, .br-atto { padding: 0 0 var(--br-barra, 0px); overflow: hidden; }
+  .br-cop-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+  .br-cop::after, .br-atto::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgb(7 7 58 / 0.55) 0%, rgb(7 7 58 / 0) 22%, rgb(7 7 58 / 0) 40%, rgb(7 7 58 / 0.86) 66%, var(--color-night) 88%);
+  }
+  .br-cop-in {
+    position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    padding: max(1.4rem, env(safe-area-inset-top)) 1.25rem max(1.8rem, env(safe-area-inset-bottom));
+  }
+  .br-lockup { justify-content: flex-start; }
+  .br-t { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 11vw, 3.3rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  .br-s { margin: 0.55rem 0 0; font-size: 1.2rem; font-weight: 600; line-height: 1.35; color: var(--color-accent-soft); text-wrap: balance; }
+  .br-sfoglia {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.6rem; min-height: 48px; padding: 0 1.3rem;
+    border-radius: 999px; background: var(--color-paper); color: var(--color-accent); font-weight: 700; text-decoration: none;
+  }
+  .br-sfoglia span { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .br-sfoglia span { animation: br-giu 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  }
+  @keyframes br-giu { 0%, 55%, 100% { transform: translateY(0); } 28% { transform: translateY(4px); } }
+
+  .br-atto-foto { object-position: 50% 50%; }
+  .br-atto-in {
+    position: relative; z-index: 1; margin-top: auto; padding: 0 1.25rem max(2.4rem, env(safe-area-inset-bottom));
+    max-width: 34rem;
+  }
+  .br-atto-k { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-soft); }
+  .br-atto-t { margin: 0.3rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: 2.3rem; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+  .br-atto-f { margin: 0.7rem 0 0; font-size: 1.15rem; line-height: 1.45; color: rgb(255 255 255 / 0.9); text-wrap: pretty; }
+  /* La filigrana di Firefly: testo piccolo e trasparente, non una pillola. */
+  .br-ff {
+    position: absolute; z-index: 1; left: 1.25rem; top: max(1.25rem, calc(env(safe-area-inset-top) + 0.8rem)); margin: 0;
+    font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+    color: rgb(255 255 255 / 0.5); text-shadow: 0 1px 6px rgb(0 0 0 / 0.4); pointer-events: none;
+  }
+
+  /* ── Prologo ───────────────────────────────────────────────── */
+  .br-pro { justify-content: center; background: linear-gradient(180deg, var(--color-night) 0%, var(--color-night-2) 100%); }
+  .br-pro > * { width: 100%; max-width: 32rem; margin-inline: auto; }
+  .br-pro > .br-pill { width: fit-content; max-width: none; margin-inline: 0 auto; }
+  .br-pro-t { margin: 0 0 0.55rem; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1.15; }
+  .br-pill {
+    display: block; width: fit-content; margin: 0 0 1rem; padding: 0.15rem 0.6rem; border-radius: 999px;
+    border: 1px solid rgb(170 182 255 / 0.55); color: var(--color-accent-soft);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .br-pro-l { margin: 0; font-size: 1.08rem; line-height: 1.55; color: rgb(255 255 255 / 0.9); text-wrap: pretty; }
+  .br-pro-l + .br-pro-l { margin-top: 0.75rem; }
+  .br-indice { list-style: none; margin: 1.1rem 0 0; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.16); }
+  .br-indice a {
+    display: grid; grid-template-columns: 2.6rem 1fr; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.1rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1); color: var(--color-paper); text-decoration: none;
+  }
+  .br-ind-n { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--color-accent-soft); font-variant-numeric: tabular-nums; }
+  .br-ind-t { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+  .br-ind-t small { display: block; font-size: 0.95rem; font-weight: 400; color: rgb(255 255 255 / 0.68); }
+  .br-indice a:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 2px; }
+
+  /* ── Il momento ────────────────────────────────────────────── */
+  .br-m { padding-top: max(2rem, calc(env(safe-area-inset-top) + 1.2rem)); justify-content: center; gap: 1rem; background: radial-gradient(120% 60% at 50% 0%, var(--color-night-2) 0%, var(--color-night) 70%); }
+  .br-m > * { width: 100%; max-width: 32rem; margin-inline: auto; }
+  .br-m-testa { display: flex; align-items: center; gap: 0.9rem; }
+  .br-m-n {
+    margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 1; letter-spacing: -0.04em;
+    color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.85); font-variant-numeric: tabular-nums;
+  }
+  .br-m-ora { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; }
+  .br-m-dove { margin: 0.15rem 0 0; font-size: 0.95rem; color: rgb(255 255 255 / 0.7); }
+  .br-m-mock {
+    display: block; width: auto; max-width: 100%; max-height: 32svh; height: auto; object-fit: contain;
+    border-radius: 12px; box-shadow: 0 1.2rem 2.4rem -1rem rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+  .br-min { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .br-min li {
+    display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 0.6rem; row-gap: 0.1rem;
+    padding: 0.7rem 0.85rem; border-radius: 12px; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .br-min-ora { grid-row: 1 / span 2; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--color-accent-soft); font-variant-numeric: tabular-nums; }
+  .br-min-e { font-weight: 600; }
+  .br-min-a { font-size: 0.95rem; color: rgb(255 255 255 / 0.75); }
+  .br-min-a em { font-style: normal; color: rgb(255 255 255 / 0.55); }
+  .br-m-chi { margin: 0.7rem 0 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-soft); }
+  .br-m-chi:first-child { margin-top: 0; }
+  .br-m-r { margin: 0.12rem 0 0; font-size: 1.05rem; font-weight: 600; line-height: 1.32; text-wrap: pretty; }
+  .br-m-pro { display: flex; align-items: center; gap: 0.7rem; margin: 0.85rem 0 0; padding-top: 0.75rem; border-top: 1px solid rgb(255 255 255 / 0.14); }
+  .br-m-adb { font-size: 1.1rem; }
+  .br-m-pro-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .br-m-pro-t strong { font-size: 1rem; font-weight: 700; }
+  .br-m-pro-t span { font-size: 0.95rem; color: rgb(255 255 255 / 0.74); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.br-vivo) .br-m .br-m-mock, :global(html.br-vivo) .br-m .br-min { opacity: 0; transform: translateY(1.5rem) scale(0.98); }
+    :global(html.br-vivo) .br-m[data-visto] .br-m-mock, :global(html.br-vivo) .br-m[data-visto] .br-min { opacity: 1; transform: none; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  }
+
+  /* Il filo dei sette momenti, acceso fino a quello in lettura. */
+  .br-filo {
+    position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; gap: 4px; margin: 0;
+    padding: max(0.45rem, env(safe-area-inset-top)) 0.75rem 0; list-style: none; pointer-events: none;
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .br-filo[data-on] { opacity: 1; }
+  .br-filo li { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.28); transition: background-color 0.35s ease; }
+  .br-filo li[data-fatto] { background: var(--color-paper); }
+
+  /* ── La versione intera ───────────────────────────────────── */
+  .br-pc { justify-content: center; gap: 2.2rem; background: radial-gradient(120% 70% at 50% 18%, var(--color-night-2) 0%, var(--color-night) 70%); }
+  .br-pc-pc { width: calc(100% - 2.8rem); max-width: 21rem; margin: 0 auto; }
+  .br-pc-schermo { padding: 0.45rem; border-radius: 12px 12px 4px 4px; background: #04042a; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 1.6rem 3rem -1.4rem rgb(0 0 0 / 0.85); }
+  .br-pc-schermo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .br-pc-base { height: 0.55rem; margin: 0 -1.4rem; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #2a2a6a 0%, #15154a 100%); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+  .br-pc-testo { width: 100%; max-width: 32rem; margin: 0 auto; }
+  .br-h { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.18; text-wrap: balance; }
+  .br-l { margin: 0.7rem 0 0; font-size: 1.05rem; color: rgb(255 255 255 / 0.88); text-wrap: pretty; }
+  .br-az { display: grid; gap: 0.75rem; margin-top: 1.4rem; }
+  .br-btn {
+    display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.2rem;
+    border-radius: 999px; border: 1.5px solid rgb(255 255 255 / 0.6); color: var(--color-paper); font-weight: 600; text-decoration: none; text-align: center;
+  }
+  .br-btn--pieno { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-accent); }
+  .br-btn:focus-visible, .br-sfoglia:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 3px; }
+
+  /* ── Il piede ─────────────────────────────────────────────── */
+  .br-piede {
+    scroll-snap-align: end; padding: 2rem 1.25rem max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
+    border-top: 1px solid rgb(255 255 255 / 0.14); background: #04042a; color: rgb(255 255 255 / 0.7);
+  }
+  .br-piede > * { max-width: 34rem; margin-inline: auto; }
+  .br-piede-lockup { justify-content: flex-start; transform: scale(0.72); transform-origin: left center; margin-bottom: 0.4rem; }
+  .br-piede-k { margin: 0 0 1rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent-soft); }
+  .br-piede-dl { display: grid; gap: 0.8rem; margin: 0; }
+  .br-piede-dl dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.5); }
+  .br-piede-dl dd { margin: 0.15rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+</style>

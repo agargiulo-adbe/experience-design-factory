@@ -6,6 +6,7 @@ import MadeWith from '@edf/core/blocks/MadeWith.astro';
 import SocialMeta from '@edf/core/blocks/SocialMeta.astro';
 import { SITE } from '../data/site';
 import { CHAPTERS } from '../data/chapters';
+import RinvioTelefono from '@edf/core/blocks/immersive/RinvioTelefono.astro';
 
 /**
  * BaseLayout — «Quando serve · Adobe × AXA Italia».
@@ -40,6 +41,10 @@ const DEFAULT_LANG = SITE.defaultLang;
 const SECTION_FLOW = CHAPTERS.map((c) => ({ slug: c.slug, gate: null as string[] | null }));
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
 const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
+// La pagina del telefono (anteprima, 11 dic 2026): un telefono non apre il deck ma
+// `/breve/`, la storia di Elena a schermate. Lì niente firma fissa né credito di slide.
+const isBreve = /\/breve\/?$/.test(Astro.url.pathname);
+const rinvia = !isBreve && !/\/(dossier|admin)\/?$/.test(Astro.url.pathname);
 const isHome = Astro.url.pathname.replace(/\/+$/, '') === base.replace(/\/+$/, '');
 // Niente «Nome | Nome» in home: il titolo del documento è anche quello che leggono gli scraper.
 const docTitle = (isHome || title === SITE_NAME || title === SITE.name) ? SITE_NAME : `${title} | ${SITE_NAME}`;
@@ -49,6 +54,7 @@ const docTitle = (isHome || title === SITE_NAME || title === SITE.name) ? SITE_N
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {rinvia && <RinvioTelefono destinazione={`${base.replace(/\/?$/, '/')}breve/`} />}
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{docTitle}</title>
@@ -95,12 +101,12 @@ const docTitle = (isHome || title === SITE_NAME || title === SITE.name) ? SITE_N
   <body>
     <slot />
     <!-- La firma Adobe × AXA Italia: una volta qui, quindi su ogni slide di ogni capitolo. -->
-    <CoBrand />
+    {!isBreve && <CoBrand />}
     <!-- Con che cosa è fatta la slide. NESSUN fallback: il deck generato non ha asset
          creati con strumenti Adobe. Quando uno sfondo o una clip arriva da Firefly,
          la singola slide lo dichiara con `data-made-with="Firefly"` + `data-made-with-for`.
          Un fallback si mette solo se OGNI asset del deck viene dallo stesso strumento. -->
-    <MadeWith />
+    {!isBreve && <MadeWith />}
   </body>
 </html>
 
