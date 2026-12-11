@@ -79,6 +79,27 @@ né che l'AI nel contact center è nuova (è premiata), né che Marketing Cloud 
 - ⚠️ Gli `import` delle immagini vanno **in testa** al frontmatter: dopo il codice, Astro li sposta
   male e la build dà «Unterminated string literal» su una riga a caso.
 
-**Aperto** (backlog, Parte 2): ⚠️ **panel review mai lanciata** (P0), prima del check interno del
-14 gen 2027. Poi: scene sulle slide dei momenti (oggi solo figure su carta); `audit:ritmo` 4/18
+### 45.5 L'11 dic sera: la critica della slide 01, e il passo che non c'era (`ba168921`)
+- **Critica Impeccable** su m-01 «Una sera, dopo lo spot» (due valutazioni isolate: design + misure).
+  Voto 18/28: il titolo ripeteva la chat, «trova AXA» non si vedeva (le barre grigie sembravano un
+  caricamento), la figura mostrava solo Elena e mai il lato AXA, otto livelli tipografici a sinistra.
+- ⚠️ **Il passo AXA non esisteva**: `deck.ts` scrive solo lo stato (`data-substep-active` sul passo,
+  `data-substep-index` sulla slide) e **ogni pelle decide come si vede** (lo fa MIM, l'AXA no).
+  Ora in `global.css`, blocco «Il passo AXA», dentro `prefers-reduced-motion: no-preference`
+  (col movimento ridotto il motore non apre passi). `→` salta i passi per design: si aprono con
+  `↓`, spazio o clic a destra.
+- m-01: titolo «Chiede a un assistente AI. Nella risposta c'è AXA»; h3 «AXA vede in quali risposte
+  dell'AI compare, e scrive i contenuti per esserci dove manca»; lista numerata; pannello
+  `.ax-bv.ax-dopo` con tre domande e lo stato («AXA c'è» / «Manca: da scrivere»), coperto dalla nota
+  «Esempio costruito per la storia». Il fumetto della domanda da 24 a 23,2 px, come la risposta
+  (era anche la soglia del check `a`, che misura «prosa» dai 24 px).
+- `Lati` (cinque slide): numero del momento come testo, etichette di lato più leggere, pillola senza
+  bordo con la funzione del prodotto in quattro parole (`funzione` in `momenti.ts`). ⚠️ Righe nuove
+  rivolte al cliente: rileggerle prima della sala.
+- Verificato a 1920×1080 e 1366×768 (la prima versione del pannello sbordava a 1366).
+- Stato d'account (riservato, in `docs/AXA/ACCOUNT.md`): preview mandata ad AD e SC l'11 dic; c'è un
+  invito dell'AD del 9 dic per il check della storia con la Head of Service Operations.
+
+**Aperto** (backlog, Parte 2): ⚠️ **panel review mai lanciata** (P0), prima del check con la Head of
+Service Operations e del check interno del 14 gen 2027. Poi: scene sulle slide dei momenti (oggi solo figure su carta); `audit:ritmo` 4/18
 perché le scene sono sfondi CSS; riverificare a gennaio che cosa è in onda della campagna.
