@@ -12,9 +12,8 @@
  *   → la versione intera → il piede.
  * Le righe di Elena e di AXA vengono da `momenti.ts`, le stesse delle slide; la riga del
  * prodotto è scritta qui (CAPACITA), per il telefono: ognuna dice un fatto che la riga
- * di AXA non dice già. Le figure sono miniature delle slide (`public/miniature/breve/`,
- * da `scripts/axa-miniature.ts`); il 04 e il 05 stanno nella slide «Cinque minuti», che
- * su un telefono non si legge in miniatura: qui le sue righe sono HTML.
+ * di AXA non dice già. Le figure sono HTML scritte per il telefono (owner, 11 dic 2026: le
+ * miniature delle slide si leggevano a 9px): le stesse cose delle slide, dette in meno.
  * VOCE: pulsanti al «tu» (il gesto di una persona sul suo telefono), testo in terza
  * persona. MISURE in `svh`/`lvh` come su Intesa: un telefono vero ha ~660px utili.
  * Un rinvio (`RinvioTelefono` in BaseLayout) porta qui i telefoni da ogni pagina del deck.
@@ -67,6 +66,19 @@ const MINUTI: Record<string, { ora: string; elena: string; axa: string; }[]> = {
 const AXA_TELEFONO: Record<string, string> = {
   '05': 'Il contact center è già di AXA: CJA ne legge i dati, e il percorso diventa uno',
 };
+
+/* Le figure del telefono: le stesse cose delle slide, dette in meno. */
+const VARIANTI = [
+  { pub: 'Genitori · Milano', t: 'Il suo sogno ha già un piano' },
+  { pub: 'Giovani coppie · Torino', t: 'La prima casa inizia oggi' },
+  { pub: 'Over 55 · Roma', t: 'Il momento per pensarci è adesso' },
+];
+const AVVISI = [
+  { ora: '8:40', t: 'Il carro attrezzi è arrivato' },
+  { ora: 'mar', t: 'Perizia fissata per giovedì' },
+  { ora: 'lun', t: 'Liquidazione accreditata' },
+];
+const CATENA = ['Spot', 'Risposta AI', 'Annuncio', 'Piano aperto', 'Sinistro', 'Liquidazione', 'Piano cresciuto'];
 
 const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
 ---
@@ -125,19 +137,61 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
                 <p class="br-m-dove">{m.canale.it}</p>
               </div>
             </div>
-            {MINUTI[m.n] ? (
-              <ol class="br-min" aria-label="Minuto per minuto">
-                {MINUTI[m.n].map((x) => (
-                  <li>
-                    <span class="br-min-ora">{x.ora}</span>
-                    <span class="br-min-e">{x.elena}</span>
-                    <span class="br-min-a">{x.axa}</span>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <img class="br-m-mock" src={`${base}miniature/breve/m-${m.n}.webp`} alt="" loading="lazy" decoding="async" />
-            )}
+            {/* LA FIGURA DEL TELEFONO (owner, 11 dic 2026): la slide rimpicciolita si
+                leggeva a 9px. Ogni momento ha qui una figura sua, in HTML, semplificata
+                e a tutta larghezza, con il testo al corpo della pagina. */}
+            <div class="br-fig" data-fig={m.n}>
+              {m.n === '01' && (
+                <div class="br-chat" aria-label="Esempio: la domanda di Elena a un assistente AI">
+                  <p class="br-chat-io">Come risparmio per la scuola di cucina di mia figlia?</p>
+                  <div class="br-chat-ai">
+                    <p>Con un piano di accumulo. Lo offrono tre assicurazioni:</p>
+                    <ol>
+                      <li data-on><span>1</span>AXA</li>
+                      <li><span>2</span>un’altra compagnia</li>
+                      <li><span>3</span>un’altra compagnia</li>
+                    </ol>
+                  </div>
+                </div>
+              )}
+              {m.n === '02' && (
+                <div class="br-var" aria-label="Esempio: tre varianti della campagna">
+                  {VARIANTI.map((v) => (
+                    <p class="br-var-r"><span class="br-var-pub">{v.pub}</span><span class="br-var-t">{v.t}</span><span class="br-ok" aria-label="sul marchio">✓</span></p>
+                  ))}
+                </div>
+              )}
+              {m.n === '03' && (
+                <ol class="br-agg" aria-label="Come la navigazione anonima si unisce al profilo">
+                  <li><span class="br-agg-k">Dal social al sito</span><strong>Anonima</strong></li>
+                  <li><span class="br-agg-k">Area clienti</span><strong>Fa il login</strong></li>
+                  <li data-on><span class="br-agg-k">In agenzia</span><strong>Un profilo solo</strong><span class="br-agg-d">Auto e casa · ha cercato risparmio per gli studi</span></li>
+                </ol>
+              )}
+              {MINUTI[m.n] && (
+                <ol class="br-min" aria-label="Minuto per minuto">
+                  {MINUTI[m.n].map((x) => (
+                    <li>
+                      <span class="br-min-ora">{x.ora}</span>
+                      <span class="br-min-e">{x.elena}</span>
+                      <span class="br-min-a">{x.axa}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {m.n === '06' && (
+                <ol class="br-not" aria-label="Esempio: gli avvisi del sinistro">
+                  {AVVISI.map((a) => <li><span>{a.ora}</span>{a.t}</li>)}
+                  <li data-fermo><span>ferma</span>L’offerta casa torna a sinistro chiuso</li>
+                </ol>
+              )}
+              {m.n === '07' && (
+                <div class="br-cat" aria-label="Il percorso di Elena in una vista sola">
+                  <ol>{CATENA.map((c, i) => <li data-on={i === CATENA.length - 1 ? '' : undefined}>{c}</li>)}</ol>
+                  <p>In una vista sola, con quanto ha contato lo spot e dove investire il prossimo</p>
+                </div>
+              )}
+            </div>
             <div class="br-m-testo">
               <p class="br-m-chi">Elena</p>
               <p class="br-m-r">{m.elena.it}</p>
@@ -292,12 +346,46 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
   }
   .br-m-ora { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; }
   .br-m-dove { margin: 0.15rem 0 0; font-size: 0.95rem; color: rgb(255 255 255 / 0.7); }
-  .br-m-mock {
-    display: block; width: auto; max-width: 100%; max-height: 32svh; height: auto; object-fit: contain;
-    /* L'ombra segue la forma della figura (webp con alfa): un riquadro con anello
-       disegnava un contorno attorno agli angoli tondi del telefono. */
-    filter: drop-shadow(0 1rem 1.4rem rgb(0 0 0 / 0.55));
-  }
+  /* ── Le figure del telefono ── */
+  .br-fig { font-size: 0.98rem; line-height: 1.35; }
+  .br-chat { display: grid; gap: 0.55rem; }
+  .br-chat p { margin: 0; }
+  .br-chat-io { justify-self: end; max-width: 85%; padding: 0.65rem 0.9rem; border-radius: 16px 16px 4px 16px; background: var(--color-paper); color: var(--color-accent); font-weight: 600; }
+  .br-chat-ai { max-width: 92%; padding: 0.75rem 0.9rem; border-radius: 16px 16px 16px 4px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); }
+  .br-chat-ai ol { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+  .br-chat-ai li { display: flex; align-items: center; gap: 0.55rem; color: rgb(255 255 255 / 0.62); }
+  .br-chat-ai li span { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; font-size: 0.8rem; font-weight: 700; background: rgb(255 255 255 / 0.12); }
+  .br-chat-ai li[data-on] { color: var(--color-paper); font-weight: 700; }
+  .br-chat-ai li[data-on] span { background: var(--color-paper); color: var(--color-accent); }
+
+  .br-var { display: grid; gap: 0.45rem; }
+  .br-var-r { margin: 0; display: grid; grid-template-columns: 1fr auto; column-gap: 0.7rem; padding: 0.6rem 0.85rem; border-radius: 12px; background: var(--color-paper); color: var(--color-ink); }
+  .br-var-r:first-child { box-shadow: 0 0 0 2px var(--color-accent-soft); }
+  .br-var-pub { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: var(--color-grey-600); }
+  .br-var-t { grid-column: 1; font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; line-height: 1.2; color: var(--color-accent); }
+  .br-ok { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #17663a; color: #fff; font-size: 0.85rem; font-weight: 700; }
+
+  .br-agg { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .br-agg li { position: relative; display: grid; padding: 0.45rem 0.85rem; border-radius: 12px; border: 1px dashed rgb(255 255 255 / 0.35); }
+  .br-agg li + li::before { content: '↓'; position: absolute; left: 1.4rem; top: -1.05rem; font-size: 1rem; font-weight: 700; line-height: 1; color: var(--color-accent-soft); }
+  .br-agg-k { font-size: 0.8rem; color: rgb(255 255 255 / 0.65); }
+  .br-agg strong { font-size: 1.05rem; }
+  .br-agg li[data-on] { border-style: solid; border-color: var(--color-paper); background: var(--color-paper); color: var(--color-ink); }
+  .br-agg li[data-on] .br-agg-k { color: var(--color-grey-600); }
+  .br-agg li[data-on] strong { color: var(--color-accent); }
+  .br-agg-d { font-size: 0.88rem; color: var(--color-grey-600); }
+
+  .br-not { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .br-not li { display: grid; grid-template-columns: 2.8rem 1fr; align-items: center; padding: 0.6rem 0.85rem; border-radius: 12px; background: var(--color-paper); color: var(--color-ink); font-weight: 600; }
+  .br-not li span { font-size: 0.82rem; font-weight: 700; color: var(--color-grey-600); }
+  .br-not li[data-fermo] { background: transparent; border: 1px dashed rgb(255 255 255 / 0.4); color: rgb(255 255 255 / 0.85); font-weight: 400; }
+  .br-not li[data-fermo] span { color: #ff8a8f; }
+
+  .br-cat ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.3rem; }
+  .br-cat li { display: inline-flex; align-items: center; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgb(255 255 255 / 0.1); font-size: 0.92rem; font-weight: 600; }
+  .br-cat li:not(:last-child)::after { content: '→'; margin-left: 0.45rem; color: var(--color-accent-soft); }
+  .br-cat li[data-on] { background: var(--color-paper); color: var(--color-accent); }
+  .br-cat p { margin: 0.7rem 0 0; font-size: 0.95rem; color: rgb(255 255 255 / 0.75); }
   .br-min { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .br-min li {
     display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 0.6rem; row-gap: 0.1rem;
@@ -316,8 +404,8 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
   .br-m-pro-t strong { font-size: 1rem; font-weight: 700; }
   .br-m-pro-t span { font-size: 0.95rem; color: rgb(255 255 255 / 0.74); }
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.br-vivo) .br-m .br-m-mock, :global(html.br-vivo) .br-m .br-min { opacity: 0; transform: translateY(1.5rem) scale(0.98); }
-    :global(html.br-vivo) .br-m[data-visto] .br-m-mock, :global(html.br-vivo) .br-m[data-visto] .br-min { opacity: 1; transform: none; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    :global(html.br-vivo) .br-m .br-fig { opacity: 0; transform: translateY(1.5rem) scale(0.98); }
+    :global(html.br-vivo) .br-m[data-visto] .br-fig { opacity: 1; transform: none; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
   }
 
   /* Il filo dei sette momenti, acceso fino a quello in lettura. */
