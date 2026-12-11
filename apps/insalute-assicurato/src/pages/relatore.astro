@@ -33,7 +33,6 @@ for (const slug of deck) {
 const linkDavanti = `${href(base, '/')}?c=${Buffer.from(JSON.stringify({ v: 1, order: deck, chapters })).toString('base64url')}`;
 const etichetta = (slug: string, id: string) => PAGE_REGISTRY.find((p) => p.slug === slug)?.slides.find((x) => x.id === id)?.label ?? id;
 const sezioni = ordine.map((s) => PAGE_REGISTRY.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
-const momento = (_id: string): undefined => undefined;
 ---
 <BaseLayout title={`Note per chi presenta — ${SITE.name}`}>
   <div class="fixed top-0 left-0 right-0 z-50"><Navigation currentPath={currentPath} base={base} /></div>
@@ -55,17 +54,10 @@ const momento = (_id: string): undefined => undefined;
         <h2 class="rel-cap">{s.label}</h2>
         {s.slides.map((x) => {
           const n = NOTE[s.slug]?.[x.id];
-          const m = s.slug === 'momenti' ? momento(x.id) : undefined;
           return (
             <article class="rel-v">
               <h3 class="rel-t">{x.label}</h3>
-              {m ? (
-                <>
-                  <p><strong>Giulia.</strong> {m.cliente.corpo.it}</p>
-                  <p><strong>In banca.</strong> {m.interno.corpo.it}</p>
-                  <p class="rel-se"><strong>Da chiedere.</strong> {m.verifica.it}</p>
-                </>
-              ) : n ? (
+              {n ? (
                 <>
                   <p>{n.dire}</p>
                   {n.attenzione && <p class="rel-at"><strong>Attenzione.</strong> {n.attenzione}</p>}
