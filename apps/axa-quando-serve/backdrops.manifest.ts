@@ -29,8 +29,9 @@ const scena = (id: string, prompt: string, seed: number): AssetSlot => ({
 });
 
 export const assets: AssetSlot[] = [
-  // Copertina: la casa di sera, il segno di Marta sul bancone.
-  scena('cover-sera', 'Night in a family kitchen in a Milan apartment, on a walnut counter a small child-size white chef apron neatly folded with a wooden spoon resting on it, an open cookbook with blurred illustrations, a warm pendant lamp pooling light, a tall window with deep blue night and soft distant city lights', 2711),
+  // Copertina: la sera dello spot, la torta di Marta nel forno (il grembiule da solo
+  // sembrava un fantasma sul telefono, owner 11 dic 2026).
+  scena('cover-sera', 'Night in a family kitchen, a built-in home oven glowing warm amber through its glass door with a round homemade cake baking on the rack, set between flat handleless deep navy blue cabinet doors, in the foreground a walnut counter with a cream ceramic mixing bowl, a dusting of flour and a wooden spoon, dark and calm, minimal', 3822),
   // Apertura, «si giudica quando serve»: il pulsante delle quattro frecce.
   scena('quando-serve', 'Inside a dark car at blue dawn, close view of the red hazard warning button glowing on the dashboard, raindrops on the windshield, blurred amber lights of the road outside, deep navy shadows, calm and tense', 4433),
   // Atto I, la promessa: la sera dello spot, il disegno della bambina.
