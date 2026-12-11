@@ -9,6 +9,7 @@
  * una per area, ognuna riapre il suo momento; la porta che sceglie diventa il
  * tema della mezza giornata di lavoro.
  */
+import bgCover from '../assets/generated/bg/cover-sera.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
@@ -34,6 +35,8 @@ const proposta = [
   { k: { it: 'I vostri team', en: 'Your teams' }, t: { it: 'Chi lo gestisce oggi, al tavolo', en: 'Who runs it today, at the table' } },
   { k: { it: 'Tre ipotesi', en: 'Three hypotheses' }, t: { it: 'Da provare sui vostri dati', en: 'To test on your data' } },
 ];
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgCover = `--bg-src: url('${bgCover.src}')`;
 ---
 <BaseLayout title={ch.title.it}>
   <div class="fixed top-0 left-0 right-0 z-50">
@@ -77,8 +80,8 @@ const proposta = [
     </Slide>
 
     <!-- Firma: slide a sé per contratto co-brand; fallisce il SOFT `i` di proposito. -->
-    <Slide id="slide-signature" bg="inverse" align="center">
-      <div slot="backdrop" class="ex-bg-night"></div>
+    <Slide id="slide-signature" bg="inverse" align="center" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ax-scena" data-lato="c" style={st_bgCover}></div>
       <CoBrand variant="hero" data-reveal />
       <T
         as="p"

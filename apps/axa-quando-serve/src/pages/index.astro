@@ -1,4 +1,5 @@
 ---
+import bgCover from '../assets/generated/bg/cover-sera.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
@@ -20,6 +21,8 @@ const currentPath = Astro.url.pathname;
 const first = CHAPTERS[0];
 const last = CHAPTERS[CHAPTERS.length - 1];
 const n = CHAPTERS.length;
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgCover = `--bg-src: url('${bgCover.src}')`;
 ---
 <BaseLayout title={SITE.name}>
   <div class="fixed top-0 left-0 right-0 z-50">
@@ -31,8 +34,8 @@ const n = CHAPTERS.length;
   <DeckContainer nextHref={href(base, '/' + first.slug)} prevHref={href(base, '/' + last.slug)} zoom>
 
     <!-- ── 0 · Cover ─────────────────────────────────────────────────────── -->
-    <Slide id="slide-cover" bg="inverse" align="center">
-      <div slot="backdrop" class="ex-bg-night"></div>
+    <Slide id="slide-cover" bg="inverse" align="center" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ax-scena" data-lato="c" style={st_bgCover}></div>
       <div class="ex-cover" data-reveal>
         <CoBrand variant="hero" class="ex-cover-lockup" data-reveal />
         <h1 class="ex-cover-title" data-reveal data-reveal-delay="0.1">{SITE.name}</h1>

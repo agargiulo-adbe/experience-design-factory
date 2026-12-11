@@ -636,3 +636,107 @@ html[data-lang="it"] [data-lang-en] { display: none !important; }
 /* All'8:14 il contact center è loro: nessuna tessera Adobe, un segno neutro. */
 .ax-pro--vostro { border-style: dashed; color: var(--ink-note); }
 .ax-pro--vostro strong { color: var(--ink-primary); }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Le scene (Firefly) e il movimento — 11 dic 2026.
+   ═══════════════════════════════════════════════════════════════════════ */
+/* Una scena sotto uno scrim IN TINTA: il notte AXA da sinistra, dove sta il
+   testo, e la foto che respira a destra. Il contrasto si misura sul caso
+   peggiore (audit:ink), non sulla media: a sinistra lo scrim è quasi pieno. */
+.ax-scena { position: absolute; inset: 0; overflow: hidden; background: var(--color-night); }
+.ax-scena::before {
+  content: ''; position: absolute; inset: -2%;
+  background: var(--bg-src) var(--fuoco, center) / cover no-repeat;
+  transform-origin: 60% 50%;
+}
+.ax-scena[data-specchio]::before { scale: -1 1; }
+.ax-scena::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 7, 58, 0.94) 0%, rgba(7, 7, 58, 0.86) 38%, rgba(7, 7, 58, 0.42) 72%, rgba(7, 7, 58, 0.30) 100%),
+    linear-gradient(0deg, rgba(7, 7, 58, 0.55), transparent 40%);
+}
+.ax-scena[data-lato='c']::after {
+  background:
+    radial-gradient(70% 60% at 50% 52%, rgba(7, 7, 58, 0.86), rgba(7, 7, 58, 0.55) 70%, rgba(7, 7, 58, 0.45)),
+    linear-gradient(0deg, rgba(7, 7, 58, 0.6), transparent 50%);
+}
+/* Il respiro della foto: un lentissimo avvicinamento, solo sulla slide attiva. */
+[data-slide]:not([aria-hidden]) .ax-scena::before { animation: ax-respiro 14s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes ax-respiro { from { transform: scale(1.07); } to { transform: scale(1); } }
+
+/* La scena chiara di Elena: la foto a destra, il bianco pieno dove si legge. */
+.ax-carta-scena {
+  background:
+    linear-gradient(90deg, #ffffff 0%, #ffffff 34%, rgba(255, 255, 255, 0.92) 52%, rgba(255, 255, 255, 0.84) 100%),
+    var(--bg-src) 70% center / cover no-repeat,
+    var(--surface-primary);
+}
+
+/* Il segno rosso entra tirato come una firma. */
+[data-slide]:not([aria-hidden]) .ax-segno { animation: ax-segno 760ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both; }
+@keyframes ax-segno { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* Atto I · la chat: prima la domanda, poi la risposta, poi AXA si accende. */
+[data-slide]:not([aria-hidden]) .ax-chat-io { animation: ax-entra-dx 560ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both; }
+[data-slide]:not([aria-hidden]) .ax-chat-ai { animation: ax-entra-sx 560ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms both; }
+[data-slide]:not([aria-hidden]) .ax-chat-l li:first-child { animation: ax-evidenzia 1400ms ease-out 1700ms both; border-radius: 0.3em; }
+@keyframes ax-evidenzia { 0% { background: transparent; } 35% { background: rgba(0, 0, 143, 0.12); } 100% { background: rgba(0, 0, 143, 0.06); } }
+
+/* Atto I · le varianti nascono dalla creatività, una dopo l'altra. */
+[data-slide]:not([aria-hidden]) .ax-var-master { animation: ax-sale 560ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+[data-slide]:not([aria-hidden]) .ax-var-c { animation: ax-sale 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-slide]:not([aria-hidden]) .ax-var-c:nth-child(1) { animation-delay: 750ms; }
+[data-slide]:not([aria-hidden]) .ax-var-c:nth-child(2) { animation-delay: 900ms; }
+[data-slide]:not([aria-hidden]) .ax-var-c:nth-child(3) { animation-delay: 1050ms; }
+[data-slide]:not([aria-hidden]) .ax-var-ok { animation: ax-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 1400ms both; }
+
+/* Atto I · la scheda si compila riga per riga. */
+[data-slide]:not([aria-hidden]) .ax-scheda-l > div { animation: ax-sale 460ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-slide]:not([aria-hidden]) .ax-scheda-l > div:nth-child(1) { animation-delay: 400ms; }
+[data-slide]:not([aria-hidden]) .ax-scheda-l > div:nth-child(2) { animation-delay: 560ms; }
+[data-slide]:not([aria-hidden]) .ax-scheda-l > div:nth-child(3) { animation-delay: 720ms; }
+[data-slide]:not([aria-hidden]) .ax-scheda-l > div:nth-child(4) { animation-delay: 880ms; }
+
+/* Atto II · gli avvisi arrivano uno alla volta; l'offerta resta indietro. */
+[data-slide]:not([aria-hidden]) .ax-notif { animation: ax-cala 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-slide]:not([aria-hidden]) .ax-notif:nth-child(1) { animation-delay: 400ms; }
+[data-slide]:not([aria-hidden]) .ax-notif:nth-child(2) { animation-delay: 800ms; }
+[data-slide]:not([aria-hidden]) .ax-notif:nth-child(3) { animation-delay: 1200ms; }
+[data-slide]:not([aria-hidden]) .ax-notif:nth-child(4) { animation-delay: 1600ms; }
+[data-slide]:not([aria-hidden]) .ax-notif--no { animation: ax-trattenuta 900ms ease-out 2200ms both; }
+@keyframes ax-trattenuta { from { opacity: 0; translate: 0 -8px; } 60% { opacity: 1; translate: 0 0; } to { opacity: 0.85; } }
+
+/* Atto II · i minuti: il filo del tempo si stende sotto ogni ora. */
+.ax-minuto { position: relative; }
+[data-slide]:not([aria-hidden]) .ax-minuto[data-substep-active] { animation: ax-sale 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Atto III · la catena si accende anello dopo anello, fino al piano cresciuto. */
+[data-slide]:not([aria-hidden]) .ax-catena-l li { animation: ax-sale 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-slide]:not([aria-hidden]) .ax-catena-l li:nth-child(1) { animation-delay: 300ms; }
+[data-slide]:not([aria-hidden]) .ax-catena-l li:nth-child(2) { animation-delay: 420ms; }
+[data-slide]:not([aria-hidden]) .ax-catena-l li:nth-child(3) { animation-delay: 540ms; }
+[data-slide]:not([aria-hidden]) .ax-catena-l li:nth-child(4) { animation-delay: 660ms; }
+[data-slide]:not([aria-hidden]) .ax-catena-l li:nth-child(5) { animation-delay: 780ms; }
+[data-slide]:not([aria-hidden]) .ax-catena-l li:nth-child(6) { animation-delay: 900ms; }
+[data-slide]:not([aria-hidden]) .ax-catena-l li:nth-child(7) { animation-delay: 1020ms; }
+
+/* Il finale · le porte si aprono in fila. */
+[data-slide]:not([aria-hidden]) .ax-porte li { animation: ax-sale 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-slide]:not([aria-hidden]) .ax-porte li:nth-child(1) { animation-delay: 350ms; }
+[data-slide]:not([aria-hidden]) .ax-porte li:nth-child(2) { animation-delay: 470ms; }
+[data-slide]:not([aria-hidden]) .ax-porte li:nth-child(3) { animation-delay: 590ms; }
+[data-slide]:not([aria-hidden]) .ax-porte li:nth-child(4) { animation-delay: 710ms; }
+[data-slide]:not([aria-hidden]) .ax-porte li:nth-child(5) { animation-delay: 830ms; }
+
+/* Il sogno di Marta: il filo rosso si allunga. */
+.ax-sogno { position: relative; border-left-color: transparent; }
+.ax-sogno::before { content: ''; position: absolute; left: -1px; top: 0; bottom: 0; width: 3px; background: var(--color-axa-red); transform-origin: top; }
+[data-slide]:not([aria-hidden]) .ax-sogno::before { animation: ax-filo 900ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both; }
+@keyframes ax-filo { from { scale: 1 0; } to { scale: 1 1; } }
+
+@keyframes ax-sale { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes ax-cala { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes ax-entra-dx { from { opacity: 0; translate: 18px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes ax-entra-sx { from { opacity: 0; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes ax-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }

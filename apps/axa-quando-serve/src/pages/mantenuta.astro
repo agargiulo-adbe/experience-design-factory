@@ -7,6 +7,8 @@
  * Nessun numero di risultato: la catena mostra che cosa si misura, non quanto
  * (un numero che sembra misurato o ha una fonte o non si scrive).
  */
+import bgAtto from '../assets/generated/bg/atto-mantenuta.webp';
+import bgGiro from '../assets/generated/bg/giro.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
@@ -35,6 +37,10 @@ const catena = [
   { it: 'Liquidazione', en: 'Settlement' },
   { it: 'Piano cresciuto', en: 'Plan grown' },
 ];
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgGiro = `--bg-src: url('${bgGiro.src}')`;
 ---
 <BaseLayout title={ch.title.it}>
   <div class="fixed top-0 left-0 right-0 z-50">
@@ -43,8 +49,8 @@ const catena = [
 
   <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
 
-    <Slide id="slide-atto" bg="inverse" align="left">
-      <div slot="backdrop" class="ex-bg-night"></div>
+    <Slide id="slide-atto" bg="inverse" align="left" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ax-scena" data-specchio style={st_bgAtto}></div>
       <Atto n={A.n} it={A.it} en={A.en} fraseIt="Un sinistro chiuso bene non chiude la storia. La fa crescere." fraseEn="A claim closed well does not end the story: it makes it grow." />
     </Slide>
 
@@ -70,8 +76,8 @@ const catena = [
       </div>
     </Slide>
 
-    <Slide id="slide-giro" bg="inverse" align="left">
-      <div slot="backdrop" class="ex-bg-night"></div>
+    <Slide id="slide-giro" bg="inverse" align="left" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ax-scena" style={st_bgGiro}></div>
       <div class="ax-giro" data-reveal>
         <div class="ax-giro-t">
           <T as="h2" class="ax-giro-h" it="La promessa si fa nello spot e si mantiene nel sinistro" en="The promise is made in the ad and kept in the claim" />

@@ -7,6 +7,7 @@
  * desiderio che regge la storia è di sua figlia Marta (la scuola di cucina),
  * acceso dallo spot della campagna. Il nome non è «Chiara»: è quello della CEO.
  */
+import bgElena from '../assets/generated/bg/elena-mattino.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
@@ -26,6 +27,8 @@ const chi = [
   { it: 'Cliente AXA da sei anni, con un agente', en: 'AXA customer for six years, through an agent' },
   { it: 'Auto e casa assicurate', en: 'Car and home insured' },
 ];
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgElena = `--bg-src: url('${bgElena.src}')`;
 ---
 <BaseLayout title={ch.title.it}>
   <div class="fixed top-0 left-0 right-0 z-50">
@@ -34,8 +37,8 @@ const chi = [
 
   <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
 
-    <Slide id="slide-elena" bg="primary" align="left">
-      <div slot="backdrop" class="ex-bg-paper"></div>
+    <Slide id="slide-elena" bg="primary" align="left" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ex-bg-paper ax-carta-scena" style={st_bgElena}></div>
       <div class="ax-elena" data-reveal>
         <div class="ax-elena-chi">
           <h2 class="ax-elena-n">Elena</h2>

@@ -50,19 +50,19 @@ const att = MOMENTI[attivo - 1];
 ---
 <div class:list={['ru', grande ? 'ru--grande' : 'ru--compatta', cls]} data-attivo={attivo} data-ritorno={ritorno ? '' : undefined} data-display>
   <svg class="ru-svg" viewBox={`0 0 ${VW} 100`} aria-hidden="true">
-    {archi.map((a) => (
-      <path d={a.d} class="ru-arco" data-ritorno={a.ritorno ? '' : undefined} />
+    {archi.map((a, i) => (
+      <path d={a.d} class="ru-arco" pathLength="1" style={`--i:${i}`} data-ritorno={a.ritorno ? '' : undefined} />
     ))}
     {MOMENTI.map((m, i) => {
       const p = pt(i, R);
-      return <circle cx={p.x} cy={p.y} r={grande ? 3.4 : 4.6} class="ru-nodo" data-on={attivo === i + 1 ? '' : undefined} data-fatto={attivo > i + 1 ? '' : undefined} />;
+      return <circle cx={p.x} cy={p.y} r={grande ? 3.4 : 4.6} class="ru-nodo" style={`--i:${i}`} data-on={attivo === i + 1 ? '' : undefined} data-fatto={attivo > i + 1 ? '' : undefined} />;
     })}
   </svg>
 
   {MOMENTI.map((m, i) => {
     const p = pt(i, R);
     return (
-      <span class="ru-num" style={`left:${px(p.x)}%;top:${p.y}%`} data-on={attivo === i + 1 ? '' : undefined} aria-hidden="true">{Number(m.n)}</span>
+      <span class="ru-num" style={`left:${px(p.x)}%;top:${p.y}%;--i:${i}`} data-on={attivo === i + 1 ? '' : undefined} aria-hidden="true">{Number(m.n)}</span>
     );
   })}
 
@@ -70,7 +70,7 @@ const att = MOMENTI[attivo - 1];
     const p = pt(i, RL);
     const lato = p.x > CX + 8 ? 'dx' : p.x < CX - 8 ? 'sx' : 'c';
     return (
-      <div class="ru-eti" data-lato={lato} style={`left:${px(p.x)}%;top:${p.y}%`}>
+      <div class="ru-eti" data-lato={lato} style={`left:${px(p.x)}%;top:${p.y}%;--i:${i}`}>
         <T as="span" class="ru-eti-t" it={m.short.it} en={m.short.en} />
         <T as="span" class="ru-eti-c" it={m.canale.it} en={m.canale.en} />
       </div>
@@ -96,7 +96,8 @@ const att = MOMENTI[attivo - 1];
   .ru--grande { aspect-ratio: 1.5; }
   .ru-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .ru-arco { fill: none; stroke: var(--line-default); stroke-width: 0.9; stroke-linecap: round; }
-  .ru-arco[data-ritorno] { stroke: var(--color-accent); stroke-width: 1.3; stroke-dasharray: 2.2 1.6; }
+  /* Con pathLength="1" il tratteggio si misura in frazioni dell'arco. */
+  .ru-arco[data-ritorno] { stroke: var(--color-accent); stroke-width: 1.3; stroke-dasharray: 0.07 0.05; }
   .ru[data-ritorno] .ru-arco[data-ritorno] { stroke: var(--color-axa-red); stroke-width: 1.8; stroke-dasharray: none; }
   .ru-nodo { fill: var(--surface-primary); stroke: var(--color-accent); stroke-width: 0.9; }
   .ru-nodo[data-fatto] { fill: var(--color-grey-200); }
@@ -134,6 +135,21 @@ const att = MOMENTI[attivo - 1];
   }
   .ru-centro--persona .ru-elena { width: 14cqi; height: 14cqi; font-size: 7cqi; }
   .ru-centro--persona .ru-centro-t { font-size: clamp(0.9rem, 2.2cqi, 1.5rem); }
+
+  /* IL GESTO DEL DECK: la ruota si disegna arco dopo arco quando la slide entra.
+     Lo stato di BASE è quello finale (ruota intera): l'animazione esiste solo
+     sulla slide attiva, quindi screenshot, PDF e «riduci movimento» vedono la
+     ruota completa. L'arco di ritorno arriva per ultimo, ed è il punto. */
+  :global([data-slide]:not([aria-hidden])) .ru-arco { stroke-dasharray: 1; animation: ru-traccia 520ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 110ms + 120ms); }
+  :global([data-slide]:not([aria-hidden])) .ru-arco[data-ritorno] { stroke-dasharray: 0.07 0.05; animation: ru-appare 700ms ease-out both; animation-delay: 950ms; }
+  :global([data-slide]:not([aria-hidden])) .ru--grande[data-ritorno] .ru-arco[data-ritorno] { stroke-dasharray: 1; animation: ru-traccia 1100ms cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: 1000ms; }
+  :global([data-slide]:not([aria-hidden])) .ru-nodo, :global([data-slide]:not([aria-hidden])) .ru-num { animation: ru-appare 380ms ease-out both; animation-delay: calc(var(--i) * 110ms + 60ms); }
+  :global([data-slide]:not([aria-hidden])) .ru-eti { animation: ru-sale 520ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 110ms + 220ms); }
+  :global([data-slide]:not([aria-hidden])) .ru-nodo[data-on] { animation: ru-acceso 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 700ms; transform-box: fill-box; transform-origin: center; }
+  @keyframes ru-traccia { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes ru-appare { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ru-sale { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes ru-acceso { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
 
   /* Su fondo scuro la ruota riprende gli inchiostri chiari. */
   :global(.ex-on-dark) .ru-arco, :global([data-slide].bg-\[var\(--surface-inverse\)\]) .ru-arco { stroke: rgba(170, 182, 255, 0.35); }

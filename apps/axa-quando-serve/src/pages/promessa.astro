@@ -7,6 +7,7 @@
  *       tipografici: la creatività vera della campagna non si proietta);
  *   03  la scheda che l'agente vede in agenzia.
  */
+import bgAtto from '../assets/generated/bg/atto-promessa.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
@@ -30,6 +31,8 @@ const varianti = [
   { pub: { it: 'Giovani coppie · Torino', en: 'Young couples · Turin' }, t: { it: 'La prima casa inizia oggi', en: 'The first home starts today' } },
   { pub: { it: 'Over 55 · Roma', en: 'Over 55 · Rome' }, t: { it: 'Il momento per pensarci è adesso', en: 'The time to think about it is now' } },
 ];
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
 ---
 <BaseLayout title={ch.title.it}>
   <div class="fixed top-0 left-0 right-0 z-50">
@@ -38,8 +41,8 @@ const varianti = [
 
   <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
 
-    <Slide id="slide-atto" bg="inverse" align="left">
-      <div slot="backdrop" class="ex-bg-night"></div>
+    <Slide id="slide-atto" bg="inverse" align="left" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ax-scena" style={st_bgAtto}></div>
       <Atto n={A.n} it={A.it} en={A.en} fraseIt="Lo spot promette che il futuro inizia dai sogni. Elena ci crede, per sua figlia." fraseEn="The ad promises that the future starts from dreams. Elena believes it, for her daughter." />
     </Slide>
 

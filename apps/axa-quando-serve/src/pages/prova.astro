@@ -7,6 +7,7 @@
  *   · i giorni dopo, sul telefono di Elena: gli avvisi arrivano, l'offerta no.
  * All'8:14 non c'è un prodotto Adobe: il contact center è loro, e lo si dice.
  */
+import bgAtto from '../assets/generated/bg/atto-prova.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
@@ -37,6 +38,8 @@ const avvisi = [
   { ora: 'gio', it: 'Perizia fatta, liquidazione in corso', en: 'Appraisal done, settlement in progress' },
   { ora: 'lun', it: 'Liquidazione accreditata', en: 'Settlement paid' },
 ];
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
 ---
 <BaseLayout title={ch.title.it}>
   <div class="fixed top-0 left-0 right-0 z-50">
@@ -45,8 +48,8 @@ const avvisi = [
 
   <DeckContainer nextHref={href(base, nextSlug(SLUG))} prevHref={href(base, prevSlug(SLUG))} zoom>
 
-    <Slide id="slide-atto" bg="inverse" align="left">
-      <div slot="backdrop" class="ex-bg-night"></div>
+    <Slide id="slide-atto" bg="inverse" align="left" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ax-scena" data-specchio style={st_bgAtto}></div>
       <Atto n={A.n} it={A.it} en={A.en} fraseIt="Lunedì mattina, sulla strada per il corso di cucina, l’auto si ferma." fraseEn="Monday morning, on the way to cooking class, the car breaks down." />
     </Slide>
 

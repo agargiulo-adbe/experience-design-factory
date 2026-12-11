@@ -7,6 +7,7 @@
  * invece di una piattaforma si racconta un anno di una loro cliente.
  * Chi riceve non ci conosce: niente nomi di prodotto qui, arrivano nella ruota.
  */
+import bgQuando from '../assets/generated/bg/quando-serve.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
@@ -25,6 +26,8 @@ const tre = [
   { k: { it: 'Percorsi', en: 'Journeys' }, t: { it: 'Ogni canale sa che cosa è successo sugli altri', en: 'Every channel knows what happened on the others' } },
   { k: { it: 'Misura', en: 'Measurement' }, t: { it: 'Che cosa ha funzionato, dallo spot al sinistro', en: 'What worked, from the ad to the claim' } },
 ];
+/* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
+const st_bgQuando = `--bg-src: url('${bgQuando.src}')`;
 ---
 <BaseLayout title={ch.title.it}>
   <div class="fixed top-0 left-0 right-0 z-50">
@@ -49,8 +52,8 @@ const tre = [
       </div>
     </Slide>
 
-    <Slide id="slide-perche" bg="inverse" align="left">
-      <div slot="backdrop" class="ex-bg-night"></div>
+    <Slide id="slide-perche" bg="inverse" align="left" data-made-with="Adobe Firefly" data-made-with-for="sfondo">
+      <div slot="backdrop" class="ax-scena" style={st_bgQuando}></div>
       <div class="ax-perche" data-reveal>
         <span class="ax-segno" aria-hidden="true"></span>
         <T as="h2" class="ax-perche-t" it="Un’assicurazione si giudica quando serve" en="An insurer is judged when it is needed" />
