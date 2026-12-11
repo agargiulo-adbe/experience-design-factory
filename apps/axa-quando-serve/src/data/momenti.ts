@@ -27,8 +27,14 @@
  *  · che Marketing Cloud va sostituito: è una scelta della direzione in sala.
  *
  * Nomi di prodotto verificati il 3 dic 2026 (fonti interne + Experience League).
- * Il connettore Service Cloud → AEP è documentato, la sua latenza no: il momento
- * 05 non promette il tempo reale.
+ * Il contact center è GIÀ LORO (Salesforce Service Cloud, premiato): all'8:14 nessun
+ * prodotto Adobe, e CJA ne legge i dati via il connettore Service Cloud (sorgente,
+ * documentato). La prima stesura metteva «AEP porta il contesto nel loro Salesforce»:
+ * il connettore documentato è in ENTRATA, non verso la scrivania dell'operatore.
+ * Correzione del consulente di soluzione, 11 dic 2026.
+ *
+ * AEM (Assets, Sites, Forms) NON compare nelle slide: entra a domanda, e il sito
+ * italiano è su Liferay. La riga «Il filo» per ogni momento sta nel dossier.
  */
 
 export type Atto = 'promessa' | 'prova' | 'mantenuta';
@@ -95,8 +101,8 @@ export const MOMENTI: Momento[] = [
     short: { it: 'Chiama', en: 'Calls' },
     canale: { it: 'Telefono', en: 'Phone' },
     elena: { it: 'L’operatrice sa già dove si era fermata. Il carro attrezzi parte', en: 'The agent already knows where she stopped. The tow truck is on its way' },
-    axa: { it: 'Il contesto arriva nel Salesforce del contact center, senza un’altra schermata', en: 'The context reaches the contact centre’s Salesforce, with no extra screen' },
-    prodotto: 'Adobe Experience Platform',
+    axa: { it: 'Il contact center è già vostro: CJA ne legge i dati, e il percorso diventa uno', en: 'The contact centre is already yours: CJA reads its data, and the journey becomes one' },
+    prodotto: 'Customer Journey Analytics',
   },
   {
     n: '06', atto: 'prova', porta: 'sinistro',
@@ -123,6 +129,6 @@ export const PORTE: { k: Porta; it: string; en: string; q: { it: string; en: str
   { k: 'trovare', it: 'Farsi trovare', en: 'Being found', q: { it: 'Dove AXA compare nelle risposte AI', en: 'Where AXA appears in AI answers' }, prodotti: 'Adobe Brand Visibility', href: 'promessa/#slide-m-01' },
   { k: 'contenuti', it: 'La campagna su misura', en: 'The campaign, tailored', q: { it: 'Una variante per ogni pubblico', en: 'A variant for every audience' }, prodotti: 'GenStudio · Firefly', href: 'promessa/#slide-m-02' },
   { k: 'conoscere', it: 'Conoscere il cliente', en: 'Knowing the customer', q: { it: 'Un profilo per chi lo incontra', en: 'One profile for whoever meets them' }, prodotti: 'Real-Time CDP', href: 'promessa/#slide-m-03' },
-  { k: 'sinistro', it: 'Il sinistro', en: 'The claim', q: { it: 'Dalla denuncia alla liquidazione', en: 'From claim to settlement' }, prodotti: 'Journey Optimizer · Experience Platform', href: 'prova/#slide-minuti' },
-  { k: 'misura', it: 'La misura', en: 'Measurement', q: { it: 'Che cosa ha reso, e perché', en: 'What paid off, and why' }, prodotti: 'Customer Journey Analytics · Marketing Campaign Analytics', href: 'mantenuta/#slide-m-07' },
+  { k: 'sinistro', it: 'Il sinistro', en: 'The claim', q: { it: 'Dalla denuncia alla liquidazione', en: 'From claim to settlement' }, prodotti: 'Customer Journey Analytics · Journey Optimizer', href: 'prova/#slide-minuti' },
+  { k: 'misura', it: 'La misura', en: 'Measurement', q: { it: 'Che cosa ha reso, e perché', en: 'What paid off, and why' }, prodotti: 'Customer Journey Analytics · Marketing Campaign Analytics · Coworker', href: 'mantenuta/#slide-m-07' },
 ];
