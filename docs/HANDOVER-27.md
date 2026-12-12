@@ -100,6 +100,16 @@ né che l'AI nel contact center è nuova (è premiata), né che Marketing Cloud 
 - Stato d'account (riservato, in `docs/AXA/ACCOUNT.md`): preview mandata ad AD e SC l'11 dic; c'è un
   invito dell'AD del 9 dic per il check della storia con la Head of Service Operations.
 
+### 45.6 Il 12 dic: la pagina del telefono, lo stitching, /umanizza e la coerenza del racconto (`b0c7d86b` → `0f22e229`)
+- **03 racconta lo stitching** (`b0c7d86b`): anonima dopo l'annuncio → login nell'area clienti → un profilo solo, sopra la scheda dell'agente. Tolto «Assistente AI» dai canali: AXA non vede le domande fatte a un'AI esterna. Verificato su Experience League (Identity Service, linking logic).
+- **`/breve/`, la pagina del telefono** (`6369ec32`, `6875c05d`, `9dc75836`): come Intesa, un telefono non apre il deck (`RinvioTelefono`) ma una storia da sfogliare. Le figure sono **HTML scritte per il telefono**, non miniature (a 9px non si leggevano): memoria `telefono-figure-native`. Copertina nuova (forno acceso con la torta di Marta, Firefly seme 3822). Misurata a 320-430 × 640-664.
+- **`/umanizza` giro 0** (`e198ed37`): tredici stringhe, deck e breve sulla stessa fonte. SOFT 2 → 0, telai 1 → 0.
+- **Coerenza E2E chiesta dall'owner** (`a7222a83`, `7d08fe94`): ⚠️ «segue per un anno» con sette momenti in sei settimane, e un corso di cucina mai introdotto. Ora un anno vero (nov spot → sabato in agenzia → **febbraio, sabato 9:10, tamponamento** sulla strada del corso → marzo sinistro chiuso → nov campagna dopo); il corso sta nella slide di Elena; **sinistro, non guasto** (il guasto non ha denuncia né liquidazione); «la denuncia si perde» rimessa com'era, perché è il difetto delle recensioni di My AXA; il 05 è del **contact center del cliente**, senza prodotto Adobe (`prodotto?`/`funzione?` facoltativi in `momenti.ts`); l'offerta trattenuta è l'aumento del piano; la misura su due livelli (campagna in aggregato, percorso di Elena). Le decisioni stanno nel commento di testa di `momenti.ts`.
+- **Il carro attrezzi non parte in un minuto** (`7d08fe94`): alle 9:15 «fra mezz'ora», arrivato alle 9:45. Titolo «Cinque minuti dall'urto al carro attrezzi in arrivo».
+- **Sfondo specchiato tagliato a sinistra**: `.ax-scena[data-specchio]::before` ereditava `transform-origin: 60% 50%`; ora `50% 50%`.
+- **R13** (`0f22e229`): «Chi ha milioni di clienti, con Adobe parla a ciascuno».
+- **Dossier** riallineato (`docs/AXA/dossier_*.py`, git-ignorati) e **applicato su Supabase il 12 dic**, verificato in sola lettura; share token invariato. Registro del giro: `docs/AXA/UMANIZZA-2026-12-11.md`.
+
 **Aperto** (backlog, Parte 2): ⚠️ **panel review mai lanciata** (P0), prima del check con la Head of
-Service Operations e del check interno del 14 gen 2027. Poi: scene sulle slide dei momenti (oggi solo figure su carta); `audit:ritmo` 4/18
+Service Operations e del check interno del 14 gen 2027. Poi: chiedere al SC **su quale strumento l'agente vede in agenzia il profilo RTCDP** (il 03 lo dà per fatto); scene sulle slide dei momenti (oggi solo figure su carta); `audit:ritmo` 4/18
 perché le scene sono sfondi CSS; riverificare a gennaio che cosa è in onda della campagna.

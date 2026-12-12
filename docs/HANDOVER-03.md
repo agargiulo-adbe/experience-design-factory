@@ -5,6 +5,9 @@
 
 ## 11. Change log recente
 
+### 2026-12-12 · AXA: la pagina del telefono, lo stitching, /umanizza e un anno vero (`b0c7d86b`, `6369ec32`, `6875c05d`, `9dc75836`, `e198ed37`, `a7222a83`, `7d08fe94`, `0f22e229`)
+- `/breve/` per il telefono con figure HTML native; 03 racconta lo stitching; giro 0 di `/umanizza`; la coerenza E2E chiesta dall'owner (un anno vero, il corso di cucina introdotto, sinistro e non guasto, il carro attrezzi «fra mezz'ora»); sfondo specchiato non più tagliato; titolo R13. Dossier applicato su Supabase il 12. Dettaglio in §45.6 (Parte 27). ⚠️ Panel ancora mancante (P0).
+
 ### 2026-12-11 (sera) · AXA: il passo «In AXA» si apre davvero, m-01 mostra il lato AXA; il deploy scende da 774 a 181 MB; CI senza errori di tipo (`ba168921`, `4db0c977`, `4523ee0b`, `ea4fba60`)
 - **AXA, critica Impeccable della slide 01/07 e correzioni** (`ba168921`, §45.5 Parte 27). ⚠️ La skin **non nascondeva mai** la banda «In AXA» prima del passo: il motore scrive `data-substep-active`, la pelle non lo leggeva, e il primo clic del relatore non cambiava nulla sulle cinque slide con `Lati`. Ora la banda e ciò che le appartiene (`.ax-dopo`) entrano col passo (solo con movimento ammesso). m-01: titolo in due frasi, h3 che dice che cosa fa Brand Visibility, risposta numerata con «un'altra compagnia», pannello «Le domande che AXA segue» (stato, nessun numero). `Lati`: numero come testo, pillola senza bordo con la **funzione** del prodotto (campo nuovo `funzione` in `momenti.ts`).
 - **Due difetti di strumenti**: `utils/coda.ts` inglobava il tag appena inserito quando la frase prima dei due punti era breve (a schermo `class="ex-frase">`); `scripts/wrap-audit.ts` prendeva «AI.» a fine periodo per la preposizione «ai» (ora non segnala una parola che chiude il periodo né una sigla in maiuscolo).
