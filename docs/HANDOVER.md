@@ -1,6 +1,6 @@
 # HANDOVER — Experience Design Factory
 
-> Documento di passaggio di consegne. Stato al **2026-12-12**.
+> Documento di passaggio di consegne. Stato al **2026-12-14**.
 > Lingua: italiano per la narrativa, inglese per path/comandi/nomi prodotto.
 > Companion di `CLAUDE.md` (guida agente, sempre valida) e delle memorie in
 > `~/.claude/projects/.../memory/`. Se una cosa qui contraddice il codice, **vince il codice** —
@@ -9,6 +9,8 @@
 > **Nuova sessione CC:** l'indice/ordine di lettura è in `docs/README.md`. Leggere **tutti** i
 > `.md` costa ~43k token su 28 parti (ok). **Non** aprire mai i `.pptx`/`.mp4` in `docs/` (binari giganti,
 > git-ignored, non presenti in un clone pulito) — i fatti utili sono già distillati qui (§5.3).
+>
+> 🧳 **Il 13 e il 14 dicembre nessun commit sulla Factory**: il lavoro di quei giorni è operativo d'account, fuori dagli handover per regola (`docs/CLAUDE.md`). Backlog invariato (change log, Parte 3).
 >
 > 📱 **Il 12 dicembre AXA «Quando serve» prende la pagina del telefono e un racconto coerente** (change log, Parte 3 · §45.6, Parte 27): `/breve/` con figure HTML scritte per il telefono, lo stitching nel 03, il giro 0 di `/umanizza`, e una storia su un anno vero (sinistro a febbraio sulla strada del corso di cucina, carro attrezzi «fra mezz'ora»). Dossier applicato su Supabase. ⚠️ Panel mancante (P0 in Parte 2).
 >
