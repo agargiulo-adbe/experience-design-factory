@@ -5,8 +5,9 @@
 
 ## 11. Change log recente
 
-### 2026-12-13 / 14 · nessun commit sulla Factory
-- Solo lavoro operativo d'account in `docs/` (git-ignorato, fuori dagli handover per regola). Backlog verificato e invariato: in testa i panel mancanti di AXA e «Connessioni Intelligenti»; il working tree ha ancora il lavoro non committato della voce P1.
+### 2026-12-13 / 14 · nessun commit sulla Factory; pulizia del backlog
+- Solo lavoro operativo d'account in `docs/` (git-ignorato, fuori dagli handover per regola).
+- Backlog ripulito: **da 21 a 3 P0** (panel di AXA e di «Connessioni Intelligenti», decisione TIM). Chiuse perché superate dalla data: l'invito e il Solutions Consultant per la stanza Intesa del 19 nov, e la copia offline per la stessa sala. Declassate a P1 le altre 17 P0 legate a stanze passate (Intesa, BPER, InSalute, «Ciascuno conta», UniCredit POD, Prospettiva Sales, Poste, vetrina e Atelier): ora in testa alla Parte 10. Nessun esito di stanza è stato inventato: dove manca, la voce chiede di registrarlo.
 
 ### 2026-12-12 · AXA: la pagina del telefono, lo stitching, /umanizza e un anno vero (`b0c7d86b`, `6369ec32`, `6875c05d`, `9dc75836`, `e198ed37`, `a7222a83`, `7d08fe94`, `0f22e229`)
 - `/breve/` per il telefono con figure HTML native; 03 racconta lo stitching; giro 0 di `/umanizza`; la coerenza E2E chiesta dall'owner (un anno vero, il corso di cucina introdotto, sinistro e non guasto, il carro attrezzi «fra mezz'ora»); sfondo specchiato non più tagliato; titolo R13. Dossier applicato su Supabase il 12. Dettaglio in §45.6 (Parte 27). ⚠️ Panel ancora mancante (P0).
