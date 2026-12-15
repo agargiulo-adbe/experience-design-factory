@@ -4,17 +4,21 @@ import MadeWith from '@edf/core/blocks/MadeWith.astro';
 import DeckTelemetry from '@edf/core/blocks/immersive/DeckTelemetry.astro';
 import '../styles/global.css';
 import SocialMeta from '@edf/core/blocks/SocialMeta.astro';
+import RinvioTelefono from '@edf/core/blocks/immersive/RinvioTelefono.astro';
 
 interface Props {
   title: string;
   description?: string;
   pageSolutions?: string[];
+  /** Un telefono che apre questa pagina va qui (percorso relativo al base, es. '/breve'). */
+  rinvia?: string;
 }
 
 const {
   title,
   description = 'Experience Atelier — every opportunity deserves its own experience. The factory behind the Experience Designs, and the plan to make it an Adobe capability.',
   pageSolutions,
+  rinvia,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -27,6 +31,7 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {rinvia && <RinvioTelefono destinazione={`${base.replace(/\/?$/, '/')}${rinvia.replace(/^\//, '').replace(/\/?$/, '/')}`} />}
     <meta name="description" content={description} />
     <title>{title === 'Experience Atelier' ? title : `${title} | Experience Atelier`}</title>
     <link rel="icon" type="image/svg+xml" href={`${base.replace(/\/?$/, '/')}favicon.svg`} />

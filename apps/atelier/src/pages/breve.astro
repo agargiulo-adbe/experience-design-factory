@@ -178,7 +178,7 @@ const perTipo = (t: string) => parete.filter((c) => c.tipo === t);
       <T as="p" en="The full version is built for a large screen: two minutes, six slides." it="La versione completa è pensata per uno schermo grande: due minuti, sei slide." fr="La version complète est pensée pour un grand écran : deux minutes, six slides." class="bv-l" />
       <div class="bv-az">
         <a class="bv-btn bv-btn--pieno" href={mandami}><T en="Email me the link" it="Mandami il link per email" fr="M’envoyer le lien par e-mail" /></a>
-        <a class="bv-btn" href={href(base, '/exec')}><T en="Open it here anyway" it="Aprila qui comunque" fr="L’ouvrir ici quand même" /></a>
+        <a class="bv-btn" href={href(base, '/exec')} data-apri-comunque><T en="Open it here anyway" it="Aprila qui comunque" fr="L’ouvrir ici quand même" /></a>
       </div>
     </section>
 
@@ -191,6 +191,12 @@ const perTipo = (t: string) => parete.filter((c) => c.tipo === t);
 
 <script is:inline>
   (function () {
+    /* «Aprila qui comunque»: il rinvio del telefono non scatta più per questa sessione. */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('[data-apri-comunque]');
+      if (!a) return;
+      try { sessionStorage.setItem('edf:apri-comunque', '1'); } catch (_) {}
+    });
     if (!('IntersectionObserver' in window)) return;
     document.documentElement.classList.add('bv-vivo');
     var io = new IntersectionObserver(function (voci) {
