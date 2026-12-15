@@ -11,6 +11,7 @@ import LangToggle from '@edf/core/blocks/i18n/LangToggle.astro';
 import T from '@edf/core/blocks/i18n/T.astro';
 import { href } from '@edf/core/utils/url.js';
 import { getImage } from 'astro:assets';
+import anteprimaExec from '../assets/sintesi/exec-parete.jpg';
 import {
   COSA, COPERTINA_SOTTO, NUMERI, FORME, FORME_TITOLO, LIVELLI, MOTORE, WAVE, PIANO, CHIUSA, PARETE, LIVE,
 } from '../data/sintesi';
@@ -25,6 +26,8 @@ const parete = await Promise.all(PARETE.map(async (c) => {
   const img = await getImage({ src, width: 560, format: 'webp', quality: 76 });
   return { ...c, src: img.src };
 }));
+/* L'ultima schermata mostra il deck vero in un portatile, come AXA: la slide della parete. */
+const anteprima = await getImage({ src: anteprimaExec, width: 720, format: 'webp', quality: 80 });
 const perTipo = (t: string) => parete.filter((c) => c.tipo === t);
 ---
 <BaseLayout
@@ -174,6 +177,10 @@ const perTipo = (t: string) => parete.filter((c) => c.tipo === t);
 
     <!-- LA CHIUSA -->
     <section class="bv-pg bv-fine" data-scena aria-labelledby="bv-fine-t">
+      <div class="bv-pc" aria-hidden="true">
+        <div class="bv-pc-schermo"><img src={anteprima.src} alt="" width="720" height="405" loading="lazy" decoding="async" /></div>
+        <div class="bv-pc-base"></div>
+      </div>
       <T as="h2" id="bv-fine-t" en={CHIUSA.titolo.en} it={CHIUSA.titolo.it} fr={CHIUSA.titolo.fr} class="bv-h bv-h--fine" />
       <T as="p" en="The full version is built for a large screen: two minutes, six slides." it="La versione completa è pensata per uno schermo grande: due minuti, sei slide." fr="La version complète est pensée pour un grand écran : deux minutes, six slides." class="bv-l" />
       <div class="bv-az">
@@ -207,13 +214,13 @@ const perTipo = (t: string) => parete.filter((c) => c.tipo === t);
 </script>
 
 <style>
-  :global(html:has(.bv)) { scroll-snap-type: y proximity; overflow-x: clip; background: var(--color-carbone); }
+  :global(html:has(.bv)) { scroll-snap-type: y mandatory; overflow-x: clip; background: var(--color-carbone); }
   .bv { color: var(--color-avorio); font-family: var(--font-body); font-size: 1rem; line-height: 1.5; background: var(--color-carbone); }
   .bv ::selection { background: var(--color-champagne); color: var(--color-carbone); }
   .bv :global(p) { margin: 0; }
   .bv-pg {
     --bv-barra: calc(100lvh - 100svh);
-    position: relative; min-height: 100svh; scroll-snap-align: start;
+    position: relative; min-height: 100svh; min-height: 100lvh; scroll-snap-align: start; scroll-snap-stop: always;
     padding: max(2rem, env(safe-area-inset-top)) 1.25rem calc(max(2rem, env(safe-area-inset-bottom)) + var(--bv-barra, 0px));
     display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;
   }
@@ -239,7 +246,8 @@ const perTipo = (t: string) => parete.filter((c) => c.tipo === t);
   .bv-cop-in {
     position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
     padding: max(1.1rem, env(safe-area-inset-top)) 1.25rem calc(max(2rem, env(safe-area-inset-bottom)) + var(--bv-barra, 0px));
-    min-height: 100svh;
+    /* Riempie la pagina (flex: 1) e non ha un'altezza minima sua: con il padding
+       sommato sforava di 22px, e con lo scroll a pagine la pagina dopo partiva tardi. */
   }
   .bv-cop-su { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .bv-marca { font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
@@ -323,6 +331,30 @@ const perTipo = (t: string) => parete.filter((c) => c.tipo === t);
   .bv-w-riga :global(.bv-w-durata--aperta) { font-weight: 500; color: var(--color-sabbia-300); }
   .bv-w-chi { margin-top: 0.15rem !important; font-size: 0.98rem; color: var(--color-sabbia-200); }
   .bv-w-ob { margin-top: 0.1rem !important; font-size: 0.98rem; }
+
+  /* Telefoni bassi (360×640): con lo scroll a pagine nessuna schermata può sforare,
+     se no la parte sotto non si raggiunge. Si stringono gli spazi, mai il corpo. */
+  @media (max-height: 700px) {
+    .bv-pg { gap: 0.8rem; padding-top: max(1.4rem, env(safe-area-inset-top)); padding-bottom: calc(max(1.4rem, env(safe-area-inset-bottom)) + var(--bv-barra, 0px)); }
+    .bv-w { padding-bottom: 0.7rem; }
+    .bv-h { font-size: clamp(1.55rem, 6.8vw, 2rem); }
+    .bv-forme-l { gap: 0.6rem; }
+    .bv-flusso { gap: 0.45rem; }
+    .bv-t { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .bv-s { font-size: 1.05rem; }
+    .bv-sfoglia { margin-top: 1.1rem; }
+    .bv-wave { margin-top: 0; }
+    .bv-w { grid-template-columns: 2.2rem 1fr; gap: 0.75rem; padding-bottom: 0.55rem; }
+    .bv-w-nodo { width: 2.2rem; height: 2.2rem; }
+    .bv-wave::before { left: 1.1rem; }
+  }
+
+  /* Fine: il portatile con il deck dentro (schema di AXA). */
+  .bv-pc { width: calc(100% - 2.8rem); max-width: 21rem; margin: 0 auto 0.6rem; }
+  .bv-pc-schermo { padding: 0.45rem; border-radius: 12px 12px 4px 4px; background: #0b0a07; box-shadow: 0 0 0 1px rgba(201, 169, 106, 0.3), 0 1.6rem 3rem -1.4rem rgba(0, 0, 0, 0.85); }
+  .bv-pc-schermo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
+  .bv-pc-base { height: 0.55rem; margin: 0 -1.4rem; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #3a3326 0%, #1b1813 100%); box-shadow: 0 0 0 1px rgba(201, 169, 106, 0.18); }
+  @media (max-height: 700px) { .bv-pc { max-width: 15rem; } }
 
   /* Fine */
   .bv-h--fine { font-size: clamp(1.8rem, 8vw, 2.4rem); }
