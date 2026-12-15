@@ -1,0 +1,56 @@
+name: Atelier su Awesome (adproto)
+
+# La copia dell'Atelier per Awesome (experience-factory.entapp.adproto.com) si
+# allinea da sola a GitHub: a ogni push su main che tocca l'Atelier o il motore,
+# questo job costruisce la copia alla radice del dominio (stesso script di prima,
+# scripts/awesome-pack-atelier.sh) e la scrive, già pronta, sul ramo
+# `awesome/atelier`. L'app su Awesome pubblica quel ramo così com'è, senza
+# build: niente più zip caricati a mano (15 dic 2026).
+#
+# Il ramo contiene SOLO file generati e viene riscritto a ogni giro (force push,
+# storia di un commit): non si modifica a mano.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/atelier/**'
+      - 'packages/core/**'
+      - 'scripts/awesome-pack-atelier.sh'
+      - '.github/workflows/awesome-atelier.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awesome-atelier
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Lo script spegne Supabase, sposta il base a '/', spegne gli analytics di
+      # Awesome e fallisce se uno dei controlli non passa.
+      - run: bash scripts/awesome-pack-atelier.sh
+      - name: Scrive la copia sul ramo awesome/atelier
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd apps/atelier/dist-awesome
+          git init -q
+          git checkout -q -b awesome/atelier
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Atelier per Awesome da ${GITHUB_SHA::8}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" awesome/atelier
+          echo "✓ awesome/atelier aggiornato da ${GITHUB_SHA::8}"
