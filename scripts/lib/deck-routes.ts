@@ -106,6 +106,7 @@ export const ROUTE_SETS: Record<string, Rotta[]> = {
     { name: 'plan',           route: '/experience-design-factory/atelier/plan/' },
     { name: 'asks',           route: '/experience-design-factory/atelier/asks/' },
     { name: 'closing',        route: '/experience-design-factory/atelier/closing/' },
+    { name: 'exec',           route: '/experience-design-factory/atelier/exec/' },
   ],
   'isybank-momento': [
     { name: 'home',    route: '/experience-design-factory/isybank-momento/' },

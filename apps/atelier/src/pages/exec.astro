@@ -1,0 +1,465 @@
+---
+/**
+ * L'EXEC SUMMARY — l'elevator pitch dell'owner, sei slide (15 dic 2026).
+ *
+ * La prova è la parete: le diciannove copertine vere restano in scena per tutto il
+ * percorso e si riordinano sotto ogni idea — tutte, per domanda del cliente, nel
+ * repository fra i due livelli, in fila sotto il piano. Vivono in UNO strato fisso
+ * dietro le slide (`.wall`); ogni slide dichiara dove posarle con riquadri vuoti
+ * `[data-wall-slot]`, e lo script li misura a ogni `deck:change`. Così la
+ * composizione resta della slide (e dei gate di layout), il movimento della parete.
+ *
+ * Testi: solo da `src/data/sintesi.ts`, fonte unica anche di `/breve/`.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LangToggle from '@edf/core/blocks/i18n/LangToggle.astro';
+import DeckContainer from '@edf/core/blocks/immersive/DeckContainer.astro';
+import Slide from '@edf/core/blocks/immersive/Slide.astro';
+import T from '@edf/core/blocks/i18n/T.astro';
+import { href } from '@edf/core/utils/url.js';
+import { getImage } from 'astro:assets';
+import {
+  NOME, COSA, COPERTINA_SOTTO, NUMERI, FORME, FORME_TITOLO, LIVELLI, MOTORE, WAVE, PIANO, CHIUSA, PARETE, LIVE,
+} from '../data/sintesi';
+
+const base = import.meta.env.BASE_URL;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/parete/*.jpg', { eager: true });
+const parete = await Promise.all(PARETE.map(async (c) => {
+  const src = files[`../assets/parete/${c.slug}.jpg`].default;
+  const img = await getImage({ src, width: 640, format: 'webp', quality: 78 });
+  return { ...c, src: img.src };
+}));
+---
+<BaseLayout
+  title="In two minutes"
+  description="The Experience Design Factory in two minutes: nineteen real customer experiences, four forms, two levels, and the agreed plan in four waves."
+>
+  <!-- Il pitch non porta la barra dei capitoli del deck lungo: solo il marchio e la lingua. -->
+  <header class="ex-barra fixed top-0 left-0 right-0 z-50">
+    <a class="ex-marca" href={href(base, '/')}>{NOME}</a>
+    <LangToggle langs={['en', 'it', 'fr']} />
+  </header>
+
+  <!-- LA PARETE: fuori dal flusso delle slide, dietro di loro. -->
+  <div class="wall" data-wall aria-label="Nineteen customer experiences">
+    {parete.map((c, i) => {
+      const alt = `${c.titolo}, ${c.cliente}: the cover of the experience`;
+      return c.link ? (
+        <a class="wall-tile" data-tile data-tipo={c.tipo} style={`--i:${i}`} href={`${LIVE}/${c.slug}/`} target="_blank" rel="noopener">
+          <img src={c.src} alt={`${alt} (opens in a new tab)`} width="640" height="360" loading="eager" decoding="async" />
+        </a>
+      ) : (
+        <span class="wall-tile" data-tile data-tipo={c.tipo} style={`--i:${i}`}>
+          <img src={c.src} alt={alt} width="640" height="360" loading="eager" decoding="async" />
+        </span>
+      );
+    })}
+    <span class="wall-tile wall-tile--next" data-tile data-tipo="next" style={`--i:${parete.length}`} aria-hidden="true"></span>
+  </div>
+
+  <DeckContainer nextHref={href(base, '/')} prevHref={href(base, '/')}>
+
+    <!-- 1 · La parete intera, e una frase. -->
+    <Slide id="slide-cover" bg="primary" align="center" class="ex-slide">
+      <div slot="backdrop" class="ex-scrim ex-scrim--centro absolute inset-0" data-scrim aria-hidden="true"></div>
+      <div class="ex-full" data-wall-slot data-wall-take="all" data-wall-dim="0.42" aria-hidden="true"></div>
+      <div class="ex-cover atl-frame">
+        <T as="h1" en={COSA.titolo.en} it={COSA.titolo.it} fr={COSA.titolo.fr} class="ex-h1 slide-title" data-display />
+        <T as="p" en={COPERTINA_SOTTO.en} it={COPERTINA_SOTTO.it} fr={COPERTINA_SOTTO.fr} class="ex-sub" />
+        <dl class="ex-numeri">
+          {NUMERI.map((n) => (
+            <div class="ex-numero">
+              <dt class="ex-numero-n">{n.n}</dt>
+              <T as="dd" en={n.label.en} it={n.label.it} fr={n.label.fr} class="ex-numero-l" />
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Slide>
+
+    <!-- 2 · Che cos'è: a sinistra la frase, a destra la parete in piccolo. -->
+    <Slide id="slide-cosa" bg="primary" align="left" class="ex-slide">
+      <div class="atl-frame ex-split">
+        <div class="ex-split-testo">
+          <T as="h2" en={COSA.dove.en} it={COSA.dove.it} fr={COSA.dove.fr} class="ex-h2 slide-title" />
+          <ul class="ex-ancore" role="list">
+            {COSA.ancore.map((a) => (
+              <li class="ex-ancora">
+                <T as="span" en={a.k.en} it={a.k.it} fr={a.k.fr} class="ex-ancora-k" />
+                <T as="span" en={a.v.en} it={a.v.it} fr={a.v.fr} class="ex-ancora-v" />
+              </li>
+            ))}
+          </ul>
+          <T as="p" en={COSA.perche.en} it={COSA.perche.it} fr={COSA.perche.fr} class="ex-chiusa" />
+        </div>
+        <div class="ex-split-parete" data-wall-slot data-wall-take="all" aria-hidden="true"></div>
+      </div>
+    </Slide>
+
+    <!-- 3 · Le quattro forme: le copertine si separano per domanda. -->
+    <Slide id="slide-forme" bg="primary" align="center" class="ex-slide">
+      <div class="atl-frame ex-forme-wrap">
+        <T as="h2" en={FORME_TITOLO.en} it={FORME_TITOLO.it} fr={FORME_TITOLO.fr} class="ex-h2 ex-h2--centro slide-title" />
+        <div class="ex-forme">
+          {FORME.map((f) => (
+            <div class="ex-forma">
+              <T as="p" en={f.label.en} it={f.label.it} fr={f.label.fr} class="ex-forma-k" />
+              <T as="p" en={f.domanda.en} it={f.domanda.it} fr={f.domanda.fr} class="ex-forma-q" />
+              <T as="p" en={f.perChi.en} it={f.perChi.it} fr={f.perChi.fr} class="ex-forma-chi" />
+              <div class="ex-forma-parete" data-wall-slot data-wall-take={`tipo:${f.tipo}`} data-wall-uniform aria-hidden="true"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Slide>
+
+    <!-- 4 · I due livelli: core e edit convergono sul repository, dove la parete si impila. -->
+    <Slide id="slide-livelli" bg="primary" align="center" class="ex-slide">
+      <div class="atl-frame ex-motore-wrap">
+        <T as="h2" en={MOTORE.titolo.en} it={MOTORE.titolo.it} fr={MOTORE.titolo.fr} class="ex-h2 ex-h2--centro slide-title" />
+        <div class="ex-motore">
+          {LIVELLI.map((l, i) => (
+            <div class={`ex-livello ex-livello--${l.chiave}`} style={`grid-column:${i === 0 ? 1 : 3}`}>
+              <T as="p" en={l.nome.en} it={l.nome.it} fr={l.nome.fr} class="ex-livello-n" />
+              <T as="p" en={l.chi.en} it={l.chi.it} fr={l.chi.fr} class="ex-livello-chi" />
+              <ul class="ex-livello-cosa" role="list">
+                {l.cosa.map((c) => <T as="li" en={c.en} it={c.it} fr={c.fr} />)}
+              </ul>
+            </div>
+          ))}
+          <div class="ex-centro" style="grid-column:2">
+            <div class="ex-pila-box">
+              <svg class="ex-fili" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="ex-filo" d="M-22 50 L 5 50" />
+                <path class="ex-filo ex-filo--dx" d="M122 50 L 95 50" />
+              </svg>
+              <div class="ex-pila" data-wall-slot data-wall-take="all" data-wall-mode="pila" aria-hidden="true"></div>
+            </div>
+            <T as="p" en={MOTORE.centro.en} it={MOTORE.centro.it} fr={MOTORE.centro.fr} class="ex-centro-l" />
+            <T as="p" en={COSA.ancore[0].v.en} it={COSA.ancore[0].v.it} fr={COSA.ancore[0].v.fr} class="ex-centro-out" />
+          </div>
+        </div>
+      </div>
+    </Slide>
+
+    <!-- 5 · Il piano concordato: quattro wave, la parete in fila sotto. -->
+    <Slide id="slide-piano" bg="primary" align="center" class="ex-slide">
+      <div class="atl-frame ex-piano-wrap">
+        <T as="h2" en={PIANO.titolo.en} it={PIANO.titolo.it} fr={PIANO.titolo.fr} class="ex-h2 ex-h2--centro slide-title" />
+        <ol class="ex-wave" role="list">
+          {WAVE.map((w) => (
+            <li class="ex-w" style={`--w:${w.n}`}>
+              <span class="ex-w-nodo" aria-hidden="true">{w.n}</span>
+              <T as="p" en={w.nome.en} it={w.nome.it} fr={w.nome.fr} class="ex-w-nome" />
+              <T as="p" en={w.chi.en} it={w.chi.it} fr={w.chi.fr} class="ex-w-chi" />
+              {w.durata
+                ? <T as="p" en={w.durata.en} it={w.durata.it} fr={w.durata.fr} class="ex-w-durata" />
+                : <T as="p" en={PIANO.daFissare.en} it={PIANO.daFissare.it} fr={PIANO.daFissare.fr} class="ex-w-durata ex-w-durata--aperta" />}
+              <T as="p" en={w.obiettivo.en} it={w.obiettivo.it} fr={w.obiettivo.fr} class="ex-w-ob" />
+            </li>
+          ))}
+        </ol>
+        <div class="ex-nastro" data-wall-slot data-wall-take="all" data-wall-mode="nastro" data-wall-dim="0.55" aria-hidden="true"></div>
+      </div>
+    </Slide>
+
+    <!-- 6 · Chiusura: la parete torna intera, la prossima è accesa. -->
+    <Slide id="slide-chiusa" bg="primary" align="center" class="ex-slide">
+      <div slot="backdrop" class="ex-scrim ex-scrim--centro absolute inset-0" data-scrim aria-hidden="true"></div>
+      <div class="ex-full" data-wall-slot data-wall-take="all" data-wall-dim="0.32" data-wall-next aria-hidden="true"></div>
+      <div class="ex-cover atl-frame">
+        <T as="h2" en={CHIUSA.titolo.en} it={CHIUSA.titolo.it} fr={CHIUSA.titolo.fr} class="ex-h1 ex-h1--chiusa slide-title" />
+        <div class="ex-azioni">
+          <a class="ex-btn ex-btn--pieno" href={href(base, '/')}>
+            <T en="The full deck" it="Il deck completo" fr="Le deck complet" />
+          </a>
+          <a class="ex-btn" href={href(base, '/breve')}>
+            <T en="The phone version" it="La versione per telefono" fr="La version téléphone" />
+          </a>
+        </div>
+      </div>
+    </Slide>
+
+  </DeckContainer>
+</BaseLayout>
+
+<script>
+  /* La parete si posa nei riquadri della slide attiva. Una regola di lettura sola:
+     ogni riquadro prende le copertine che dichiara (`all` o `tipo:<tipo>`), quelle che
+     nessun riquadro prende escono di scena. La posizione si misura sul riquadro A RIPOSO
+     (la slide in arrivo sta ancora scorrendo): rettangolo del riquadro meno rettangolo
+     della sua slide, più quello del deck. */
+  const BASE_W = 640, BASE_H = 360, GAP = 10;
+
+  function layoutGriglia(n: number, w: number, h: number) {
+    let best = { cols: 1, rows: n, tw: 0 };
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      const tw = Math.min((w - (cols - 1) * GAP) / cols, ((h - (rows - 1) * GAP) / rows) * (16 / 9));
+      if (tw > best.tw) best = { cols, rows, tw };
+    }
+    return best;
+  }
+
+  function posa(immediate = false) {
+    const wall = document.querySelector<HTMLElement>('[data-wall]');
+    const deck = document.querySelector<HTMLElement>('[data-deck]');
+    if (!wall || !deck) return;
+    const slide = deck.querySelector<HTMLElement>('[data-slide]:not([aria-hidden=true])');
+    if (!slide) return;
+    const tiles = Array.from(wall.querySelectorAll<HTMLElement>('[data-tile]'));
+    const sr = slide.getBoundingClientRect();
+    const dr = deck.getBoundingClientRect();
+    const slots = Array.from(slide.querySelectorAll<HTMLElement>('[data-wall-slot]'));
+    const presi = new Set<HTMLElement>();
+    const vuoleProssima = slide.querySelector('[data-wall-next]') !== null;
+    wall.toggleAttribute('data-immediato', immediate);
+    let dim = 1;
+
+    // Le colonne «uniformi» (le quattro forme) usano UNA larghezza di copertina, la più
+    // piccola che entra in tutte, e partono dalla stessa riga: si legge come la stessa
+    // parete divisa, non come quattro mosaici diversi.
+    const uni = slots.filter((x) => x.hasAttribute('data-wall-uniform'));
+    let uniTw = 0;
+    if (uni.length) {
+      const nMax = Math.max(...uni.map((x) => tiles.filter((t) => `tipo:${t.dataset.tipo}` === x.dataset.wallTake).length));
+      const rows = Math.ceil(nMax / 2);
+      uniTw = Math.min(...uni.map((x) => {
+        const r = x.getBoundingClientRect();
+        return Math.min((r.width - GAP) / 2, ((r.height - (rows - 1) * GAP) / rows) * (16 / 9));
+      }));
+    }
+
+    for (const slot of slots) {
+      const take = slot.dataset.wallTake || 'all';
+      const mode = slot.dataset.wallMode || 'griglia';
+      if (slot.dataset.wallDim) dim = Number(slot.dataset.wallDim);
+      const sel = tiles.filter((t) => {
+        if (presi.has(t)) return false;
+        const tipo = t.dataset.tipo;
+        if (tipo === 'next') return slot.hasAttribute('data-wall-next');
+        return take === 'all' || take === `tipo:${tipo}`;
+      });
+      const r = slot.getBoundingClientRect();
+      const x0 = r.left - sr.left + dr.left, y0 = r.top - sr.top + dr.top;
+      const n = sel.length;
+      if (!n || r.width < 4 || r.height < 4) continue;
+      sel.forEach((t, i) => {
+        let x = 0, y = 0, tw = 0, z = 0, rot = 0;
+        if (mode === 'pila') {
+          // Il repository: le copertine impilate, un poco sfalsate, l'ultima in cima.
+          tw = Math.min(r.width * 0.86, (r.height * 0.7) * (16 / 9));
+          const th = tw * 9 / 16;
+          const passo = (r.height - th) / Math.max(1, n - 1);
+          x = (r.width - tw) / 2 + ((i % 3) - 1) * 6;
+          y = i * passo * 0.98;
+          z = i; rot = ((i % 5) - 2) * 0.6;
+        } else if (mode === 'nastro') {
+          tw = Math.min((r.width - (n - 1) * 6) / n, r.height * 16 / 9);
+          const th = tw * 9 / 16;
+          x = (r.width - (n * tw + (n - 1) * 6)) / 2 + i * (tw + 6);
+          y = (r.height - th) / 2;
+        } else if (uniTw && slot.hasAttribute('data-wall-uniform')) {
+          tw = uniTw;
+          const th = tw * 9 / 16, cols = 2;
+          const c = i % cols, rr = Math.floor(i / cols);
+          const inRiga = rr === Math.ceil(n / cols) - 1 ? n - rr * cols : cols;
+          const off = (cols - inRiga) * (tw + GAP) / 2;
+          x = (r.width - (cols * tw + GAP)) / 2 + off + c * (tw + GAP);
+          y = rr * (th + GAP);
+        } else {
+          const g = layoutGriglia(n, r.width, r.height);
+          tw = g.tw;
+          const th = tw * 9 / 16;
+          const totW = g.cols * tw + (g.cols - 1) * GAP, totH = g.rows * th + (g.rows - 1) * GAP;
+          const c = i % g.cols, rr = Math.floor(i / g.cols);
+          // L'ultima riga incompleta si centra: niente buco a destra.
+          const inRiga = rr === g.rows - 1 ? n - rr * g.cols : g.cols;
+          const off = (g.cols - inRiga) * (tw + GAP) / 2;
+          x = (r.width - totW) / 2 + off + c * (tw + GAP);
+          y = (r.height - totH) / 2 + rr * (th + GAP);
+        }
+        t.style.setProperty('--x', `${x0 + x}px`);
+        t.style.setProperty('--y', `${y0 + y}px`);
+        t.style.setProperty('--s', String(tw / BASE_W));
+        t.style.setProperty('--r', `${rot}deg`);
+        t.style.zIndex = String(z);
+        t.toggleAttribute('data-in', true);
+        t.toggleAttribute('data-accesa', t.dataset.tipo === 'next' && vuoleProssima);
+        presi.add(t);
+      });
+    }
+    tiles.forEach((t) => { if (!presi.has(t)) t.removeAttribute('data-in'); });
+    wall.style.setProperty('--dim', String(dim));
+  }
+
+  function avvia() {
+    if (!document.querySelector('[data-wall]')) return;
+    requestAnimationFrame(() => posa(true));
+    document.addEventListener('deck:change', () => requestAnimationFrame(() => posa(false)));
+    window.addEventListener('resize', () => posa(true));
+    // Sul telefono la slide scorre: la parete segue senza animazione.
+    document.addEventListener('scroll', () => posa(true), { capture: true, passive: true });
+    document.fonts?.ready.then(() => posa(true));
+  }
+  avvia();
+  document.addEventListener('astro:page-load', () => { if (document.querySelector('[data-wall]')) posa(true); });
+  void BASE_H;
+</script>
+
+<style>
+  /* La pagina: fondo del telaio fisso, slide trasparenti sopra la parete. */
+  :global(body:has([data-wall])) {
+    background:
+      repeating-linear-gradient(90deg, rgba(201,169,106,0.04) 0 1px, transparent 1px 88px),
+      var(--color-carbone);
+  }
+  :global(body:has([data-wall]) [data-deck]) { background: transparent; }
+  :global(body:has([data-wall]) .ex-slide) { background: transparent !important; pointer-events: none !important; }
+  :global(body:has([data-wall]) .ex-slide a),
+  :global(body:has([data-wall]) .ex-slide button) { pointer-events: auto; }
+
+  .ex-barra {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    height: 4rem; padding: 0 clamp(1.25rem, 2vw, 2rem);
+    background: linear-gradient(180deg, rgba(18,16,12,0.92), rgba(18,16,12,0.6) 70%, rgba(18,16,12,0));
+  }
+  .ex-marca { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--color-avorio); text-decoration: none; }
+  .ex-marca:focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 4px; }
+  .wall { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .wall-tile {
+    position: absolute; left: 0; top: 0; width: 640px; height: 360px;
+    transform-origin: 0 0;
+    transform: translate(var(--x, 50vw), var(--y, 50vh)) scale(var(--s, 0.2)) rotate(var(--r, 0deg));
+    border-radius: 10px; overflow: hidden; background: var(--color-cenere);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+    outline: 1px solid rgba(201, 169, 106, 0.22); outline-offset: -1px;
+    opacity: 0; visibility: hidden;
+    transition:
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 22ms),
+      opacity 520ms ease calc(var(--i) * 22ms),
+      filter 600ms ease,
+      visibility 0s linear 900ms;
+    pointer-events: none;
+  }
+  .wall-tile[data-in] {
+    opacity: 1; visibility: visible; filter: brightness(var(--dim, 1));
+    transition:
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 22ms),
+      opacity 520ms ease calc(var(--i) * 22ms),
+      filter 600ms ease,
+      visibility 0s;
+  }
+  .wall-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a.wall-tile[data-in] { pointer-events: auto; }
+  a.wall-tile:hover { filter: brightness(1); }
+  a.wall-tile:focus-visible { outline: 3px solid var(--color-champagne); outline-offset: 2px; filter: brightness(1); }
+  .wall-tile--next { background: transparent; box-shadow: none; outline: 2px dashed rgba(201, 169, 106, 0.55); outline-offset: -2px; }
+  .wall-tile--next[data-accesa] { background: rgba(201, 169, 106, 0.08); outline-color: rgba(201, 169, 106, 0.8); }
+  .wall[data-immediato] .wall-tile { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .wall-tile, .wall-tile[data-in] { transition: opacity 320ms ease, visibility 0s; }
+  }
+
+  /* Le slide. Nessun occhiello: il titolo è il punto. */
+  .ex-full { position: absolute; inset: calc(var(--slide-safe-inset, 48px) + 1.5rem) var(--slide-safe-inset, 48px) calc(var(--deck-chrome-safe, 72px) + 0.5rem); pointer-events: none; }
+  .ex-scrim--centro { background: radial-gradient(66% 82% at 50% 54%, rgba(18,16,12,0.96) 0%, rgba(18,16,12,0.93) 60%, rgba(18,16,12,0.5) 100%); z-index: 1; }
+  .ex-cover { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ex-h1 { font-size: clamp(2.4rem, 4.2vw, 4.6rem); color: var(--color-avorio); max-width: 19ch; text-wrap: balance; margin-inline: auto; }
+  .ex-h1--chiusa { max-width: 20ch; font-size: clamp(2.1rem, 3.4vw, 3.6rem); }
+  .ex-sub { margin-top: 1.25rem; font-size: clamp(1.1rem, 1.35vw, 1.4rem); line-height: 1.5; color: var(--color-sabbia-200); max-width: 38ch; text-wrap: balance; }
+  .ex-numeri { display: flex; gap: clamp(1.5rem, 3vw, 3.5rem); margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid rgba(201, 169, 106, 0.3); justify-content: center; }
+  .ex-numero { display: flex; flex-direction: column; align-items: center; max-width: 12rem; }
+  .ex-numero-n { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 1.9vw, 2rem); line-height: 1; color: var(--color-champagne); font-variant-numeric: tabular-nums; }
+  .ex-numero-l { margin: 0.4rem 0 0; font-size: 0.98rem; line-height: 1.4; color: var(--color-sabbia-200); text-wrap: balance; }
+
+  .ex-h2 { font-size: clamp(1.9rem, 3vw, 3.1rem); color: var(--color-avorio); text-wrap: balance; max-width: 22ch; }
+  .ex-h2--centro { text-align: center; margin-inline: auto; max-width: 26ch; }
+
+  .ex-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
+  .ex-split-parete { aspect-ratio: 16 / 11; width: 100%; }
+  .ex-ancore { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+  .ex-ancora { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding-top: 0.9rem; border-top: 1px solid rgba(201, 169, 106, 0.35); }
+  .ex-ancora-k { font-size: 1rem; font-weight: 600; color: var(--color-champagne); }
+  .ex-ancora-v { font-family: var(--font-display); font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.3; color: var(--color-avorio); }
+  .ex-chiusa { margin-top: 1.8rem; font-size: clamp(1.05rem, 1.25vw, 1.25rem); line-height: 1.5; color: var(--color-sabbia-200); max-width: 34ch; }
+
+  .ex-forme-wrap { display: flex; flex-direction: column; gap: clamp(1.5rem, 3vh, 2.5rem); }
+  .ex-forme { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1rem, 2vw, 2rem); }
+  .ex-forma { display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; padding-top: 0.9rem; border-top: 1px solid rgba(201, 169, 106, 0.45); }
+  .ex-forma-k { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 1.7vw, 1.7rem); line-height: 1.1; color: var(--color-champagne); }
+  .ex-forma-q { margin-top: 0.5rem; font-size: clamp(1.02rem, 1.15vw, 1.15rem); font-weight: 600; line-height: 1.35; color: var(--color-avorio); text-wrap: balance; }
+  .ex-forma-chi { margin-top: 0.35rem; font-size: 0.98rem; line-height: 1.45; color: var(--color-sabbia-200); }
+  .ex-forma-parete { margin-top: 1rem; height: clamp(9rem, 26vh, 17rem); }
+
+  .ex-motore-wrap { display: flex; flex-direction: column; gap: clamp(1.5rem, 3.5vh, 2.75rem); }
+  .ex-motore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 2rem); align-items: center; }
+  .ex-livello { grid-row: 1; align-self: center; min-height: 16.5rem; display: flex; flex-direction: column; justify-content: center; min-width: 0; text-align: left; padding: 1.4rem 1.5rem; border: 1px solid rgba(201, 169, 106, 0.4); border-radius: 10px; background: rgba(27, 24, 19, 0.88); }
+  .ex-livello :global(p) { margin-inline: 0; text-align: left; }
+  .ex-livello-n { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2vw, 2rem); color: var(--color-champagne); }
+  .ex-livello-chi { margin-top: 0.3rem; font-size: 1.02rem; font-weight: 600; color: var(--color-avorio); line-height: 1.4; }
+  .ex-livello-cosa { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+  .ex-livello-cosa :global(li) { margin: 0; max-width: none; text-align: left; font-size: 1rem; line-height: 1.45; color: var(--color-sabbia-200); padding-left: 1rem; position: relative; }
+  .ex-livello-cosa :global(li)::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 1px; background: var(--color-champagne); }
+  .ex-centro { grid-row: 1; position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .ex-pila-box { position: relative; width: 100%; }
+  .ex-fili { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .ex-filo { fill: none; stroke: rgba(201, 169, 106, 0.55); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 4 6; }
+  .ex-pila { position: relative; width: 100%; height: clamp(12rem, 30vh, 18rem); }
+  .ex-centro-l { position: relative; margin-top: 0.9rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.4vw, 1.35rem); color: var(--color-avorio); text-align: center; }
+  .ex-centro-out { position: relative; margin-top: 0.35rem; font-size: 0.98rem; color: var(--color-sabbia-200); text-align: center; max-width: 26ch; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-slide]:not([aria-hidden="true"])) .ex-filo { animation: ex-flusso 2.4s linear infinite; }
+    :global([data-slide]:not([aria-hidden="true"])) .ex-filo--dx { animation-direction: reverse; }
+  }
+  @keyframes ex-flusso { to { stroke-dashoffset: -20; } }
+
+  .ex-piano-wrap { display: flex; flex-direction: column; gap: clamp(1.5rem, 3.5vh, 2.5rem); }
+  .ex-wave { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); position: relative; }
+  .ex-wave::before {
+    content: ''; position: absolute; left: 1.4rem; right: 1.4rem; top: 1.4rem; height: 1px; background: var(--color-champagne);
+    transform-origin: left center; transform: scaleX(1);
+  }
+  .ex-w { position: relative; min-width: 0; text-align: left; }
+  .ex-w :global(p) { margin-inline: 0; text-align: left; }
+  .ex-w-nodo {
+    position: relative; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%;
+    border: 1.5px solid var(--color-champagne); background: var(--color-carbone); color: var(--color-champagne);
+    font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums;
+  }
+  .ex-w:first-child .ex-w-nodo { background: var(--color-champagne); color: var(--color-carbone); }
+  .ex-w-nome { margin-top: 1rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.6vw, 1.6rem); color: var(--color-avorio); }
+  .ex-w-chi { margin-top: 0.3rem; font-size: 1rem; line-height: 1.45; color: var(--color-sabbia-200); min-height: 2.9em; }
+  .ex-w-durata { margin-top: 0.7rem; font-size: 0.95rem; font-weight: 600; color: var(--color-champagne); font-variant-numeric: tabular-nums; }
+  .ex-w-durata--aperta { color: var(--color-sabbia-300); font-weight: 500; }
+  .ex-w-ob { margin-top: 0.3rem; font-size: 1rem; line-height: 1.45; color: var(--color-avorio); }
+  .ex-nastro { height: clamp(2.6rem, 6vh, 4rem); width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-slide]:not([aria-hidden="true"])) .ex-wave::before { animation: ex-traccia 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+    :global([data-slide]:not([aria-hidden="true"])) .ex-w { animation: ex-entra 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(0.35s + var(--w) * 0.18s) both; }
+  }
+  @keyframes ex-traccia { from { transform: scaleX(0); } }
+  @keyframes ex-entra { from { opacity: 0; transform: translateY(0.8rem); } }
+
+  .ex-azioni { display: flex; gap: 0.9rem; margin-top: 2.2rem; flex-wrap: wrap; justify-content: center; }
+  .ex-btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
+    border: 1.5px solid rgba(244, 239, 228, 0.7); color: var(--color-avorio); font-weight: 600; text-decoration: none;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .ex-btn:hover { background: rgba(244, 239, 228, 0.1); }
+  .ex-btn--pieno { background: var(--color-champagne); border-color: var(--color-champagne); color: var(--color-carbone); }
+  .ex-btn--pieno:hover { background: var(--color-platino); }
+  .ex-btn:focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+
+  /* Telefono: le slide scorrono, la parete resta come sfondo delle due slide piene. */
+  @media (max-width: 640px) {
+    .ex-split, .ex-forme, .ex-motore, .ex-wave { grid-template-columns: minmax(0, 1fr); }
+    .ex-livello, .ex-centro { grid-column: auto !important; grid-row: auto; }
+    .ex-fili { display: none; }
+    .ex-numeri { flex-direction: column; gap: 1rem; }
+    .ex-wave::before { display: none; }
+    .ex-forma-parete { height: 7rem; }
+  }
+</style>
