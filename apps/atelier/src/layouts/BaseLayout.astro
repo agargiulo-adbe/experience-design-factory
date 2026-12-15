@@ -12,6 +12,10 @@ interface Props {
   pageSolutions?: string[];
   /** Un telefono che apre questa pagina va qui (percorso relativo al base, es. '/breve'). */
   rinvia?: string;
+  /** Anteprima del link (WhatsApp, Teams…): titolo e immagine propri, se la pagina li ha. */
+  ogTitle?: string;
+  ogImage?: string;
+  ogAlt?: string;
 }
 
 const {
@@ -19,6 +23,9 @@ const {
   description = 'Experience Atelier — every opportunity deserves its own experience. The factory behind the Experience Designs, and the plan to make it an Adobe capability.',
   pageSolutions,
   rinvia,
+  ogTitle,
+  ogImage,
+  ogAlt,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -55,7 +62,7 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
       })();
     </script>
     <ClientRouter />
-      <SocialMeta title={title} description={description} site={Astro.site} base={import.meta.env.BASE_URL} />
+      <SocialMeta title={ogTitle ?? title} description={description} site={Astro.site} base={import.meta.env.BASE_URL} image={ogImage} alt={ogAlt} locale="en_US" />
   </head>
   <body>
     <slot />
