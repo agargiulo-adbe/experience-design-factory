@@ -46,11 +46,11 @@ const parete = await Promise.all(PARETE.map(async (c) => {
     {parete.map((c, i) => {
       const alt = `${c.titolo}, ${c.cliente}: the cover of the experience`;
       return c.link ? (
-        <a class="wall-tile" data-tile data-tipo={c.tipo} style={`--i:${i}`} href={`${LIVE}/${c.slug}/`} target="_blank" rel="noopener">
+        <a class="wall-tile" data-tile data-tipo={c.tipo} data-chiara={c.slug === 'generazioni-maxmara' ? '' : undefined} style={`--i:${i}`} href={`${LIVE}/${c.slug}/`} target="_blank" rel="noopener">
           <img src={c.src} alt={`${alt} (opens in a new tab)`} width="640" height="360" loading="eager" decoding="async" />
         </a>
       ) : (
-        <span class="wall-tile" data-tile data-tipo={c.tipo} style={`--i:${i}`}>
+        <span class="wall-tile" data-tile data-tipo={c.tipo} data-chiara={c.slug === 'generazioni-maxmara' ? '' : undefined} style={`--i:${i}`}>
           <img src={c.src} alt={alt} width="640" height="360" loading="eager" decoding="async" />
         </span>
       );
@@ -351,6 +351,9 @@ const parete = await Promise.all(PARETE.map(async (c) => {
       filter 600ms ease,
       visibility 0s;
   }
+  /* La sola copertina chiara (Max Mara): con lo stesso velo diventa un riquadro grigio
+     piatto. Si scurisce di più, così resta una copertina. */
+  .wall-tile[data-chiara][data-in] { filter: brightness(calc(var(--dim, 1) * 0.62)) contrast(1.15); }
   .wall-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
   a.wall-tile[data-in] { pointer-events: auto; }
   a.wall-tile:hover { filter: brightness(1); }
@@ -364,11 +367,11 @@ const parete = await Promise.all(PARETE.map(async (c) => {
 
   /* Le slide. Nessun occhiello: il titolo è il punto. */
   .ex-full { position: absolute; inset: calc(var(--slide-safe-inset, 48px) + 1.5rem) var(--slide-safe-inset, 48px) calc(var(--deck-chrome-safe, 72px) + 0.5rem); pointer-events: none; }
-  .ex-scrim--centro { background: radial-gradient(66% 82% at 50% 54%, rgba(18,16,12,0.96) 0%, rgba(18,16,12,0.93) 60%, rgba(18,16,12,0.5) 100%); z-index: 1; }
+  .ex-scrim--centro { background: radial-gradient(70% 100% at 50% 58%, rgba(18,16,12,0.97) 0%, rgba(18,16,12,0.95) 64%, rgba(18,16,12,0.5) 100%); z-index: 1; }
   .ex-cover { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .ex-h1 { font-size: clamp(2.4rem, 4.2vw, 4.6rem); color: var(--color-avorio); max-width: 19ch; text-wrap: balance; margin-inline: auto; }
   .ex-h1--chiusa { max-width: 20ch; font-size: clamp(2.1rem, 3.4vw, 3.6rem); }
-  .ex-sub { margin-top: 1.25rem; font-size: clamp(1.1rem, 1.35vw, 1.4rem); line-height: 1.5; color: var(--color-sabbia-200); max-width: 38ch; text-wrap: balance; }
+  .ex-sub { margin-top: 1.25rem; font-size: clamp(1.1rem, 1.35vw, 1.4rem); line-height: 1.5; color: var(--color-sabbia-200); max-width: 56ch; text-wrap: balance; }
   .ex-numeri { display: flex; gap: clamp(1.5rem, 3vw, 3.5rem); margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid rgba(201, 169, 106, 0.3); justify-content: center; }
   .ex-numero { display: flex; flex-direction: column; align-items: center; max-width: 12rem; }
   .ex-numero-n { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 1.9vw, 2rem); line-height: 1; color: var(--color-champagne); font-variant-numeric: tabular-nums; }

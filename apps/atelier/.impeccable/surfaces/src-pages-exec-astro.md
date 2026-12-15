@@ -24,6 +24,6 @@ STORY: Slide 1 the reader sees nineteen covers and one sentence. Slide 2 what it
 
 FIRST VIEWPORT: Full-bleed wall of 19 covers in a 6-column grid at reduced opacity, radial carbon scrim at centre; centred Fraunces headline ~4rem, one supporting line, a quiet row 19 · 16 · 6 months in champagne numerals. Primary action: the deck's next arrow; secondary: covers clickable where published.
 
-FORM: "La parete che si ordina" (wall that sorts itself), position 1 of the dealt structures; seed:b9ec2ab5dd83cdc3.
+FORM: "La parete che si ordina" (wall that sorts itself), position 1 of the dealt structures; seed: none (pinned) — "same Atelier skin" and the structure "La parete che si ordina" chosen on the decision page.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

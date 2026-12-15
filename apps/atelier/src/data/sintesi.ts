@@ -34,9 +34,9 @@ export const NUMERI: { n: string; label: Tri }[] = [
 export const NOME = 'Experience Design Factory';
 
 export const COPERTINA_SOTTO: Tri = {
-  en: 'Each one built for a real deal, all on the same engine.',
-  it: 'Ognuna costruita per una trattativa vera, tutte sullo stesso motore.',
-  fr: 'Chacune construite pour une vraie affaire, toutes sur le même moteur.',
+  en: 'Each one built for a real opportunity, all on the same engine.',
+  it: 'Ognuna costruita per un’opportunità vera, tutte sullo stesso motore.',
+  fr: 'Chacune construite pour une vraie opportunité, toutes sur le même moteur.',
 };
 
 export const COSA = {
