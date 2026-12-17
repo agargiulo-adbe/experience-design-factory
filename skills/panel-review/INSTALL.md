@@ -13,8 +13,10 @@ prompts for the three roles are in `references/prompts/`, and the output schemas
 
 ## Claude Code — the route that has been run end to end
 
-1. Copy the folder to your skills directory:
-   `cp -r skills/panel-review ~/.claude/skills/` (or your project’s `.claude/skills/`).
+1. Unzip `panel-review.skill` into your skills directory, so that `SKILL.md` ends up at
+   `~/.claude/skills/panel-review/SKILL.md` (or your project’s `.claude/skills/panel-review/`):
+   `unzip panel-review.skill -d ~/.claude/skills/`.
+   In Claude desktop: Customize → Skills → upload the `.skill` file.
 2. Invoke it on the thing you are about to hand over: `/panel-review <target>`.
 3. It spawns every persona and the fact-checker in parallel through the Workflow tool,
    then the arbiter, and renders the verdict with
@@ -39,5 +41,6 @@ whatever the tool, the isolation is the mechanism.
 ## What it is not
 
 It does not replace a legal, security or accessibility review, and it does not talk to the
-client. The personas are portraits built from **public** sources, held internally, and never
+client. The personas are portraits built from public sources (plus Confidential material only where
+`references/persona-research.md` allows it), labeled Confidential, held internally, and never
 shown to anyone outside the team.

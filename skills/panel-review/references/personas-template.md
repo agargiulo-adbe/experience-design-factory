@@ -1,8 +1,10 @@
 # Writing panel personas (blind portraits)
 
-Personas drive the review: a weak portrait gives a generic verdict. Each portrait is **public
-knowledge only** (LinkedIn, press, the company's own pages, the person's talks); when the
-reviewed artifact is for named people, research them; when it is for roles, write the role as a
+Personas drive the review: a weak portrait gives a generic verdict. Each portrait comes from **public
+sources** (press, the company's own pages, the person's talks), plus Confidential material the
+user supplied or internal sources only where `persona-research.md` allows it. The portrait is
+**Confidential**. Named people are researched only with POCL approval (see the Data envelope in
+`SKILL.md`); when it is for roles, write the role as a
 person with a seat, a scorecard and a history.
 
 One file, one `##` per persona, 4–6 personas: the person in the room, then the people the
@@ -10,8 +12,8 @@ artifact gets forwarded to (their manager, the owner of the data or the system, 
 owner, the adjacent team or the regulator's voice when relevant).
 
 ```
-# Panel personas — <artifact> (public portraits only)
-Sources: <where the facts come from, with date>. No internal facts.
+# Panel personas — <artifact> (Confidential)
+Sources: <where the facts come from, with date>. Internal facts only where persona-research.md allows them.
 
 ## <Name or seat> — <role>, <organization>
 - Career in two lines (dates, previous roles, education if it shapes the lens).

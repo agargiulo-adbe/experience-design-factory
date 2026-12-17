@@ -138,7 +138,7 @@ Inventory, then verify, EVERY: product or feature claim · date and version · n
 Sources that count, in this order: ${pub}. ${internal}
 ${notes}
 
-For each claim return: locator (ref), the claim verbatim, status (confirmed · refuted · unverifiable · internal-only), the source URL or document that decides it, the evidence in one line, and the correction when it is not confirmed; set overstated=true for claims that are true but phrased so the audience will read more into them. Also list internal_inconsistencies: numbers that disagree between two units of the same artifact.
+If you cannot open a source (no web access, login wall, blocked fetch), the status is unverifiable, never confirmed, and the evidence says why. For each claim return: locator (ref), the claim verbatim, status (confirmed · refuted · unverifiable · internal-only), the source URL or document that decides it, the evidence in one line, and the correction when it is not confirmed; set overstated=true for claims that are true but phrased so the audience will read more into them. Also list internal_inconsistencies: numbers that disagree between two units of the same artifact.
 
 Return in ${lang}. Your final text is data for an arbiter, not a message to a person.`
 }

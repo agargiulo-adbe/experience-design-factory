@@ -22,6 +22,8 @@ the artifact as if it were public: mark it `internal-only`.{{/if}}
 {{#if internal_notes}}Author's notes and confidential context, for your eyes only:
 `{{internal_notes}}`. Nothing from there may be quoted back into the artifact.{{/if}}
 
+If you cannot open a source (no web access, login wall, blocked fetch), the status is `unverifiable`, never `confirmed`, and the evidence line says why.
+
 For each claim return: locator, the claim verbatim, status (`confirmed` · `refuted` ·
 `unverifiable` · `internal-only`), the source URL or document that decides it, the evidence in
 one line, and the correction when it is not confirmed. Also flag numbers that disagree between

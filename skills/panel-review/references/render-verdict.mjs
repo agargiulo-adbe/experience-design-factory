@@ -10,7 +10,7 @@ const opt = {}
 for (let i = 0; i < rest.length; i += 2) opt[rest[i].replace(/^--/, '')] = rest[i + 1]
 const raw = JSON.parse(fs.readFileSync(inPath, 'utf8'))
 const r = raw.result && raw.result.arbiter ? raw.result : raw   // accept the task output file ({result:{…}}) or the bare result
-const it = (opt.lang || 'it') === 'it'
+const it = (opt.lang || 'en') === 'it'
 const t = it
   ? { title: 'Panel review', round: 'giro', scores: 'Voti (media / min / max per asse; Δ vs giro precedente)', dnt: 'Non toccare', backlog: 'Backlog', p0: 'P0 — blocca il passo successivo', p1: 'P1 — la sala lo solleverà', p2: 'P2 — rifinitura', dis: 'Disaccordi mantenuti', fc: 'Fact-check', q: 'Domande che la sala farà', v: 'Verdetti in tre righe', open: 'Punti aperti dopo questo giro', by: 'sollevato da', named: 'citato da', dropped: 'ruoli senza risultato', none: 'nessuno', expected: 'risposta attesa', gap: 'lacuna', tradeoff: 'trade-off', discarded: 'Scartati dall\'arbitro' }
   : { title: 'Panel review', round: 'round', scores: 'Scores (mean / min / max per axis; Δ vs previous round)', dnt: 'Do not touch', backlog: 'Backlog', p0: 'P0 — blocks the next step', p1: 'P1 — the room will raise it', p2: 'P2 — polish', dis: 'Disagreements kept', fc: 'Fact-check', q: 'Questions the room will ask', v: 'Verdicts in three lines', open: 'Open points after this round', by: 'raised by', named: 'named by', dropped: 'roles with no result', none: 'none', expected: 'expected answer', gap: 'gap', tradeoff: 'trade-off', discarded: 'Discarded by the arbiter' }
