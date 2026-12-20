@@ -1,4 +1,4 @@
-# Handover — Parte 2 di 28
+# Handover — Parte 2 di 29
 > Torna all'indice: [HANDOVER.md](./HANDOVER.md) · [README.md](./README.md)
 
 ---
@@ -7,7 +7,7 @@
 
 > Ordinato per priorità (P0 blocca/adesso · P1 prossimo · P2 dopo/nice-to-have). Questa è la
 > fonte di verità **persistente** delle cose da fare; `/handover` la mantiene e ne proietta le
-> voci P0/P1 nella task list di sessione (effimera). Aggiornato **2026-12-14**: 3 P0 e 48 P1 qui,
+> voci P0/P1 nella task list di sessione (effimera). Aggiornato **2026-12-20**: 4 P0 e 49 P1 qui,
 > più 17 ex P0 declassate e 38 P1 di fondo nella Parte 10 e 50 P2 con le note nella Parte 22 (scorporata l'11 nov).
 > Le voci chiuse non restano qui: diventano una riga nel change log datato (§11).
 
@@ -16,8 +16,10 @@
 - **[P0] `axa-quando-serve` — panel review mai lanciata** (gate 3.4) — §45 (Parte 27) · stato nuovo del 12 dic (pagina del telefono, stitching, /umanizza, racconto riscritto su un anno vero: da `b0c7d86b` a `0f22e229`); da chiudere prima del check con la Head of Service Operations (invito del 9 dic) e del check interno del 14 gen 2027: `/panel-review apps/axa-quando-serve` (agg. 2026-12-12)
 - **[P0] `trenitalia-connessioni` — panel review mancante per lo stato corrente** (gate 3.4) — §36 (Parte 8) · ultimo giro il 27 nov; dal 3 al 9 dic il deck è cambiato di struttura (fase 0 come MVP, due strade, sette casi con dettaglio, `7211f8b3`…`a43ca619`; il 10 dic la figura a tre livelli `DiagLivelli` e la revisione di coerenza, `4adf7278`…`b90e6940`): `/panel-review apps/trenitalia-connessioni` prima dell'incontro sui casi d'uso (agg. 2026-12-10)
 - **[P0] TIM — 18 file di un altro workstream sono su `main` e deployati: decisione dell'owner** — area: `apps/tim-contenuti-su-scala`, `.github/workflows/deploy.yml`, `apps/factory-hub`, `apps/factory-showcase`, `scripts/lib/deck-routes.ts` · **§38 (Parte 16)** · l'11 ott un `git add -A` lanciato mentre il working tree era sul ramo `feat/tim-content-at-scale` ha incluso quei file in un commit di Trenitalia, **pushato e deployato**: l'app risponde **200** ed è registrata ovunque (nello showcase è `defaultPublished: false`, quindi non compare nella vetrina pubblica, ma l'URL è raggiungibile). L'errore è stato dichiarato subito e il tree restituito al ramo **senza toccare i loro file**. Tre strade, tutte dell'owner: **(a)** togliere i file da `main` (rischia di rompere il ramo del collega, che nel frattempo ci ha lavorato sopra), **(b)** togliere solo la card dello hub lasciando l'app raggiungibile, **(c)** lasciare tutto e trattarla come un'experience normale — nel qual caso le serve la **panel review**, che non è mai stata lanciata. ⚠️ Finché non si decide, ogni deploy la ripubblica (agg. 2026-10-12)
+- **[P0] `atelier` — panel review mancante per lo stato corrente** (gate 3.4) — §21 (Parte 9) · il 15 dic nascono `/exec/` e `/breve/` (exec summary per la leadership Adobe, pagina del telefono, copia per Awesome); c'è stata una revisione finale ma nessun verdetto del panel · comando: `/panel-review apps/atelier` (agg. 2026-12-20)
 
 **P1 — prossimo**
+- **[P1] `atelier` — il capitolo «The plan» del deck lungo porta ancora il piano di settembre** — `apps/atelier` · l'exec del 15 dic usa il piano a quattro wave della lavagna del 9 dic; va riallineato il deck lungo (agg. 2026-12-20)
 - **[P1] CI di `main` rossa su `content-audit`** — `apps/trenitalia-connessioni/src/data/casi-duso.ts` r. 726-737 · quattro frasi ripetute 2× in `casi-duso` (lo stato condiviso fra casi): riscriverle o autorizzarle nel gate, decisione dell'owner. Typecheck e lint (file tracciati) puliti dall'11 dic (agg. 2026-12-11)
 - **[P1] Lavoro non committato nel working tree: chi lo possiede lo committa** — Trenitalia è committata il 3 dic; restano `scripts/pptx/compose.py` (separatore delle migliaia per lingua, piè di pagina corretto anche nei **layout**: la ½ immagine usciva «Adobe Confidential» su un deck pubblico), `scripts/documents/` + `package.json` (`pnpm documents`, documenti M365 via Graph: serve un'app Entra approvata da IT), `.vscode/mcp.json` (server `atelier`), `.gitignore` · non toccati da `/handover` (agg. 2026-12-14)
 - **[P1] `axa-quando-serve` — su quale strumento l'agente vede in agenzia il profilo RTCDP** — §45.6 (Parte 27) · il momento 03 lo dà per fatto; domanda per il SC, dipende dall'installato AXA (agg. 2026-12-12)

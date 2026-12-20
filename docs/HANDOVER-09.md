@@ -1,4 +1,4 @@
-# Handover — Parte 9 di 28
+# Handover — Parte 9 di 29
 > Torna all'indice: [HANDOVER.md](./HANDOVER.md) · [README.md](./README.md)
 
 ---
@@ -142,6 +142,12 @@ Cambia la **tesi**, non le slide: da «una fabbrica di pitch da scalare a cinqua
 **Rischio accettato (v0).** La chiave `anon` sta nell'HTML: chiunque la legga può inserire righe in `deck_events` entro i `with check` della policy — anche con `project='atelier'`, cioè proprio sui numeri della slide di prova. Contro la **lettura** anonima l'unica difesa è la RLS, perché i default privileges del progetto sono larghi (§Task 1). Accettato per la v0: si rivede con l'auth enterprise a M3.
 
 **Limite di verifica.** `audit:deck` non passa query string, quindi la slide telemetria è auditata solo nello stato vuoto: lo stato **popolato** è verificato a screenshot con `?telemetry=mock`, non dal gate.
+
+### 21.9 L'exec summary in due minuti e la pagina del telefono (15 dic 2026)
+- `/exec/`: sei slide, elevator pitch su schermo per un rappresentante della leadership Adobe. `/breve/`: la lettura dal telefono, sfogliata a pagine. Testi in una fonte sola, `src/data/sintesi.ts`; il piano a quattro wave è quello della lavagna del 9 dic.
+- La prova è la parete delle diciannove copertine vere, catturate dalle build, che si riordinano sotto ogni idea. Il link è uno solo: dal telefono `/exec/` porta a `/breve/`. Anteprima `og-sintesi.png`.
+- Copia per Awesome, per le reti che bloccano `*.github.io`: `scripts/awesome-pack-atelier.sh --pubblica`, con la CLI `adt` e il token solo sul Mac. Niente workflow automatico, per non mettere un token Awesome nei secret di un repo pubblico.
+- Da fare: il panel sullo stato nuovo (P0) e il capitolo «The plan» del deck lungo, fermo al piano di settembre (P1).
 
 ### 21.5 Pending / note
 - ~~**Boardroom Quest**~~ — **superata dal 14 set**: il gioco è diventato **«La simulazione»**
