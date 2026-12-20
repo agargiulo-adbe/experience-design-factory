@@ -260,6 +260,9 @@ const radar = {
      eleggibile: i suoi casi aperti sono un passaggio di consegne, non attainment. */
   patch: new Map<string, { gruppo: string; flm: string; nota: string }>(),
   miaFlm: undefined as string | undefined,
+  /* Una patch scoperta che copri tu finché non arriva il suo PSS: i suoi account contano come
+     tuoi, ma si marcano «ad interim», perché il giorno dell'arrivo diventano passaggi. */
+  interim: new Set<string>(),
   gruppiMiaPatch: [] as { gruppo: string; ae: string; pyOpen: number; rbob: number }[],
   avvisi: [] as string[],
 };
@@ -343,6 +346,7 @@ if (radar.presente) {
   if (patch) {
     const s = readFileSync(patch, 'utf8');
     radar.miaFlm = s.match(/^FLM della mia patch:\s*(.+)$/m)?.[1].trim();
+    for (const m of s.matchAll(/^Patch in copertura ad interim:\s*([^—\n]+)/gm)) radar.interim.add(m[1].trim());
     const b0 = s.indexOf('## Il book FY26 nelle patch');
     if (b0 >= 0) for (const r of s.slice(b0).split('\n').slice(1)) {
       if (r.startsWith('## ')) break;
@@ -365,7 +369,7 @@ if (radar.presente) {
   const nellaMiaPatch = (account: string): boolean => {
     if (!radar.miaFlm || !radar.patch.size) return true;     // niente patch dichiarata: vale il book
     const p = radar.patch.get(norm(account));
-    return !p || p.flm === radar.miaFlm;                      // un account non abbinato non si esclude a caso
+    return !p || p.flm === radar.miaFlm || radar.interim.has(p.flm); // un account non abbinato non si esclude a caso
   };
   const conta = (account: string, prodotto: string): boolean =>
     radar.eleggibili.includes(norm(prodotto)) && nellaMiaPatch(account);
@@ -944,7 +948,7 @@ if (SOLO_CROSS) {
     for (const x of radar.posseduti.get(acc) ?? []) out.add(SIGLE[x] ?? x);
     return out;
   };
-  const fuoriPatch = radar.book.filter((b) => { const x = radar.patch.get(norm(b.account)); return radar.miaFlm && x && x.flm !== radar.miaFlm; });
+  const fuoriPatch = radar.book.filter((b) => { const x = radar.patch.get(norm(b.account)); return radar.miaFlm && x && x.flm !== radar.miaFlm && !radar.interim.has(x.flm); });
   const mappa = radar.book.filter((b) => !fuoriPatch.includes(b));
   console.log(`\naccounts --cross · la mappa del cross-sell su ${mappa.length} account del book` +
     (fuoriPatch.length ? ` (${fuoriPatch.length} esclusi: sono in un'altra patch FY27)` : ''));
@@ -985,6 +989,7 @@ if (radar.presente) {
      per il piano; se hanno casi aperti nel registro, quei casi sono un passaggio da fare. */
   if (radar.miaFlm && radar.patch.size) {
     const fuori = radar.book.filter((b) => { const x = radar.patch.get(norm(b.account)); return x && x.flm !== radar.miaFlm; });
+    const nInterim = fuori.filter((b) => radar.interim.has(radar.patch.get(norm(b.account))!.flm)).length;
     const perFlm = new Map<string, string[]>();
     for (const b of fuori) {
       const x = radar.patch.get(norm(b.account))!;
@@ -996,8 +1001,12 @@ if (radar.presente) {
     }
     const nuovi = radar.gruppiMiaPatch.filter((g) => !contoDi(g.gruppo));
     console.log(`Patch FY27 · ${radar.miaFlm}: ${radar.gruppiMiaPatch.length} gruppi, ${nuovi.length} senza cartella` +
-      ` · ${fuori.length} account del book FY26 passano ad altre patch e non contano più per il piano`);
-    if (!SOLO_FERMI) for (const [flm, l] of perFlm) console.log(`  → ${flm === 'nessuna' ? 'in nessuna patch' : flm}: ${l.join(' · ')}`);
+      ` · ${fuori.length - nInterim} account del book FY26 passano ad altre patch e non contano più per il piano` +
+      (nInterim ? ` · ${nInterim} restano tuoi ad interim` : ''));
+    if (!SOLO_FERMI) for (const [flm, l] of perFlm) {
+      const testa = radar.interim.has(flm) ? `${flm}, ad interim finché non arriva il suo PSS` : flm === 'nessuna' ? 'in nessuna patch' : flm;
+      console.log(`  ${radar.interim.has(flm) ? '≈' : '→'} ${testa}: ${l.join(' · ')}`);
+    }
     if (!SOLO_FERMI && nuovi.length) {
       const top = [...nuovi].sort((a, b) => b.pyOpen - a.pyOpen).slice(0, 6);
       console.log(`  nuovi con più pipe FY27: ${top.map((g) => `${g.gruppo} ${soldi(g.pyOpen)}`).join(' · ')}`);
@@ -1059,7 +1068,7 @@ if (rinnoviVicini.length) {
     const peso = r.eleggibile === undefined ? ' ' : r.eleggibile ? '€' : '·';
     const pa = radar.patch.get(norm(r.account));
     const rischio = (/not at risk|^n\/a$|^$/i.test(r.rischio) ? '' : ` · ${r.rischio}`) +
-      (radar.miaFlm && pa && pa.flm !== radar.miaFlm ? ` · → ${pa.flm}` : '');
+      (radar.miaFlm && pa && pa.flm !== radar.miaFlm ? (radar.interim.has(pa.flm) ? ` · ≈ ${pa.flm} ad interim` : ` · → ${pa.flm}`) : '');
     console.log(`  ${peso} ${iso(r.quando)}  ${taglia(r.account, 24).padEnd(24)} ${taglia(r.prodotto, 26).padEnd(26)} ${soldi(r.rbob).padStart(7)} ${stato}${rischio}${br}`);
   }
   if (radar.eleggibili.length) console.log('  («€» = il prodotto conta per M1/M2 del Goal Sheet · «·» = relazione, non attainment' +
