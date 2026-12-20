@@ -252,7 +252,15 @@ const radar = {
   salute: [] as Salute[],
   posseduti: new Map<string, Set<string>>(),
   eleggibili: [] as string[],
+  tetti: new Map<string, number>(),          // norm(prodotto) → % massima della quota (sezione «Tetti» del Goal Sheet)
+  goalProvvisorio: false,
   fineQuarter: undefined as Date | undefined,
+  /* FY27: la patch. norm(account del book) → FLM; `miaFlm` è la riga «FLM della mia patch».
+     Un account fuori dalla mia patch NON conta più per il piano, anche se il prodotto è
+     eleggibile: i suoi casi aperti sono un passaggio di consegne, non attainment. */
+  patch: new Map<string, { gruppo: string; flm: string; nota: string }>(),
+  miaFlm: undefined as string | undefined,
+  gruppiMiaPatch: [] as { gruppo: string; ae: string; pyOpen: number; rbob: number }[],
   avvisi: [] as string[],
 };
 
@@ -315,8 +323,52 @@ if (radar.presente) {
       const corpo = s.slice(s.indexOf('\n', i0), i1).replace(/\n/g, ' ');
       radar.eleggibili = corpo.split(';').map((x) => norm(x)).filter((x) => x.length > 1);
     }
-    radar.fineQuarter = data(s.match(/chiude il\s+(\S+)/)?.[1] ?? '');
+    radar.goalProvvisorio = /PROVVISORIO/.test(s.slice(0, 200));
+    const t0 = s.indexOf('## Tetti');
+    if (t0 >= 0) for (const r of s.slice(t0).split('\n').slice(1)) {
+      if (r.startsWith('## ')) break;
+      const m = r.match(/^-\s*([^:]+):\s*(\d+)%/);
+      if (m) radar.tetti.set(norm(m[1]), +m[2]);
+    }
+    /* Il quarter che chiude: il PRIMO fra quelli dichiarati («Q1 al AAAA-MM-GG») che è ancora
+       davanti. Con una sola data («chiude il») il conto andava in negativo dal giorno dopo,
+       ed è così che il 20 dic 2026 la testata diceva «il quarter chiude fra -23 gg». */
+    const quarter = [...s.matchAll(/Q\d\s+al\s+(\d{4}-\d{2}-\d{2})/g)]
+      .map((m) => data(m[1])).filter((d): d is Date => !!d).sort((a, b) => +a - +b);
+    radar.fineQuarter = quarter.find((d) => giorni(d) <= 0) ?? data(s.match(/chiude il\s+(\S+)/)?.[1] ?? '');
   } else radar.avvisi.push('manca Goal_Sheet_FY*.md: i rinnovi non si possono pesare sul piano');
+
+  // Patch FY27: chi copre che cosa. Si legge prima di Panorama, perché pesa l'eleggibilità.
+  const patch = piuRecente(MAPPA, /^Patch_FY\d+\.md$/);
+  if (patch) {
+    const s = readFileSync(patch, 'utf8');
+    radar.miaFlm = s.match(/^FLM della mia patch:\s*(.+)$/m)?.[1].trim();
+    const b0 = s.indexOf('## Il book FY26 nelle patch');
+    if (b0 >= 0) for (const r of s.slice(b0).split('\n').slice(1)) {
+      if (r.startsWith('## ')) break;
+      const c = r.split('|').map((x) => x.trim());
+      if (c.length < 5 || !c[1] || c[1] === 'Account del book' || /^-+$/.test(c[1])) continue;
+      radar.patch.set(norm(c[1]), { gruppo: c[2], flm: c[3], nota: c[4] ?? '' });
+    }
+    // i gruppi della mia patch: la sezione «## <FLM> · …»
+    if (radar.miaFlm) {
+      const g0 = s.indexOf(`## ${radar.miaFlm} ·`);
+      if (g0 >= 0) for (const r of s.slice(g0).split('\n').slice(1)) {
+        if (r.startsWith('## ')) break;
+        const c = r.split('|').map((x) => x.trim());
+        if (c.length < 10 || c[1] === 'Gruppo' || /^-+$/.test(c[1])) continue;
+        const k = (x: string) => (parseFloat(x.replace(/\./g, '').replace(',', '.')) || 0) * 1000;
+        radar.gruppiMiaPatch.push({ gruppo: c[1], ae: c[3], pyOpen: k(c[8]), rbob: k(c[9]) });
+      }
+    }
+  }
+  const nellaMiaPatch = (account: string): boolean => {
+    if (!radar.miaFlm || !radar.patch.size) return true;     // niente patch dichiarata: vale il book
+    const p = radar.patch.get(norm(account));
+    return !p || p.flm === radar.miaFlm;                      // un account non abbinato non si esclude a caso
+  };
+  const conta = (account: string, prodotto: string): boolean =>
+    radar.eleggibili.includes(norm(prodotto)) && nellaMiaPatch(account);
 
   // Panorama: P3 sono i rinnovi, in blocchi `;`-separati, uno per trimestre
   const pano = piuRecente(MAPPA, /^Panorama_\d{8}\.md$/);
@@ -331,7 +383,7 @@ if (radar.presente) {
       const quando = data(c[2]);
       if (!quando) continue;
       const rin: Rinnovo = { account: c[0], prodotto: c[1], quando, rbob: parseFloat(c[4]) || 0, rischio: c[6] };
-      if (radar.eleggibili.length) rin.eleggibile = radar.eleggibili.includes(norm(rin.prodotto));
+      if (radar.eleggibili.length) rin.eleggibile = conta(rin.account, rin.prodotto);
       radar.rinnovi.push(rin);
     }
     if (!radar.rinnovi.length) radar.avvisi.push('Panorama c\'è ma le righe P3 non si leggono');
@@ -350,7 +402,7 @@ if (radar.presente) {
           account: c[0], nome: c[1] ?? '', prodotto: c[2] ?? '', stage: c[3] ?? '',
           valore: parseFloat((c[4] ?? '').replace(/,/g, '')) || 0, chiude,
         };
-        if (radar.eleggibili.length) o.eleggibile = radar.eleggibili.includes(norm(o.prodotto));
+        if (radar.eleggibili.length) o.eleggibile = conta(o.account, o.prodotto);
         radar.opportunita.push(o);
       }
     }
@@ -873,9 +925,11 @@ if (SOLO_CROSS) {
      Una casella vuota diventa un'opportunità SOLO incrociata con un segnale — una
      frase del cliente, uno sforamento, un rinnovo, un evento. Senza quel segnale,
      proporre il prodotto che manca è l'approccio che le fonti interne giudicano debole. */
+  /* Solo i prodotti che il Goal Sheet in vigore fa contare: l'elenco cambia ogni anno, e una
+     mappa che elenca fra le caselle vuote un prodotto uscito spinge a proporre ciò che non conta. */
   const CHIAVE = ['analytics', 'cja', 'target', 'rtcdp', 'journey ajo', 'campaign',
     'marketo engage', 'content analytics', 'aep add on data distiller',
-    'agent orchestrator cx enterprise coworker'];
+    'agent orchestrator cx enterprise coworker'].filter((k) => !radar.eleggibili.length || radar.eleggibili.includes(k));
   /* Le sigle del footprint non sono i nomi del Goal Sheet: la mappa è dichiarata qui
      invece di essere indovinata, perché un abbinamento mancato fa sembrare scoperto
      un prodotto che l'account ha già — il peggiore degli errori su una mappa di
@@ -890,10 +944,13 @@ if (SOLO_CROSS) {
     for (const x of radar.posseduti.get(acc) ?? []) out.add(SIGLE[x] ?? x);
     return out;
   };
-  console.log(`\naccounts --cross · la mappa del cross-sell su ${radar.book.length} account del book`);
+  const fuoriPatch = radar.book.filter((b) => { const x = radar.patch.get(norm(b.account)); return radar.miaFlm && x && x.flm !== radar.miaFlm; });
+  const mappa = radar.book.filter((b) => !fuoriPatch.includes(b));
+  console.log(`\naccounts --cross · la mappa del cross-sell su ${mappa.length} account del book` +
+    (fuoriPatch.length ? ` (${fuoriPatch.length} esclusi: sono in un'altra patch FY27)` : ''));
   console.log('Fonte: Radar/Mappa_Account (PanoAI) × i prodotti eleggibili del Goal Sheet.\n');
   let vuote = 0;
-  for (const b of radar.book) {
+  for (const b of mappa) {
     const p = ha(b.account);
     const presenti = CHIAVE.filter((k) => p.has(k));
     const manca = CHIAVE.filter((k) => !p.has(k));
@@ -922,7 +979,30 @@ if (radar.presente) {
     console.log('      Si rinfresca coi prompt in Radar/Mappa_Account/_PROMPT_PanoAI.md (~10 minuti).');
     console.log('      Per i soli rinnovi vicini basta Labrador: `/accounts rinfresca` (brief per account).');
   }
+  if (radar.goalProvvisorio) console.log('  ⚠️  Goal Sheet PROVVISORIO: regole dalla mail della manager, quota non approvata.');
   for (const a of radar.avvisi) console.log(`  ⚠️  ${a}`);
+  /* FY27: il book FY26 si è diviso fra patch. Gli account che escono dalla mia non contano più
+     per il piano; se hanno casi aperti nel registro, quei casi sono un passaggio da fare. */
+  if (radar.miaFlm && radar.patch.size) {
+    const fuori = radar.book.filter((b) => { const x = radar.patch.get(norm(b.account)); return x && x.flm !== radar.miaFlm; });
+    const perFlm = new Map<string, string[]>();
+    for (const b of fuori) {
+      const x = radar.patch.get(norm(b.account))!;
+      const c = contoDi(b.account);
+      const casi = c && !c.senzaRegistro ? aperti(c).length : 0;
+      const l = perFlm.get(x.flm) ?? [];
+      l.push(`${b.account}${casi ? ` (${casi} ${casi === 1 ? 'caso' : 'casi'})` : ''}`);
+      perFlm.set(x.flm, l);
+    }
+    const nuovi = radar.gruppiMiaPatch.filter((g) => !contoDi(g.gruppo));
+    console.log(`Patch FY27 · ${radar.miaFlm}: ${radar.gruppiMiaPatch.length} gruppi, ${nuovi.length} senza cartella` +
+      ` · ${fuori.length} account del book FY26 passano ad altre patch e non contano più per il piano`);
+    if (!SOLO_FERMI) for (const [flm, l] of perFlm) console.log(`  → ${flm === 'nessuna' ? 'in nessuna patch' : flm}: ${l.join(' · ')}`);
+    if (!SOLO_FERMI && nuovi.length) {
+      const top = [...nuovi].sort((a, b) => b.pyOpen - a.pyOpen).slice(0, 6);
+      console.log(`  nuovi con più pipe FY27: ${top.map((g) => `${g.gruppo} ${soldi(g.pyOpen)}`).join(' · ')}`);
+    }
+  }
 } else {
   console.log('Radar assente (docs/Adobe/Radar/): niente book, niente rinnovi, niente peso sul piano.');
 }
@@ -977,10 +1057,14 @@ if (rinnoviVicini.length) {
       br = e === undefined ? ' · senza brief' : e > GIORNI_BRIEF ? ` · brief di ${e} gg` : ` · brief ✓ ${e} gg`;
     }
     const peso = r.eleggibile === undefined ? ' ' : r.eleggibile ? '€' : '·';
-    const rischio = /not at risk|^n\/a$|^$/i.test(r.rischio) ? '' : ` · ${r.rischio}`;
+    const pa = radar.patch.get(norm(r.account));
+    const rischio = (/not at risk|^n\/a$|^$/i.test(r.rischio) ? '' : ` · ${r.rischio}`) +
+      (radar.miaFlm && pa && pa.flm !== radar.miaFlm ? ` · → ${pa.flm}` : '');
     console.log(`  ${peso} ${iso(r.quando)}  ${taglia(r.account, 24).padEnd(24)} ${taglia(r.prodotto, 26).padEnd(26)} ${soldi(r.rbob).padStart(7)} ${stato}${rischio}${br}`);
   }
-  if (radar.eleggibili.length) console.log('  («€» = il prodotto conta per M1/M2 del Goal Sheet · «·» = relazione, non attainment)');
+  if (radar.eleggibili.length) console.log('  («€» = il prodotto conta per M1/M2 del Goal Sheet · «·» = relazione, non attainment' +
+    (radar.miaFlm ? ', o account fuori dalla mia patch' : '') + ')');
+  for (const [prod, pct] of radar.tetti) console.log(`  (${prod}: conta al massimo per il ${pct}% della quota)`);
 }
 
 if (oppFuture.length) {

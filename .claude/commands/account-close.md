@@ -102,7 +102,10 @@ Tre regole, e la prima è assoluta:
 
 Se il prodotto **non è eleggibile** per il piano (Goal Sheet), scrivilo nella riga: è
 un'occasione di relazione o uno spunto per un collega, non attainment. Confonderli porta a
-lavorare su cose che non contano.
+lavorare su cose che non contano. L'elenco si rilegge dal Goal Sheet in vigore, che dal
+FY27 ha anche dei **tetti**. Vale lo stesso per gli account che
+`Mappa_Account/Patch_FY27.md` mette **in un'altra patch**: lì la riga giusta non è un
+segnale commerciale, è il passaggio — a chi, entro quando, con quale documento.
 
 **Prima di proporla, il controllo col CRM.** Apri la cache di Labrador che l'apertura ha
 lasciato (`docs/Adobe/Radar/Labrador/<account del book>_*-chat.md` o `-brief.md`) e guarda

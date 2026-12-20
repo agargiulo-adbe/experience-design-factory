@@ -179,7 +179,7 @@ rispettata, se no nascono due copie degli stessi numeri — che divergono **semp
 
 | | Possiede | Esempi |
 | --- | --- | --- |
-| **Radar** | i **numeri** e la **struttura** | book dei 25 account, ARR, ECC ID e IMS Org, team Adobe, prodotti con date di contratto, rinnovi, opportunità aperte, salute, e i **prodotti eleggibili** per il piano (Goal Sheet) |
+| **Radar** | i **numeri** e la **struttura** | il book (dal FY27 la **patch**, in `Patch_FY27.md`), ARR, ECC ID e IMS Org, team Adobe, prodotti con date di contratto, rinnovi, opportunità aperte, salute, e i **prodotti eleggibili** per il piano (Goal Sheet) |
 | **`ACCOUNT.md`** | la **storia** | dove siamo, chi ha la palla, i blocchi, i fatti detti in riunione, i vincoli e il vocabolario del cliente |
 
 Quindi: **il registro non ricopia** ARR, date di rinnovo, identificativi e nomi del team.
@@ -188,7 +188,14 @@ Li citerebbe vecchi. Se un numero del Radar è sbagliato si corregge **nel Radar
 I file del Radar:
 - `Mappa_Account/Anagrafica_account.md` — il book, trimestrale
 - `Mappa_Account/Panorama_AAAAMMGG.md` — rinnovi, opportunità, rischi; mensile
-- `Mappa_Account/Goal_Sheet_FY*.md` — il piano: quali prodotti **contano** per M1/M2
+- `Mappa_Account/Goal_Sheet_FY*.md` — il piano: quali prodotti **contano** per M1/M2, e i
+  **tetti** (dal FY27 un prodotto conta solo fino a una quota massima). Il radar usa sempre il più
+  recente; uno marcato PROVVISORIO porta le regole comunicate dalla manager prima che esca il
+  Goal Sheet, e si riscrive quando arriva
+- `Mappa_Account/Patch_FY27.md` — **chi copre che cosa nel FY27**: i gruppi di ogni patch del
+  team (AE, segmento, ARR, pipe e base di rinnovo dal foglio della manager) e l'abbinamento fra
+  il book FY26 e i gruppi nuovi. `pnpm accounts` lo legge: un account passato a un'altra patch
+  non conta più per il piano, e i suoi casi aperti diventano passaggi di consegne
 - `Mappa_Account/_PROMPT_PanoAI.md` — i prompt per rinfrescarlo (~10 minuti)
 - `Registro_opportunita.md` — backlog trasversale dei **segnali**, celle corte; il seguito delle
   celle in `Registro_opportunita_storia.md`, le righe chiuse in `Registro_opportunita_archivio.md`;

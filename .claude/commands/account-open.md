@@ -27,7 +27,19 @@ account**: sono depositi di materiale. Non hanno registro e non si aprono con qu
 - `Mappa_Account/Panorama_AAAAMMGG.md` (**il più recente**) — rinnovi, opportunità aperte,
   rischi di questo account;
 - `Mappa_Account/Goal_Sheet_FY*.md` — se un rinnovo o un'opportunità è su un prodotto
-  **eleggibile**, conta per il piano; se non lo è, è relazione e va detto così;
+  **eleggibile**, conta per il piano; se non lo è, è relazione e va detto così. L'elenco
+  **cambia da un anno all'altro** — dal FY27 alcuni prodotti sono usciti e uno ha un tetto
+  (sezione «Tetti») — quindi si legge dal file, mai a memoria. Su un deal di un prodotto che
+  non conta per noi ma resta pagato all'AE, il motore è l'AE, e per noi conta ciò che ci
+  entra di eleggibile. Finché il Goal Sheet è marcato PROVVISORIO, la quota non è nota: non
+  si citano percentuali di attainment;
+- `Mappa_Account/Patch_FY27.md` — **di chi è l'account nel FY27**. Se il gruppo è in
+  un'altra patch (un altro FLM), apri dicendolo: i casi aperti sono un **passaggio di
+  consegne** da concordare con la manager, non lavoro che conta per il piano. Se il gruppo è
+  nella tua patch ma non ha cartella, è un account **nuovo**: il grafo dei contatti
+  non c'è e Labrador può rispondere «accesso negato» finché l'assegnazione TAP non arriva in
+  CRM (misurato il 20 dic 2026 su due gruppi nuovi) — non si ritenta, si usano i numeri
+  del foglio e si dice che il CRM non è leggibile;
 - `alias_cartelle.md` — con che nome questo account sta nel book (`Telecom Italia` è `TIM`).
 
 Dì **quanto è vecchio** lo snapshot del Radar. Oltre un mese e mezzo, i numeri si citano

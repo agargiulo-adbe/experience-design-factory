@@ -9,7 +9,12 @@ Dai la vista d'insieme sugli account. Argomento ricevuto: `$ARGUMENTS`
    cartella del repo. Fuori dal repo l'utente ha la funzione di shell `accounts`, che fa
    la stessa cosa — è documentata in `docs/CLAUDE.md`.
 2. Riporta l'esito **sintetizzato**, non incollato: in testa ciò che chiede attenzione oggi
-   — passi scaduti e account fermi — poi il resto.
+   — passi scaduti e account fermi — poi il resto. Dal FY27 lo script stampa in testa la
+   riga **Patch FY27**: quanti gruppi ha la patch, quanti senza cartella, e quali account del
+   book FY26 passano ad altre patch con i loro casi aperti. Quei casi non si propongono come
+   lavoro da fare: si propongono come **passaggi** da chiudere, con la data. Nei rinnovi,
+   «→ <FLM>» marca un account fuori patch, e «·» ciò che il Goal Sheet in vigore non fa
+   contare (l'elenco cambia ogni anno: si legge dal file).
 3. Se qualcosa è scaduto o fermo da settimane, **proponi** da quale cominciare e perché. Un
    account fermo con un caso bloccato su un terzo pesa più di un account fermo senza casi
    aperti; un account con una data vicina in calendario pesa più di uno senza.

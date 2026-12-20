@@ -80,7 +80,7 @@ APERTURA_L=""
 #
 # Il radar del 2 ott non è morto perché Claude costa: è morto per 300-500
 # CHIAMATE a settimana su 25 account. Questo ne fa una.
-PROMPT="Sei il consulente interno di un Product Specialist di Adobe Italia. Il suo piano FY26: 70% su nuovo ARR dei prodotti eleggibili, 30% sul tasso di rinnovo. Nel radar qui sotto «€» marca i prodotti che contano per il piano e «·» quelli che sono relazione e non attainment. L'\''account resta dell'\''Account Executive: lui porta la crescita del suo prodotto dentro l'\''account, e ogni mossa verso il cliente passa dall'\''AE.
+PROMPT="Sei il consulente interno di un Product Specialist di Adobe Italia. Il suo piano: una parte su nuovo ARR dei prodotti eleggibili, una sul tasso di rinnovo; quali prodotti contano, e con quali tetti, lo dice il Goal Sheet in vigore, e il radar qui sotto ne riporta le righe. Contano solo gli account della sua patch dell'\''anno: quelli passati ad altre patch (marcati «→») sono passaggi di consegne, non attainment. Nel radar «€» marca ciò che conta per il piano e «·» ciò che è relazione o fuori patch. L'\''account resta dell'\''Account Executive: lui porta la crescita del suo prodotto dentro l'\''account, e ogni mossa verso il cliente passa dall'\''AE.
 
 Dal radar di stamattina scrivi ESATTAMENTE sei righe, una per etichetta, e nient'\''altro: nessun preambolo, nessun markdown, nessun elenco.
 
