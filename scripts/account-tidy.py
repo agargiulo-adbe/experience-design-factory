@@ -311,10 +311,12 @@ def giro(account: str, esegui: bool, tag: bool) -> int:
         # 03-analisi con un nome nuovo fa girare il prossimo panel su ritratti
         # che non trova, e il verdetto esce plausibile e inutile. Trovato il
         # 26 ott 2026 sulla chiusura di Enel, in dry-run.
-        # I `CASO-<slug>.md` stanno qui per la stessa ragione: il `ACCOUNT.md`
-        # li richiama per percorso.
+        # I `CASO-<slug>.md` e i `LOG-AAAA-MM.md` stanno qui per la stessa
+        # ragione: il `ACCOUNT.md` li richiama per percorso. I LOG nascono dal
+        # contratto di leggibilità (20 dic 2026): quando il registro supera
+        # 48 KB, il log esce in file mensili accanto a lui.
         if f.name in ("ACCOUNT.md", "CLAUDE.md") or f.name.startswith(
-                ("PANEL-", "CASO-")):
+                ("PANEL-", "CASO-", "LOG-")):
             continue
         if f.name in di_pipeline:
             print(f"  {f.name[:46]:<46}   resta: lo cita un generatore dell'account")

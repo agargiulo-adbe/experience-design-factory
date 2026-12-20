@@ -82,7 +82,8 @@ esce**, perché una riga senza destinatario fa perdere tempo invece di farne ris
 | **MUOVE** | M1, M2 o «relazione» — così si vede se tocca il piano · più `Q4?` |
 
 - **`accounts --apertura`** la mostra · **`--apertura --deposita`** la deposita come riga nel
-  `Registro_opportunita.md` con la decisione vuota, ed è ciò che fa il giro della mattina.
+  file del mese, `Registro_aperture_AAAA-MM.md`, con la decisione vuota, ed è ciò che fa il giro
+  della mattina (fino al 20 dic 2026 le aperture stavano in `Registro_opportunita.md`).
 - **Una al giorno per davvero**: se oggi una è già stata proposta e non ha risposta, il
   comando rimostra quella invece di aggiungerne un'altra. Tre al giorno fanno sessanta al
   mese, che è la quantità che non si lavora.
@@ -189,8 +190,10 @@ I file del Radar:
 - `Mappa_Account/Panorama_AAAAMMGG.md` — rinnovi, opportunità, rischi; mensile
 - `Mappa_Account/Goal_Sheet_FY*.md` — il piano: quali prodotti **contano** per M1/M2
 - `Mappa_Account/_PROMPT_PanoAI.md` — i prompt per rinfrescarlo (~10 minuti)
-- `Registro_opportunita.md` — backlog trasversale. **La colonna «Decisione Antonio» non si
-  tocca mai**: è dove una persona scrive SÌ / NO / DOPO
+- `Registro_opportunita.md` — backlog trasversale dei **segnali**, celle corte; il seguito delle
+  celle in `Registro_opportunita_storia.md`, le righe chiuse in `Registro_opportunita_archivio.md`;
+  le **aperture** in `Registro_aperture_AAAA-MM.md` (dal 20 dic 2026). **La colonna «Decisione
+  Antonio» non si tocca mai**, in nessuno di questi file: è dove una persona scrive SÌ / NO / DOPO
 - `alias_cartelle.md` — con che nome un account sta nel book (`Telecom Italia` è `TIM`)
 - `giri/AAAAMMGG-HHMM.md` — l'esito del **giro automatico** di ogni mattina (lun-ven
   07:30, launchd). Si scrive sempre, anche quando non c'è niente: è il battito, e
@@ -279,8 +282,9 @@ Prima di concludere una sessione in cui è cambiata una delle quattro cose:
 
 1. riscrivi **Dove siamo**, **Palla a**, **Prossimo passo**;
 2. **aggiungi** i fatti nuovi, ognuno con fonte e data;
-3. **aggiungi** una riga al log — il log è *append-only*: non si riscrive e non si
-   riordina mai, nemmeno per pulizia. Ogni riga porta l'**identificativo** di dove
+3. **aggiungi** una riga al log, in coda al registro o, se l'account ha il log in file
+   mensili, in coda al `LOG-AAAA-MM.md` del mese in corso — il log è *append-only*: non si
+   riscrive e non si riordina mai, nemmeno per pulizia. Ogni riga porta l'**identificativo** di dove
    sta la cosa: `thread <id>` per una mail, `Teams <data, chi>` per una chat,
    `WhatsApp <data, chi>`, `/Plaud/<file>.txt` per una trascrizione. Senza, ritrovarla
    costa cinque minuti;
@@ -402,11 +406,17 @@ Log (append-only)
 
 Note sul template:
 
-- **Un file per cliente, i casi come sezioni.** Un caso esce in un file suo
-  (`CASO-<slug>.md`) soltanto quando la sua sezione supera ~120 righe, e nel
-  `ACCOUNT.md` resta la riga di rimando. Prima è cerimonia che si paga subito e
-  serve dopo. È la stessa logica con cui `HANDOVER.md` si è spezzato: quando ha
-  toccato il tetto, non prima.
+- **Ogni file dell'account si legge al 100% da una nuova sessione** (BINDING, 20 dic
+  2026): `ACCOUNT.md`, ogni `CASO-*.md` e ogni `LOG-*.md` stanno sotto **1500 righe, 48 KB
+  e 1800 caratteri per riga**, lo stesso contratto degli HANDOVER. Si misura con
+  `python3 scripts/account-size.py <Account>`. Un registro oltre il limite non è un file
+  lungo: è un file che la sessione successiva legge a metà senza saperlo.
+- **Un file per cliente, i casi come sezioni, finché il contratto regge.** Quando un file
+  lo supera si divide in chiusura (`/account-close`, passo 4): prima il log in
+  `LOG-AAAA-MM.md` mensili, tagliati in sequenza; poi i casi grandi in `CASO-<slug>.md`, con
+  la **testata viva** (`Dove siamo`, `Palla a`, `Prossimo passo`) che resta nel registro,
+  perché è lì che la legge `pnpm accounts`. Prima del limite è cerimonia: si divide quando
+  si tocca il tetto, non prima, come è successo a `HANDOVER.md`.
 - **Ogni riga di log nata da una mail porta l'identificativo del thread**, non solo
   la data. Senza, ritrovarla costa cinque minuti; con, dieci secondi.
 - **Le date in chiaro, mai relative.** «il mese scorso» non si legge a febbraio.

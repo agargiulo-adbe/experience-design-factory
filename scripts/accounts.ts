@@ -42,7 +42,9 @@ process.stdout.on('error', (e: NodeJS.ErrnoException) => { if (e.code !== 'EPIPE
 
 const ROOT = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const DOCS = join(ROOT, 'docs');
-const RADAR = join(DOCS, 'Adobe/Radar');
+// ACCOUNTS_RADAR_DIR solo per le prove: punta a una COPIA del Radar, così --decidi e
+// --deposita si provano senza scrivere nel registro vero (20 dic 2026).
+const RADAR = process.env.ACCOUNTS_RADAR_DIR || join(DOCS, 'Adobe/Radar');
 const SOLO_FERMI = process.argv.includes('--fermi');
 /* --rilievi: stampa SOLO le righe che meritano una notifica, al massimo cinque, e
    NIENTE se non c'è nulla. È il contratto con il cron: output vuoto = silenzio. */
@@ -557,6 +559,34 @@ if (oppFerme.length) {
 }
 for (const c of fermi) rilievi.push(`${c.cliente} fermo da ${giorni(c.aggiornato!)} gg · ${aperti(c).length} aperti`);
 
+/* Il contratto di leggibilità (20 dic 2026, BINDING): ogni file che una nuova sessione legge
+   deve leggersi con UNA Read, per intero. Stesse soglie di /handover e di
+   scripts/account-size.py: se le ritocchi, ritoccale in tutti e tre. Un registro da 226 KB
+   (20 dic 2026) una sessione lo legge a metà senza saperlo: per questo lo dice il giro. */
+const LEGG = { righe: 1500, byte: 49152, riga: 1800 };
+const fuoriContratto: string[] = [];
+const misuraLegg = (p: string, nome: string) => {
+  if (!existsSync(p)) return;
+  const t = readFileSync(p, 'utf8');
+  const rr = t.split('\n');
+  const byte = Buffer.byteLength(t, 'utf8');
+  if (rr.length - 1 > LEGG.righe || byte > LEGG.byte || rr.some((x) => x.length > LEGG.riga))
+    fuoriContratto.push(`${nome} ${Math.round(byte / 1024)} KB`);
+};
+for (const c of conRegistro) {
+  const dir = join(DOCS, c.cliente);
+  for (const f of readdirSync(dir).sort())
+    if (f === 'ACCOUNT.md' || /^(CASO|LOG)-.+\.md$/.test(f)) {
+      const prima = fuoriContratto.length;
+      misuraLegg(join(dir, f), `${c.cliente}/${f}`);
+      if (fuoriContratto.length > prima && !c.illeggibile) c.illeggibile = `${f} oltre il contratto di leggibilità`;
+    }
+}
+for (const f of readdirSync(RADAR).sort())
+  if (/^Registro_.+\.md$/.test(f) || f === 'eventi.md') misuraLegg(join(RADAR, f), `Radar/${f}`);
+if (fuoriContratto.length)
+  rilievi.push(`${fuoriContratto.length} file oltre il contratto di leggibilità (${fuoriContratto.slice(0, 3).join(', ')}${fuoriContratto.length > 3 ? '…' : ''}) · si dividono in /account-close, passo 4`);
+
 /* Un account che ha un segnale e NESSUN contatto noto: lì un'apertura non si costruisce,
    e la cosa da fare non è «proporre qualcosa», è «chiedere all'AE chi conosciamo». Senza
    questa riga il buco resta invisibile finché non si apre l'account a mano — ed è il buco
@@ -594,16 +624,37 @@ const chiaveAp = (account: string, cosa: string, nome: string): string =>
 /* Le decisioni già prese, lette dal Registro opportunità. La colonna «Decisione Antonio»
    è di una persona: qui si LEGGE e non si riscrive mai — è la regola scritta in testa a
    quel file, e vale a maggior ragione adesso che qualcuno la usa. */
-interface RigaReg { id: string; celle: string[]; iRiga: number }
+/* Dal 20 dic 2026 le aperture vivono in file MENSILI, `Registro_aperture_AAAA-MM.md`, accanto
+   al Registro (contratto di leggibilità: una al giorno, e il Registro unico aveva superato i
+   48 KB). Si leggono TUTTI, più il Registro per le righe A- che vi fossero rimaste: un NO vale
+   per sempre, in qualunque file stia la riga. Ogni riga ricorda il suo file, così --decidi
+   scrive dove l'ha trovata e --deposita scrive nel file del mese in corso. */
+interface RigaReg { id: string; celle: string[]; iRiga: number; file: string }
 const FILE_REG = join(RADAR, 'Registro_opportunita.md');
+const fileAperture = (d: Date): string => join(RADAR, `Registro_aperture_${iso(d).slice(0, 7)}.md`);
+const testaAperture = (mese: string): string => [
+  `# Registro aperture · ${mese}`,
+  '',
+  "Le aperture del giro della mattina, una al giorno (`pnpm accounts --apertura --deposita`). Si risponde nella colonna «Decisione Antonio» — SÌ / NO / DOPO, a mano o con `pnpm accounts --decidi <id> si|no|dopo` — e **quella colonna non si riscrive mai**. I segnali stanno in `Registro_opportunita.md`.",
+  '',
+  '| ID | Primo segnale | Account | Opportunità | Prodotto | Stato | Ultimo aggiornamento | Fonte | Decisione Antonio |',
+  '|---|---|---|---|---|---|---|---|---|',
+].join('\n') + '\n';
+const testiReg = new Map<string, string[]>();
 const righeReg: RigaReg[] = [];
-const testoReg = existsSync(FILE_REG) ? readFileSync(FILE_REG, 'utf8').split('\n') : [];
-testoReg.forEach((r, i) => {
-  if (!r.startsWith('|')) return;
-  const celle = r.split('|').slice(1, -1).map((x) => x.trim());
-  if (celle.length < 9 || !/^A-\d{8}-\d+$/.test(celle[0])) return;
-  righeReg.push({ id: celle[0], celle, iRiga: i });
-});
+const fileReg = [FILE_REG, ...readdirSync(RADAR)
+  .filter((f) => /^Registro_aperture_\d{4}-\d{2}\.md$/.test(f)).sort().map((f) => join(RADAR, f))];
+for (const file of fileReg) {
+  if (!existsSync(file)) continue;
+  const testo = readFileSync(file, 'utf8').split('\n');
+  testiReg.set(file, testo);
+  testo.forEach((r, i) => {
+    if (!r.startsWith('|')) return;
+    const celle = r.split('|').slice(1, -1).map((x) => x.trim());
+    if (celle.length < 9 || !/^A-\d{8}-\d+$/.test(celle[0])) return;
+    righeReg.push({ id: celle[0], celle, iRiga: i, file });
+  });
+}
 const nomeDaRiga = (opportunita: string): string =>
   opportunita.match(/A CHI\s+([^·]+)/)?.[1]?.trim() ?? '';
 /** Perché questa combinazione non si ripropone oggi — o `undefined` se si può. */
@@ -708,7 +759,7 @@ if (I_DECIDI >= 0) {
     process.exit(2);
   }
   const riga = righeReg.find((r) => r.id === id);
-  if (!riga) { console.log(`apertura ${id} non trovata in Registro_opportunita.md`); process.exit(2); }
+  if (!riga) { console.log(`apertura ${id} non trovata (Registro_aperture_*.md e Registro_opportunita.md)`); process.exit(2); }
   if (riga.celle[8]) {
     // La colonna non si riscrive mai, nemmeno per «aggiornarla»: è la regola di quel file.
     console.log(`${id} ha già una decisione: «${riga.celle[8]}». Non la riscrivo — si cambia a mano.`);
@@ -717,8 +768,9 @@ if (I_DECIDI >= 0) {
   const v = verdetto.toLowerCase() === 'no' ? 'NO' : verdetto.toLowerCase() === 'dopo' ? 'DOPO' : 'SÌ';
   riga.celle[8] = v;
   riga.celle[6] = iso(oggi);
-  testoReg[riga.iRiga] = `| ${riga.celle.join(' | ')} |`;
-  writeFileSync(FILE_REG, testoReg.join('\n'));
+  const testo = testiReg.get(riga.file)!;
+  testo[riga.iRiga] = `| ${riga.celle.join(' | ')} |`;
+  writeFileSync(riga.file, testo.join('\n'));
   console.log(`${id} → ${v}` + (v === 'NO' ? ' · non si ripropone più'
     : v === 'DOPO' ? ` · torna fra ${GIORNI_DOPO} gg` : ' · l\'esito si chiede a /account-close'));
   process.exit(0);
@@ -762,7 +814,9 @@ if (SOLO_APERTURA) {
     const q4 = CHIUSURA_Q4 && a.chiude ? (+a.chiude <= +CHIUSURA_Q4 ? 'Q4 sì' : 'costruisce il Q1') : 'Q4 da valutare';
     const celle = [id, iso(oggi), a.conto.cliente, op.replace(/\|/g, '/'), a.cosa.replace(/\|/g, '/'),
       `Apertura proposta dal radar · ${q4} · in attesa di decisione`, iso(oggi), a.fonte, ''];
-    writeFileSync(FILE_REG, testoReg.join('\n').replace(/\n*$/, '\n') + `| ${celle.join(' | ')} |\n`);
+    const fa = fileAperture(oggi);
+    const prima = existsSync(fa) ? readFileSync(fa, 'utf8') : testaAperture(iso(oggi).slice(0, 7));
+    writeFileSync(fa, prima.replace(/\n*$/, '\n') + `| ${celle.join(' | ')} |\n`);
   }
   const q4 = CHIUSURA_Q4 && a.chiude
     ? (+a.chiude <= +CHIUSURA_Q4 ? `sì, chiude entro il ${a.chiude.getDate()}/${a.chiude.getMonth() + 1}` : 'no — costruisce il Q1')
@@ -883,6 +937,12 @@ if (ultimoGiro === undefined) {
 } else if (giorni(ultimoGiro) > GIORNI_GIRO_FERMO) {
   console.log(`\n⚠️  L'ultimo giro automatico è di ${giorni(ultimoGiro)} giorni fa — il cron potrebbe essere fermo.`);
   console.log('    Si controlla con `launchctl list | grep com.gargiulo.radar`.');
+}
+if (fuoriContratto.length) {
+  console.log(`\n⚠️  ${fuoriContratto.length} file oltre il contratto di leggibilità (1500 righe, 48 KB, 1800 caratteri per riga):`);
+  for (const f of fuoriContratto) console.log(`    · ${f}`);
+  console.log('    Una nuova sessione non li legge per intero. Si dividono in /account-close, passo 4;');
+  console.log('    la misura completa: python3 scripts/account-size.py');
 }
 
 if (eventiVicini.length) {

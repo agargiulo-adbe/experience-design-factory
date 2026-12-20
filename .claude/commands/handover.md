@@ -19,6 +19,12 @@ Un file è "leggibile in sicurezza da una nuova sessione" **solo se rispetta TUT
 - `MAX_BYTE    = 49152`  (48 KB)
 - `MAX_RIGA    = 1800`   (caratteri sulla riga più lunga; Read tronca le righe >2000 char)
 
+**La regola è generale (20 dic 2026): ogni file che una nuova sessione legge deve essere
+leggibile al 100%**, cioè con una sola `Read`, per intero, senza troncamenti. Lo stesso contratto
+vale per i registri d'account (`docs/<Account>/ACCOUNT.md`, `CASO-*.md`, `LOG-*.md`) e per i file
+del Radar: li misura `scripts/account-size.py` (stesse costanti: se le ritocchi qui, ritoccale
+anche lì) e li divide `/account-close` al passo 4.
+
 File che una nuova sessione legge all'avvio (ordine da `docs/README.md`):
 `docs/README.md` → `docs/HANDOVER.md` (+ eventuali `docs/HANDOVER-NN.md`). Auto-caricati dal harness:
 `CLAUDE.md`, `MEMORY.md` (su questi la verifica è **solo-warning**, non splittarli).

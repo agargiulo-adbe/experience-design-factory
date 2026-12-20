@@ -30,8 +30,10 @@ sessioni in cui non è successo niente diventa illeggibile in tre mesi.
 - **aggiungi** i fatti nuovi, ognuno con fonte e data. Un fatto che ne supera uno vecchio
   non lo cancella: marca il vecchio `superato il <data>` e metti accanto il nuovo;
 - **aggiungi** una riga al log, in coda, con la data in chiaro e l'identificativo del
-  thread se nasce da una mail. Il log è **append-only**: non riscriverlo e non riordinarlo,
-  nemmeno per pulizia;
+  thread se nasce da una mail. Se l'account ha il log in file mensili (`LOG-AAAA-MM.md`),
+  la riga va in coda a quello **del mese in corso**, e a inizio mese se ne apre uno nuovo;
+  altrimenti in coda al registro. Il log è **append-only**: non riscriverlo e non
+  riordinarlo, nemmeno per pulizia;
 - aggiorna `aggiornato` alla data di oggi;
 - se un caso è chiuso, la sezione resta con `Dove siamo — chiuso il <data>`;
 - se una domanda è stata risolta, togli la riga da **Da chiedere** e spostala nei fatti,
@@ -40,10 +42,35 @@ sessioni in cui non è successo niente diventa illeggibile in tre mesi.
 ## 3 — Mostra il diff e aspetta
 Mostra le righe che cambiano **prima** di salvare. Poi scrivi.
 
-## 4 — Controlla la dimensione
-Se la sezione di un caso supera **~120 righe**, proponi di estrarla in
-`docs/<Account>/CASO-<slug>.md` lasciando nel `ACCOUNT.md` la riga di rimando. **Proponi**, non
-farlo d'iniziativa.
+## 4 — Controlla la leggibilità (contratto, BINDING)
+**Ogni file che una nuova sessione legge deve essere leggibile al 100%**: con una sola `Read`,
+per intero, senza troncamenti. Il contratto è lo stesso di `/handover`, e vale per
+`ACCOUNT.md`, ogni `CASO-*.md`, ogni `LOG-*.md` e i file del Radar toccati in chiusura
+(i `Registro_*.md` e `eventi.md`):
+
+- **≤ 1500 righe · ≤ 48 KB (49152 byte) · ≤ 1800 caratteri sulla riga più lunga.**
+
+Si misura, non si stima: `python3 scripts/account-size.py <Account>` (esce con 1 se un file è
+fuori). Un registro da 226 KB, come ce n'era uno il 20 dic 2026, una nuova sessione non lo legge: ciò
+che sta oltre il limite, per lei, non esiste.
+
+Se un file è fuori contratto, **si divide in questa chiusura**: il piano si mostra insieme al diff
+del passo 3, e si scrive dopo l'ok. È uno spostamento, non una riscrittura. In quest'ordine:
+1. **il log** esce in file mensili `LOG-AAAA-MM.md`, **tagliati in sequenza** (una riga di data
+   vecchia scritta a novembre resta nel file di novembre): non si riordina niente. Nel registro
+   resta la sezione `## Log (append-only) → LOG-AAAA-MM.md` con l'elenco dei file;
+2. **i casi grandi** escono in `CASO-<slug>.md`. Nel registro resta la **testata viva** —
+   `Dove siamo`, `Palla a`, `Prossimo passo`, `Secondo passo`, nelle righe subito sotto il
+   titolo — e la riga di rimando. `pnpm accounts` legge dal registro **solo** `aggiornato`, i
+   titoli `## Caso ·`, `Palla a —`, `Prossimo passo —` e i contatti di «Chi è chi»: quelle
+   righe non si spostano mai. Le righe `(superati …)` vanno nel CASO, **dopo** la testata;
+3. **un CASO oltre soglia** porta i fatti più vecchi in `CASO-<slug>-storia.md`, con il rimando;
+4. **una riga oltre 1800 caratteri** (succede con le celle `Stato` che accumulano storia) si
+   spezza: la storia superata va nel file del caso, nella riga resta lo stato corrente.
+
+Poi si verifica, sempre: **nessuna riga persa** (confronto delle righe prima e dopo), **parsing
+di `pnpm accounts` invariato** sull'account, `account-size.py` a zero, e **una `Read` intera del
+registro** che arrivi all'ultima riga.
 
 ## 5 — Se è emerso un segnale, proponilo al Radar
 
@@ -55,6 +82,14 @@ un rinnovo a rischio per una ragione che Panorama non sa — **proponi una riga*
 `docs/Adobe/Radar/Registro_opportunita.md`:
 
 `| ID | Primo segnale | Account | Opportunità | Prodotto | Stato | Ultimo aggiornamento | Fonte | Decisione Antonio |`
+
+Le celle restano **corte** — Opportunità e Fonte sotto i ~250 caratteri, Stato sotto i ~350 —
+perché quel file sta nel contratto di leggibilità del passo 4. Quando una riga si aggiorna, lo
+stato nuovo **sostituisce** quello vecchio nella cella, e il vecchio va **parola per parola** in
+`Registro_opportunita_storia.md` sotto il suo ID: non si annida «(superato …: «…»)» nella cella.
+Una riga chiusa (vinta, firmata, premessa caduta) si sposta in `Registro_opportunita_archivio.md`.
+Nessun «|» nel testo di una cella, nemmeno con l'escape: chi divide le colonne sul «|» sbaglia
+colonna, e la prima a riceverne il testo è la Decisione. Al suo posto «∣».
 
 Tre regole, e la prima è assoluta:
 - **la colonna «Decisione Antonio» non si tocca mai.** È il posto dove una persona scrive
@@ -92,8 +127,9 @@ vuol dire «non lo sa», non «non c'è».
 
 ## 5bis — Le aperture a cui è stato detto SÌ: chiedi l'esito
 
-Nel `Registro_opportunita.md` le righe con id `A-AAAAMMGG-N` sono le **aperture** proposte
-dal giro della mattina. Quelle con `SÌ` nella colonna della decisione sono conversazioni che
+Le righe con id `A-AAAAMMGG-N` sono le **aperture** proposte dal giro della mattina, e dal
+20 dic 2026 stanno in file mensili, `docs/Adobe/Radar/Registro_aperture_AAAA-MM.md` (prima erano
+dentro `Registro_opportunita.md`: `pnpm accounts` li legge tutti). Quelle con `SÌ` nella colonna della decisione sono conversazioni che
 **dovevano partire**, e il sistema non sa come sono andate: è il punto in cui il giro di
 ritorno si chiude, o muore nel limbo.
 

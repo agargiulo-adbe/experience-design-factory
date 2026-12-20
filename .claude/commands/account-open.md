@@ -36,6 +36,13 @@ come datati: si rinfrescano coi prompt in `Mappa_Account/_PROMPT_PanoAI.md`.
 **Poi** `docs/<Account>/ACCOUNT.md`, che possiede la storia. Se non esiste, salta a **Primo
 registro**. Prendi la data del campo `aggiornato`.
 
+**Prima di leggerlo, la leggibilità**: `python3 scripts/account-size.py <Account>`. Ogni file
+dell'account deve stare nel contratto (≤ 1500 righe, ≤ 48 KB, ≤ 1800 caratteri per riga: lo
+stesso di `/handover`). Se uno è fuori, **dillo in testa all'esito** — una sessione che non legge
+un file per intero lavora su metà dei fatti senza saperlo — leggilo a pezzi, e la divisione si
+fa in chiusura (`/account-close`, passo 4). Se l'account ha il log in `LOG-AAAA-MM.md`, del log
+basta il file del mese in corso.
+
 > **La divisione del lavoro, e perché.** I numeri stanno nel Radar, la storia nel registro.
 > Il registro **non ricopia** ARR, date di rinnovo, nomi del team e identificativi: li
 > citerebbe vecchi, e due copie a mano degli stessi numeri divergono sempre. Se un numero
