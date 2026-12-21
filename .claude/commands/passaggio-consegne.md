@@ -19,6 +19,12 @@ del `CLAUDE.md` di root e in **`/deck-pptx`**. Qui c'è solo ciò che è proprio
 passaggio.
 
 ## 0. Che cosa passa, a chi, in che lingua
+- **Il perimetro è il cliente intero, non il proprio ruolo.** Chi passa l'account consegna
+  tutto quello che si sa e che si può raccogliere sul cliente: ogni linea di prodotto, ogni
+  gara, il contratto anche quando è di un'altra business unit, le persone, la storia, il
+  materiale del team. Un passaggio ristretto alla propria parte («la parte dati») lascia a chi
+  riceve il lavoro di ricostruire il resto da solo, cioè proprio la telefonata che questo
+  comando esiste per evitare.
 - **Account**: la cartella `docs/<Account>/` (stesse tolleranze di `/account-open`). Con
   `--caso`, passa un caso solo, e il deck si riduce alle sezioni di quel caso.
 - **A chi**: dall'argomento; altrimenti dal Radar (`Patch_FY*.md`) o dal registro. Se non si
@@ -54,10 +60,11 @@ note suo nella stessa cartella. Le aree tipiche sono quattro, e si adattano all'
 | B · prodotto e dato | come usano ciò che hanno, che cosa non funziona, analisi fatte, casi di supporto aperti |
 | C · AI e programmi | pod, programmi high-touch, crediti, promesse fatte in quelle sedi |
 | D · persone e operazioni | chi è chi da entrambe le parti (titoli dalle firme), cadenze, governance, eventi |
+| E · cartella di team e storia | ogni file della cartella Teams/SharePoint dell'account, letto e datato; le gare passate, anche perse |
 
 Su un account in prevendita, senza installato, le aree diventano **una per caso aperto**.
 
-**Fonti, tutte e sei.** Posta e Teams (`centralino-adobe`; se
+**Fonti, tutte e sei.** La cartella di team si trova per elenco (`ls ~/Library/CloudStorage/OneDrive-Adobe/ | grep -i <cliente>`), non per un nome supposto: il prefisso cambia da account ad account. Posta e Teams (`centralino-adobe`; se
 `adobe_teams_get_conversation` fallisce, si legge ogni messaggio con `adobe_mail_get_message`
 sul suo id) · trascrizioni Plaud (MCP e cartella locale `~/Dropbox/Plaud`: si leggono solo
 quelle in cui l'account è l'**oggetto**, nel parlato e non nel riassunto, con gli orari in
