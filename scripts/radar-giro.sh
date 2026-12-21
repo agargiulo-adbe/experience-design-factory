@@ -48,6 +48,14 @@ mkdir -p "$GIRI"
 { echo "# Radar · giro del $(date '+%d %b %Y, %H:%M')"; echo; "$PNPM" --silent accounts; } > "$GIRI/$OGGI.md" 2>&1
 RILIEVI="$("$PNPM" --silent accounts --rilievi 2>/dev/null)"
 
+# IL QUADRO: l'inventario chiuso delle attività, salvato in Radar/quadri/AAAAMMGG.{md,json}
+# perché domani il diff sappia che cosa c'era oggi. Zero token come il resto. Se il gate
+# non torna (codice 3: voci perse senza un motivo) lo dice la notifica, in testa ai rilievi:
+# una voce sparita in silenzio è il guasto da cui il quadro è nato.
+"$PNPM" --silent quadro --salva > /dev/null 2>&1
+[ $? -eq 3 ] && RILIEVI="quadro: voci perse senza motivo — pnpm quadro
+$RILIEVI"
+
 # L'APERTURA: una conversazione da avviare, scelta in modo deterministico e **depositata**
 # come riga nel Registro opportunità, perché la decisione (SÌ/NO/DOPO) abbia dove andare.
 # Costa zero token come il resto di questo strato: è selezione, non giudizio.

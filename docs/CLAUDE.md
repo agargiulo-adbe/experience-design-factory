@@ -38,13 +38,14 @@ elenca.
 
 ## I comandi
 
-Dentro una sessione, tutti e tre si trovano con `/acc` + TAB:
+Dentro una sessione, i tre `/acc…` si trovano con `/acc` + TAB; `/quadro` è il quarto:
 
 | | Che cosa fa |
 | --- | --- |
 | `/account-open [<Account>]` | legge il Radar, poi il registro, poi le cinque fonti; **riferisce senza scrivere** |
 | `/account-close [<Account>]` | deposita lo stato, diff prima di salvare |
 | `/accounts [fermi\|rinfresca]` | la vista d'insieme su tutti gli account; `rinfresca` chiede a Labrador i renewal brief dei rinnovi vicini |
+| `/quadro [focus]` | **le attività in ordine di quando vanno fatte**: l'inventario chiuso di `pnpm quadro` (ogni voce ha un ID e una classe, o un motivo d'esclusione; una voce sparita dal giro precedente si dichiara) più calendario, posta, Teams, WhatsApp e trascrizioni dall'ultimo giro. `focus` dà la vista per il checkpoint con la manager. I valori delle regole stanno in `Adobe/Radar/quadri/regole.md` |
 
 Più due modi che non sono comandi di sessione ma si usano ogni giorno:
 `accounts --apertura` (a chi scrivere oggi) e `accounts --decidi <id> si|no|dopo` (la risposta).
