@@ -359,12 +359,18 @@ for (const v of voci) {
   const t = v.id[0];
   const ov = override.get(v.id);
   if (ov) { v.classe = ov.classe; v.motivo = ov.motivo; if (ov.quando) v.quando = ov.quando; v.dopo = passo(v); continue; }
-  const flm = fuoriPatch(v.account) ?? (v.cartella ? fuoriPatch(v.cartella) : undefined);
-  const k = casoDi(v);
   /* La decisione della manager vince sul registro: un account riassegnato nel checkpoint non è
-     più lavoro da fare, è un passaggio da chiudere. Vale per casi e voci vive. */
-  const ria = (t === 'C' || t === 'V') ? daFoglio(riassegnato, v.cartella ?? v.account) : undefined;
-  if (ria) { v.classe = 'passaggio'; v.motivo = `riassegnato nel checkpoint: ${ria}`; v.dopo = passo(v); continue; }
+     più lavoro da fare, è un passaggio da chiudere. Vale per casi e voci vive.
+     ECCEZIONE: una riassegnazione con «dal <data>» futura. Fino a quella data l'account resta
+     tuo, anche se è uscito dalla patch: chi lo riceve non c'è ancora (21 dic 2026, un account
+     passato a un collega in paternità fino a fine gennaio). Senza la data, il quadro lo
+     metteva fra i passaggi e il lavoro di sei settimane spariva dalle priorità. */
+  const ria = daFoglio(riassegnato, v.cartella ?? v.account);
+  const riaDal = ria ? data(ria.match(/\bdal\s+(\S+)/i)?.[1] ?? '') : undefined;
+  const riaFutura = !!riaDal && giorni(riaDal) < 0;
+  if (ria && !riaFutura && (t === 'C' || t === 'V')) { v.classe = 'passaggio'; v.motivo = `riassegnato nel checkpoint: ${ria}`; v.dopo = passo(v); continue; }
+  const flm = riaFutura ? undefined : (fuoriPatch(v.account) ?? (v.cartella ? fuoriPatch(v.cartella) : undefined));
+  const k = casoDi(v);
 
   if (t === 'C') {
     const nomeCaso = norm(v.titolo);
@@ -428,6 +434,7 @@ for (const v of voci) {
     else { v.classe = 'P2'; v.motivo = v.quando ? 'azione datata oltre tre settimane (voce viva)' : 'voce viva senza data'; }
     if (v.classe !== 'esclusa') v.dopo = passo(v);
   }
+  if (riaFutura && v.classe !== 'esclusa') v.motivo = `${v.motivo} · tuo fino al ${iso(new Date(+riaDal! - 86_400_000))}, poi passa: ${ria}`;
 }
 
 /* ── il giro precedente e il diff ────────────────────────────────────────────── */
