@@ -43,6 +43,11 @@ process.stdout.on('error', (e: NodeJS.ErrnoException) => { if (e.code !== 'EPIPE
 const SALVA = process.argv.includes('--salva');
 const FOCUS = process.argv.includes('--focus');
 const TUTTE = process.argv.includes('--tutte');
+/* --presenta: la vista che si fa vedere all'utente. Rifiuta di stampare come fatto un P1 o un
+   high-touch il cui account non ha una VERIFICA di oggi in Radar/quadri/verifiche.md. Nasce il
+   21 dic 2026: il primo giro presentava come attuali passi scritti nei registri giorni prima,
+   mentre le decisioni vere stavano nelle sessioni d'account e nel checkpoint della mattina. */
+const PRESENTA = process.argv.includes('--presenta');
 
 /* Le soglie. «P1» vuol dire PRIORITÀ MASSIMA, non un periodo: un'azione con una data
    entro tre settimane, o già scaduta. */
@@ -59,6 +64,7 @@ const QUADRI = join(RADAR, 'quadri');
 const FILE_REGOLE = join(QUADRI, 'regole.md');
 const FILE_VIVE = join(QUADRI, 'vive.md');
 const FILE_CAL = join(QUADRI, 'calendario.md');
+const FILE_VERIFICHE = join(QUADRI, 'verifiche.md');
 
 /* App della Factory che non sono di un cliente: non chiedono un caso d'account. */
 const APP_INTERNE = new Set(['console', 'factory-hub', 'factory-showcase', 'atelier', 'aperture-email']);
@@ -122,8 +128,13 @@ Voci uscite dal quadro di ieri con un motivo che lo script non vede da sé.
 \`- <ID> · <motivo>\`
 
 ## Focus della manager
-Il Focus del foglio della manager, per il confronto della vista --focus.
-\`- <account> = High|Medium|Low|Null\`
+Dal foglio della manager e dalle DECISIONI del checkpoint (letto nella trascrizione intera).
+La riassegnazione non è una nota: sposta i casi dell'account fra i passaggi.
+\`- <account> = High|Medium|Low|Null · <a chi passa, o vuoto>\`
+
+## Sessioni
+La sessione d'account che conosce lo stato di oggi, da interrogare prima di presentare un P1.
+\`- <cartella> = <nome della sessione in ListAgents>\`
 `;
 
 const LEGENDA_VIVE = `# Voci vive del quadro
@@ -169,7 +180,36 @@ for (const x of righeDi('Classi')) {
   override.set(m[1], { classe: m[2] as Classe, quando, motivo: (quando ? resto.slice(1) : resto).join(' · ') || 'override in regole.md' });
 }
 const usciteDichiarate = new Map(righeDi('Uscite').map((x) => { const [id, ...m] = x.split(/\s+·\s+/); return [id.trim(), m.join(' · ') || 'dichiarata in regole.md'] as const; }));
-const focusManager = new Map(righeDi('Focus della manager').map((x) => x.split(/\s*=\s*/)).filter((x) => x.length === 2).map(([a, f]) => [norm(a), f.trim()]));
+const focusRighe = righeDi('Focus della manager').map((x) => x.match(/^(.+?)\s*=\s*(High|Medium|Low|Null)\b\s*(?:·\s*(.*))?$/i)).filter((m): m is RegExpMatchArray => !!m);
+const focusManager = new Map(focusRighe.map((m) => [norm(m[1]), m[2]]));
+const riassegnato = new Map(focusRighe.filter((m) => (m[3] ?? '').trim()).map((m) => [norm(m[1]), m[3].trim()]));
+const sessioni = new Map(righeDi('Sessioni').map((x) => x.split(/\s*=\s*/)).filter((x) => x.length === 2).map(([a, n]) => [norm(a), n.trim()]));
+/** Un nome del foglio della manager («Poste POD», «ISP») si abbina per prefisso alla cartella. */
+const daFoglio = <T,>(m: Map<string, T>, acc?: string): T | undefined => {
+  if (!acc) return undefined;
+  const k = norm(acc);
+  return m.get(k) ?? [...m].find(([x]) => k.startsWith(x) || x.startsWith(k))?.[1];
+};
+
+/* Le verifiche di oggi: | AAAA-MM-GG | Account | Fonte | Esito |. Una per account, scritta dalla
+   sessione /quadro DOPO aver sentito la fonte più fresca (sessione d'account, checkpoint, thread). */
+const LEGENDA_VERIFICHE = `# Verifiche del quadro
+
+Una riga per account, scritta da \`/quadro\` dopo aver sentito la fonte più fresca: la sessione
+d'account, la trascrizione intera del checkpoint con la manager, il thread. \`pnpm quadro --presenta\`
+non mostra come fatto un P1 o un high-touch senza la verifica del giorno.
+
+| Data | Account | Fonte | Esito |
+|---|---|---|---|
+`;
+if (!existsSync(FILE_VERIFICHE)) writeFileSync(FILE_VERIFICHE, LEGENDA_VERIFICHE);
+const verificheOggi = new Map<string, { fonte: string; esito: string }>();
+for (const r of readFileSync(FILE_VERIFICHE, 'utf8').split('\n')) {
+  const c = r.split('|').slice(1, -1).map((x) => x.trim());
+  if (c.length < 4 || c[0] !== iso(oggi)) continue;
+  // la chiave è l'ID della voce (C:…, S:…): una verifica per ACCOUNT non basta, vedi verificaDi
+  verificheOggi.set(c[1], { fonte: c[2], esito: c[3] });
+}
 
 /* ── gli abbinamenti ────────────────────────────────────────────────────────────── */
 const aperti = (c: Conto): Caso[] => c.casi.filter((k) => !k.chiuso);
@@ -289,13 +329,13 @@ for (const g of radar.gruppiMiaPatch.filter((x) => !contoPer(x.gruppo))) {
 }
 
 // V — le voci vive
-interface Viva { id: string; account: string; voce: string; entro?: Date; tipo: string; fonte: string }
+interface Viva { id: string; account: string; voce: string; entro?: Date; tipo: string; fonte: string; aggiunta: string }
 const vive: Viva[] = [];
 for (const r of readFileSync(FILE_VIVE, 'utf8').split('\n')) {
   if (!r.startsWith('|')) continue;
   const c = r.split('|').slice(1, -1).map((x) => x.trim());
   if (c.length < 7 || !/^V-\d{8}-\d+$/.test(c[0])) continue;
-  vive.push({ id: c[0], account: c[1], voce: c[2], entro: data(c[3]), tipo: norm(c[4]), fonte: c[5] });
+  vive.push({ id: c[0], account: c[1], voce: c[2], entro: data(c[3]), tipo: norm(c[4]), fonte: c[5], aggiunta: c[6] });
 }
 const viveChiuse = new Map<string, Viva>();
 for (const v of vive.filter((x) => x.tipo === 'chiusa')) {
@@ -321,6 +361,10 @@ for (const v of voci) {
   if (ov) { v.classe = ov.classe; v.motivo = ov.motivo; if (ov.quando) v.quando = ov.quando; v.dopo = passo(v); continue; }
   const flm = fuoriPatch(v.account) ?? (v.cartella ? fuoriPatch(v.cartella) : undefined);
   const k = casoDi(v);
+  /* La decisione della manager vince sul registro: un account riassegnato nel checkpoint non è
+     più lavoro da fare, è un passaggio da chiudere. Vale per casi e voci vive. */
+  const ria = (t === 'C' || t === 'V') ? daFoglio(riassegnato, v.cartella ?? v.account) : undefined;
+  if (ria) { v.classe = 'passaggio'; v.motivo = `riassegnato nel checkpoint: ${ria}`; v.dopo = passo(v); continue; }
 
   if (t === 'C') {
     const nomeCaso = norm(v.titolo);
@@ -449,9 +493,30 @@ if (existsSync(FILE_CAL)) {
 const out: string[] = [];
 const p = (s = ''): void => { out.push(s); };
 const quandoS = (d?: Date): string => (d ? `${String(d.getDate()).padStart(2)} ${['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'][d.getMonth()]}` : '  —   ');
-const riga = (v: Voce): string =>
-  `  ${quandoS(v.quando)}  ${taglia(v.account, 22).padEnd(22)} ${taglia(v.titolo, 78)}` +
-  `${v.palla ? ` · palla: ${taglia(v.palla, 24)}` : ''}\n           ${v.motivo ?? ''}${v.dopo ? `  →  ${v.dopo}` : ''}  [${v.id}]`;
+/* Una verifica vale per UNA voce, nominata col suo ID. La prima versione accettava una riga per
+   account, e il segno ✓ copriva anche i passi superati dello stesso account (21 dic 2026: un caso
+   «entro il 21» già passato, mostrato come verificato perché un altro caso dell'account lo era).
+   Una voce viva aggiunta OGGI è verificata dalla sua fonte, che ha dovuto leggere per entrare. */
+const verificaDi = (v: Voce): { fonte: string; esito: string } | undefined => {
+  const r = verificheOggi.get(v.id);
+  if (r) return r;
+  if (v.id.startsWith('V:')) {
+    const viva = vive.find((x) => `V:${x.id}` === v.id);
+    if (viva && viva.aggiunta === iso(oggi)) return { fonte: viva.fonte, esito: 'voce viva di oggi, dalla fonte letta' };
+  }
+  return undefined;
+};
+const daVerificare = (v: Voce): boolean => (v.classe === 'P1' || v.classe === 'high-touch') && !verificaDi(v);
+const riga = (v: Voce): string => {
+  const ver = verificaDi(v);
+  const ses = daFoglio(sessioni, v.cartella ?? v.account);
+  const stato = (v.classe === 'P1' || v.classe === 'high-touch')
+    ? (ver ? `\n           ✓ verificato oggi · ${taglia(ver.fonte, 40)} · ${taglia(ver.esito, 90)}`
+      : `\n           ⚠ NON VERIFICATO — è il testo del registro, non lo stato di oggi${ses ? ` · chiedere a «${ses}»` : ''}`)
+    : '';
+  return `  ${quandoS(v.quando)}  ${taglia(v.account, 22).padEnd(22)} ${taglia(v.titolo, 78)}` +
+    `${v.palla ? ` · palla: ${taglia(v.palla, 24)}` : ''}\n           ${v.motivo ?? ''}${v.dopo ? `  →  ${v.dopo}` : ''}  [${v.id}]${stato}`;
+};
 const ordina = (l: Voce[]): Voce[] => [...l].sort((a, b) => (+(a.quando ?? 9e15)) - (+(b.quando ?? 9e15)) || a.account.localeCompare(b.account));
 
 const snap = radar.snapshot ? giorni(radar.snapshot) : undefined;
@@ -495,6 +560,20 @@ if (FOCUS) {
 p(`QUADRO · ${oggi.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · ${voci.length} voci`);
 p(`Gate ${gateOk ? '✓' : '⛔'} · P1 ${per('P1').length} · high-touch ${per('high-touch').length} · P2 ${per('P2').length} · passaggi ${per('passaggio').length} · presidio ${per('presidio').length} · escluse ${per('esclusa').length}` +
   ` = ${somma}${perse.length ? ` · ${perse.length} PERSE` : ''}`);
+const nonVerificate = voci.filter(daVerificare);
+const nonVerificati = [...new Set(nonVerificate.map((v) => v.cartella ?? v.account))];
+const daP1 = voci.filter((v) => v.classe === 'P1' || v.classe === 'high-touch');
+p(`Verifiche di oggi · ${daP1.length - nonVerificate.length}/${daP1.length} voci P1 o high-touch` +
+  (nonVerificate.length ? ` · NON VERIFICATE su: ${nonVerificati.join(' · ')}` : ' ✓'));
+if (PRESENTA && nonVerificati.length) {
+  console.log(out.join('\n'));
+  console.log(`\n⛔ --presenta rifiuta: ${nonVerificate.length} voci P1 o high-touch senza la verifica di oggi:`);
+  for (const v of nonVerificate) console.log(`   ${v.id}  (${taglia(v.cartella ?? v.account, 20)}: ${taglia(v.titolo, 60)})`);
+  console.log('   Per ognuna: lo stato dalla sessione d\'account o dalla fonte più fresca, poi UNA di tre cose:');
+  console.log('   una riga in Radar/quadri/verifiche.md col suo ID · un override in regole.md § Classi · una voce viva che la sostituisce.');
+  console.log('   Un P1 non verificato è il testo di un registro, che può avere giorni: presentarlo come stato di oggi è l\'errore da cui nasce questo controllo.');
+  process.exit(4);
+}
 if (!gateOk) {
   p('  ⛔ IL QUADRO NON È COMPLETO:');
   if (senzaClasse.length) p(`     ${senzaClasse.length} voci senza classe: ${senzaClasse.map((v) => v.id).join(' · ')}`);

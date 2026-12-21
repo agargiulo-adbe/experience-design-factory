@@ -22,6 +22,17 @@ Il design sta in `docs/superpowers/specs/2026-12-21-quadro-design.md`.
   è P1.
 - I programmi **high-touch/POD** hanno la loro sezione e non concorrono con i deal.
 
+## ⛔ La regola che viene prima di tutto (21 dic 2026)
+**Il registro non è lo stato di oggi.** Il primo giro di questo comando ha presentato come attuali
+i passi scritti nei registri giorni prima: una consegna già spostata, un incontro già passato, un
+ruolo già deciso nel checkpoint della mattina, una call di passaggio mai prevista. Lo stato vero
+stava nelle **sessioni d'account**, nella **trascrizione del checkpoint con la manager** e in un
+**canale Teams**. Per questo:
+- nessun P1 e nessun high-touch si presenta senza una **verifica di oggi per quella voce**,
+  nominata col suo ID; `pnpm quadro --presenta` rifiuta di stampare il quadro finché ne manca una
+  (codice 4), ed è l'unico modo di mostrarlo all'utente;
+- una verifica per **account** non basta: copre anche i passi superati dello stesso account.
+
 ## 1. L'inventario — lo script, zero token
 `pnpm --silent quadro` (da qualunque cartella del repo). Legge i casi aperti dei registri,
 il Registro opportunità, le aperture, il Radar (trattative, rinnovi, patch, Goal Sheet), gli
@@ -32,6 +43,30 @@ Guarda la testata: **Gate**, **fonti cieche**, **diff** col giro precedente. Se 
 voci **PERSE**, il quadro non è completo: per ognuna cerca la ragione (caso chiuso a voce,
 riga spostata, account riassegnato) e **proponila** all'utente prima di scriverla in
 `regole.md` § Uscite. Non dichiarare un'uscita che non hai verificato.
+
+## 1bis. Le decisioni della manager — prima delle fonti vive
+Se dall'ultimo giro c'è stato un checkpoint con la manager (calendario, trascrizioni), la sua
+**trascrizione intera** si legge prima di tutto il resto: le sue decisioni (riassegnazioni, POD
+passati ad altri, attese, «considerato chiuso») vincono su ogni registro. Vanno in `regole.md`
+§ **Focus della manager** (`- <account> = <Focus> · <a chi passa>`: la riassegnazione sposta da
+sola i casi fra i passaggi) e § **Classi** per le singole voci. Se una decisione è in conflitto
+con un'altra fonte (una mail precedente che assegna diversamente), si riporta il conflitto.
+
+## 1ter. Le sessioni d'account — la fonte più fresca
+`ListAgents`, poi `regole.md` § **Sessioni** (`- <cartella> = <nome della sessione>`). A ogni
+sessione d'account con almeno un P1, un high-touch o un P2 entro tre settimane si manda **una**
+richiesta con `SendMessage`: per ogni attività aperta che cosa è, il prossimo passo con la data,
+la palla, che cosa è cambiato oggi, la fonte e il grado; più ciò che si è chiuso oggi e le date
+superate; senza scrivere nei registri. Le risposte arrivano come messaggi: si aspettano tutte. Un
+account senza sessione si verifica a mano sulle sue fonti. Ogni risposta diventa, **voce per
+voce**, una di tre cose:
+- una riga in `Radar/quadri/verifiche.md`: `| AAAA-MM-GG | <ID della voce> | <fonte> | <stato di oggi> |`;
+- un override in `regole.md` § Classi, se la classe è cambiata (passo superato → P2, evento
+  passato → esclusa, palla ad altri → presidio);
+- una voce viva che la sostituisce, se cambia **quando** si agisce (una voce viva aggiunta oggi
+  vale come verificata dalla sua fonte).
+Quando una sessione dice «non lo so», la voce resta **non verificata**: non si scrive una verifica
+per farla passare. Si dice all'utente che cosa manca e perché.
 
 ## 2. Le fonti vive — la sessione, con un budget
 Si legge **dall'ultimo giro** (la data del `.json` più recente in `Radar/quadri/`), non da
@@ -44,6 +79,11 @@ sempre. Budget indicativo per giro, da dichiarare se si sfora:
 | **Teams** | `adobe_teams_search` dalla stessa data | ≤ 4 ricerche |
 | **WhatsApp** | Centralino, account `whatsapp-personale`, per **nome di persona** dei referenti che il quadro nomina | ≤ 6 nomi |
 | **Trascrizioni** | Plaud (`list_files` per data, poi il parlato, non il riassunto), solo riunioni che hanno **un account come oggetto** | ≤ 3 |
+
+**Niente letture parziali.** Posta e Teams si leggono **tutte le pagine** dall'ultimo giro, non le
+prime 25: il primo giro ha letto 25 mail su 146 e 25 messaggi su 195. E il server Teams **non vede
+i post dei canali**, solo le chat: un canale d'account (dove spesso scrivono la manager e l'AE) è
+una fonte cieca finché non si apre Teams web, e si dichiara così.
 
 Se una fonte non risponde si dichiara **cieca** nell'uscita, con il motivo («WhatsApp non
 verificato, Centralino irraggiungibile»). Un giro con una fonte cieca non si dichiara completo.
@@ -73,6 +113,10 @@ Le classi sbagliate non si correggono a voce in chat: si scrivono in
 Ogni modifica a `regole.md` si **propone** all'utente prima di scriverla.
 
 ## 4. L'uscita
+Si genera **solo** con `pnpm --silent quadro --presenta`. Se rifiuta, si torna al passo 1ter per le
+voci che elenca; non si riassume a mano il quadro scavalcando il rifiuto. Le righe dell'uscita
+portano lo **stato di oggi** dalla verifica (✓ fonte · esito), non il testo del registro.
+
 **Una testata corta**, poi le liste:
 1. **Testata** — tre righe: quante voci, il gate, le fonti cieche; la forma delle prossime
    settimane (impegni e assenze); che cosa è cambiato dall'ultimo giro.
