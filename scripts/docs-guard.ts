@@ -87,6 +87,7 @@ const STRUMENTI = new Set([
   'Claude/LEGGIMI.md',
   'Claude/email.py',
   'Claude/posta.py',
+  'Claude/appunti.py',
 ]);
 
 /* 2 — niente di cliente è tracciato ----------------------------------------- */
