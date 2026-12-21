@@ -6,7 +6,41 @@
 ## 11. Change log recente (continua dalla Parte 3, prosegue nella Parte 4)
 
 <!-- sezione spezzata a sotto-livello: creata il 20 dic 2026 perché la Parte 3 era al tetto e la
-     Parte 4 non aveva spazio; qui le voci del 9 nov che chiudevano la Parte 3 -->
+     Parte 4 non aveva spazio; qui le voci del 9 nov che chiudevano la Parte 3; il 21 dic anche quelle del 10 nov -->
+
+### 2026-11-10 (pomeriggio) · Prospettiva Sales: agenzie, misure, registrati e mappa dopo il dry run
+
+Diciassette commit da `65745cf` a `3942b9a`. Dettaglio in §37.20 (Parte 19). ⚠️ Online indietro alle 14:27.
+
+### 2026-11-10 (mattina) · Prospettiva Sales: pop-in dei prodotti, test sulle schede, versione senza rete
+
+Dodici commit da `b23baee` in avanti. Dettaglio in §37.19 (Parte 19).
+
+- **Pop-in a passi** su ogni prodotto che si aggiunge: dieci scene, prodotto × caso d'uso.
+- **Agenzie:** il confronto con e senza scheda diventa un test in due ondate assegnate a sorte. Via il pannello degli esperimenti.
+- **Figura a tre finestre** su `slide-momenti`; `slide-collab` spenta e assorbita dalla slide Costa.
+- **Rifiniture chiuse:** link Firefly, vetrina con cover, letto sonoro. I lockup mancanti non esistono su Brand Center: restano in testo.
+- **Versione senza rete:** `scripts/build-offline.sh`.
+- **Perimetro visibile:** pillole per Analytics e Target da una definizione sola; l'app esce dalle fonti future del pop-in CJA.
+
+### 2026-11-10 (notte) · Prospettiva Sales: panel, mockup, Brand Center, contenuto chiaro
+
+Sei commit da `5e98621` a `264b4e0`, tutti su `apps/trenitalia-prospettiva-sales`. Dettaglio e verdetto in §37.18 (Parte 19).
+
+- **Committato e in rete** il deck a 25 slide (`5e98621`), che era solo in locale.
+- **Mockup delle quattro idee rifatti:** schermate protagoniste, prima/dopo con ↓ solo su personalizzazione e contenuto. Sulla ricerca nessun «dopo»: sarebbe una risposta inventata. La homepage del «prima» ricalca quella vera; tolte le note che ripetevano la barra.
+- **Contenuto da mercato a pubblico,** con tre immagini Firefly diverse: il responsabile dei canali digitali ha detto che tradurre non è una priorità. «Materiale» è sparito: fra ferrovieri è il rotabile.
+- **Brand Center letto** (`docs/Adobe Material/Adobe Brand Center/`): i loghi delle applicazioni Experience Cloud sono ritirati, più prodotti = lockup della Cloud + nomi in testo. La striscia ora apre con il lockup CX Enterprise ufficiale e ogni tessera porta un'ancora di massimo sei parole. Memoria `brand-center-loghi-prodotto`.
+- **Contenuto chiaro:** copertine, capitoli, domanda e firma restano foto, clip e rosso; la striscia Adobe è l'unico blocco scuro. Blocco in fondo a `global.css`, escluso per id: i token in `:root` non cambiano.
+- **Sequenza** dichiara che al punto 2 si aggiunge CJA, e ogni passo entra con ↓. «Già vostro» è diventato «già nel Gruppo» (il contratto è di FS Technology).
+- **CI rossa da `5e98621`** per due errori di typecheck: corretta in `98740de`.
+- ⚠️ Trappola del giro: `object-view-box` al posto di `transform: scale` sulle foto, perché lo scale è letto come scorrimento nascosto e testo su immagine (check `k` e `d`).
+
+### 2026-11-10 · Intesa «Adobe × Intesa Sanpaolo»: CX Analytics dentro «Dove ci innestiamo»
+**Pubblicato** in `cb4bdea` (CI e deploy verdi): chiuso il P0 del commit. Innesto a tre componenti, slide capacità, ritorno a mappa, Scenario sul dato Nomisma, momenti rifatti. Panel no; `audit:taglio`/`og`/`fonti` da rifare. §42.12 (Parte 18).
+
+### 2026-11-09 (notte) · Intesa «Adobe × Intesa Sanpaolo»: revisione del team e agenda a sette voci
+`1bfd653`, `0fcb92f`, `5cea9f3`. Capitolo «Come si mette a terra», approfondimenti fuori percorso, barra sull'agenda, CX Analytics dopo lo Scenario, `/relatore/`. Dettaglio in §42.11 (Parte 18). In rete senza panel.
 
 ### 2026-11-09 (sera) · Prospettiva Sales: le due call di revisione, e il deck cambia forma
 

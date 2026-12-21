@@ -5,6 +5,16 @@
 
 ## 11. Change log recente
 
+### 2026-12-21 (sera) · `/quadro`: il quadro delle attività d'account con inventario chiuso e P1 verificati voce per voce (`8c0fe8ae`, `088fc003`, `4e7f336e`, `e752c687`)
+
+Nessun commit su `apps/`. Nasce dal quadro dei deal prioritari costruito a mano il 21 dic, che aveva perso cinque voci e promosso rinnovi, idee e righe solo-CRM: nessun inventario chiuso.
+- **Una libreria, due viste** (`8c0fe8ae`): i lettori di `accounts.ts` (registri, Radar, Labrador, eventi, alias, aperture) passano in `scripts/lib/registri.ts`; l'uscita di `pnpm accounts` è **identica byte per byte** su tutti e sei i modi, verificata su una copia del Radar (`ACCOUNTS_RADAR_DIR`), più `--decidi`. Sopra c'è `scripts/quadro.ts` (`pnpm quadro`).
+- **Inventario chiuso**: ogni voce ha un ID stabile per fonte (`C:` caso, `S:` segnale, `O:` trattativa, `R:` rinnovo, `E:` evento, `X:` app, `D:` cartella, `G:` gruppo della patch, `A:` apertura, `V:` voce viva) e finisce in una classe (P1, high-touch, P2, passaggio, presidio) o fra le escluse **col motivo**. Gate: voci in ingresso = classificate + escluse; una voce sparita dal giro precedente senza motivo è **persa** e resta nel giro salvato finché qualcuno non ne dichiara l'uscita. `--salva` scrive `docs/Adobe/Radar/quadri/AAAAMMGG.{md,json}`; il giro delle 07:30 lo lancia e avvisa se ci sono perse. `--focus` è la vista per il checkpoint con la manager.
+- **Meccanismo tracciato, valori no**: high-touch, rinnovi con strategia, override, Focus della manager e sessioni d'account stanno in `Radar/quadri/regole.md` (git-ignorato); le voci trovate dalla sessione in `vive.md`, il calendario in `calendario.md`.
+- **Il primo giro era carente, e la correzione è la regola** (`4e7f336e`): presentava come stato di oggi i passi scritti nei registri giorni prima, mentre le decisioni vere stavano nelle sessioni d'account, nel checkpoint della manager e in un canale Teams. Ora `pnpm quadro --presenta` **rifiuta** (codice 4) finché ogni P1 e high-touch non ha una verifica di oggi **per ID** in `verifiche.md`: la prima versione accettava una verifica per account, e il ✓ copriva anche i passi superati dello stesso account. `/quadro` legge prima la trascrizione intera del checkpoint, poi interroga ogni sessione d'account (`ListAgents` → `SendMessage`), poi posta e Teams per intero. La riassegnazione della manager sposta da sola i casi fra i passaggi; con «dal <data>» futura (`e752c687`) l'account resta tuo fino a quella data.
+- **Fonte cieca scoperta**: il server Teams di `centralino-adobe` vede le chat ma **non i post dei canali**; un recap della manager in un canale d'account si è letto solo da uno screenshot (backlog P1).
+- Design in `docs/superpowers/specs/2026-12-21-quadro-design.md`; memorie `quadro-inventario-chiuso` e `registro-non-e-stato-di-oggi`. Il registro Adobe non è più fermo al 16 ottobre: la P1 relativa esce dal backlog.
+
 ### 2026-12-20 / 21 · lavoro d'account: registri leggibili al 100%, la patch FY27 nel Radar, il comando `/passaggio-consegne` (`94c5db0b`, `5cd25188`, `78c5b1b1`, `e7a72c94`, `7ccf1f23`, `c8915d0d`)
 
 Nessun commit su `apps/`: è tutto attrezzatura del lavoro d'account, con i valori nei file git-ignorati.
@@ -191,38 +201,4 @@ Sei commit dopo `a504124`, tutti **pubblicati** (deploy riuscito): `7a43b22`, `3
 - **Un difetto che esisteva solo in locale** (`ae91ab3`): URL degli sfondi senza virgolette, dove il percorso della cartella ha spazi.
 - **Gate**: `copy-audit` 0 HARD / 0 SOFT · `audit:deck` 0 HARD a 1920, 1440, 1280 e 2560 · `audit:ink` pulito. ⚠️ A 3840 sette slide dei momenti con rilievi preesistenti (`wallScale` spento); non rilanciati `audit:fonti` (timeout) e `audit:og`. ⚠️ **Panel ancora fermo al 30 ott.**
 
-### 2026-11-10 (pomeriggio) · Prospettiva Sales: agenzie, misure, registrati e mappa dopo il dry run
-
-Diciassette commit da `65745cf` a `3942b9a`. Dettaglio in §37.20 (Parte 19). ⚠️ Online indietro alle 14:27.
-
-### 2026-11-10 (mattina) · Prospettiva Sales: pop-in dei prodotti, test sulle schede, versione senza rete
-
-Dodici commit da `b23baee` in avanti. Dettaglio in §37.19 (Parte 19).
-
-- **Pop-in a passi** su ogni prodotto che si aggiunge: dieci scene, prodotto × caso d'uso.
-- **Agenzie:** il confronto con e senza scheda diventa un test in due ondate assegnate a sorte. Via il pannello degli esperimenti.
-- **Figura a tre finestre** su `slide-momenti`; `slide-collab` spenta e assorbita dalla slide Costa.
-- **Rifiniture chiuse:** link Firefly, vetrina con cover, letto sonoro. I lockup mancanti non esistono su Brand Center: restano in testo.
-- **Versione senza rete:** `scripts/build-offline.sh`.
-- **Perimetro visibile:** pillole per Analytics e Target da una definizione sola; l'app esce dalle fonti future del pop-in CJA.
-
-### 2026-11-10 (notte) · Prospettiva Sales: panel, mockup, Brand Center, contenuto chiaro
-
-Sei commit da `5e98621` a `264b4e0`, tutti su `apps/trenitalia-prospettiva-sales`. Dettaglio e verdetto in §37.18 (Parte 19).
-
-- **Committato e in rete** il deck a 25 slide (`5e98621`), che era solo in locale.
-- **Mockup delle quattro idee rifatti:** schermate protagoniste, prima/dopo con ↓ solo su personalizzazione e contenuto. Sulla ricerca nessun «dopo»: sarebbe una risposta inventata. La homepage del «prima» ricalca quella vera; tolte le note che ripetevano la barra.
-- **Contenuto da mercato a pubblico,** con tre immagini Firefly diverse: il responsabile dei canali digitali ha detto che tradurre non è una priorità. «Materiale» è sparito: fra ferrovieri è il rotabile.
-- **Brand Center letto** (`docs/Adobe Material/Adobe Brand Center/`): i loghi delle applicazioni Experience Cloud sono ritirati, più prodotti = lockup della Cloud + nomi in testo. La striscia ora apre con il lockup CX Enterprise ufficiale e ogni tessera porta un'ancora di massimo sei parole. Memoria `brand-center-loghi-prodotto`.
-- **Contenuto chiaro:** copertine, capitoli, domanda e firma restano foto, clip e rosso; la striscia Adobe è l'unico blocco scuro. Blocco in fondo a `global.css`, escluso per id: i token in `:root` non cambiano.
-- **Sequenza** dichiara che al punto 2 si aggiunge CJA, e ogni passo entra con ↓. «Già vostro» è diventato «già nel Gruppo» (il contratto è di FS Technology).
-- **CI rossa da `5e98621`** per due errori di typecheck: corretta in `98740de`.
-- ⚠️ Trappola del giro: `object-view-box` al posto di `transform: scale` sulle foto, perché lo scale è letto come scorrimento nascosto e testo su immagine (check `k` e `d`).
-
-### 2026-11-10 · Intesa «Adobe × Intesa Sanpaolo»: CX Analytics dentro «Dove ci innestiamo»
-**Pubblicato** in `cb4bdea` (CI e deploy verdi): chiuso il P0 del commit. Innesto a tre componenti, slide capacità, ritorno a mappa, Scenario sul dato Nomisma, momenti rifatti. Panel no; `audit:taglio`/`og`/`fonti` da rifare. §42.12 (Parte 18).
-
-### 2026-11-09 (notte) · Intesa «Adobe × Intesa Sanpaolo»: revisione del team e agenda a sette voci
-`1bfd653`, `0fcb92f`, `5cea9f3`. Capitolo «Come si mette a terra», approfondimenti fuori percorso, barra sull'agenda, CX Analytics dopo lo Scenario, `/relatore/`. Dettaglio in §42.11 (Parte 18). In rete senza panel.
-
-> Il change log continua nella [Parte 29](./HANDOVER-29.md) (9 nov 2026), poi nella [Parte 4](./HANDOVER-04.md).
+> Il change log continua nella [Parte 29](./HANDOVER-29.md) (10 e 9 nov 2026), poi nella [Parte 4](./HANDOVER-04.md).
