@@ -515,6 +515,7 @@ const compatte = (v: Voce): string | undefined =>
     : /senza data: va datato/.test(v.motivo ?? '') ? 'Passi senza data — si datano con /account-open'
     : /il registro va aggiornato/.test(v.motivo ?? '') ? 'Passi scaduti da oltre una settimana — il registro va aggiornato'
     : v.id.startsWith('A:') ? 'Aperture senza decisione — pnpm accounts --decidi <id> si|no|dopo'
+    : v.id.startsWith('R:') ? 'Rinnovi con una strategia da definire — /account-open <Account>'
     : undefined;
 const sezione = (titolo: string, l: Voce[]): void => {
   if (!l.length) return;
