@@ -136,6 +136,34 @@ i numeri esatti e le nostre letture. Le opinioni stanno nelle note, marcate come
   l'account?». Ogni domanda che il deck non chiude diventa una riga nella slide «Che cosa
   ancora non sappiamo», o una correzione. Un giro solo.
 
+## 5bis. La tabella delle affermazioni — nessuna frase esce senza
+Prima di consegnare il deck e **prima di creare la bozza della mail**, ogni frase che afferma un
+fatto finisce in una tabella: `frase · fonte · che cosa dice la fonte, alla lettera · grado`.
+Il grado è uno di tre:
+
+- **letto** — la fonte lo dice così: la frase può affermarlo;
+- **dedotto** — la fonte dice altro, e il fatto è una nostra conclusione: la frase lo dice come
+  deduzione («risulta», «secondo le proprietà del file», «probabilmente»), o diventa una domanda;
+- **riferito** — lo dice una persona o un agente: la frase nomina chi lo dice.
+
+**Una frase con un verbo più forte del suo grado si riscrive.** Le trappole già pagate, tutte
+del 21 dic 2026:
+- **i metadati non sono i fatti**: «creatore del file» non è «ha scritto il deck»; un nome di
+  computer nel nome del file non è l'autore;
+- **un campo vuoto non è uno zero**: «Labrador non restituisce l'importo» non è «in CRM non c'è
+  l'importo»;
+- **«non nella mia casella» non è «non è successo»**;
+- **«ci hanno invitato a una gara» non è «abbiamo risposto»**;
+- **un perimetro non si allarga in sintesi**: un conflitto sulle opportunità dell'HQ non è un
+  conflitto su tutto il cliente;
+- **ciò che riporta un sub-agente è un'ipotesi**: ogni sua affermazione che finisce in un testo
+  in uscita si riverifica alla fonte, non si ricopia.
+
+La tabella si controlla due volte: da chi scrive, riga per riga, e da un **sub-agent fresco** che
+riceve solo il testo e le fonti, con un compito solo: segnalare ogni frase che la fonte non
+regge. La prova di chi riceve (passo 5) controlla la struttura; questa controlla le
+affermazioni, e sono due cose diverse.
+
 ## 6. Consegnare
 - Il deck si chiama `AAAAMMGG_<Account>_Passaggio_consegne_INTERNO.pptx` (+ PDF) e va in
   `docs/<Account>/output/` **e** nella cartella di team su SharePoint dell'account.
