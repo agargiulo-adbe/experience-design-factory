@@ -525,6 +525,25 @@ fallisce con −1701.
 storica, centinaia di messaggi. Non ci si cicla sopra per cancellare, nemmeno filtrando per
 oggetto.
 
+## Un testo da incollare va negli appunti, non solo in chat (21 dic 2026)
+
+Un messaggio Teams, una risposta da incollare in un CRM, un paragrafo per un documento:
+quando la persona deve **incollarlo altrove**, il testo **non si consegna solo nel
+terminale**. Lì spesso non si seleziona, e quando ci si riesce porta con sé gli a capo
+del terminale e gli asterischi del markdown. Si consegna così:
+
+```
+python3 docs/Claude/appunti.py - <<'EOF'
+testo in markdown minimo (**grassetto**, - elenchi, 1. elenchi)
+EOF
+```
+
+Lo script mette negli appunti **HTML e testo semplice insieme**: Teams e Word incollano
+grassetti ed elenchi veri, i campi semplici prendono il testo pulito. Poi **rilegge gli
+appunti** e stampa `testo ✓ · html ✓`: è la prova che il testo c'è, non l'eco di quello
+che si è mandato. In chat si mostra comunque il testo, perché la persona lo legga prima
+di incollarlo. Una mail invece non passa da qui: si apre come bozza con `email.py`.
+
 ## Un video del prodotto dal vivo si gira da qui (19 nov 2026)
 
 Quando un account chiede di **vedere** il prodotto rispondere («mandagli un video di Coworker
