@@ -5,6 +5,13 @@
 
 ## 11. Change log recente
 
+### 2026-12-22 · nessun commit sulla Factory; la notte del 21, `appunti.py` (`6efe6e03`, `79b08965`)
+
+- **Notte del 21** (`6efe6e03`, `79b08965`): un testo da incollare altrove va negli appunti in HTML e testo insieme, con `docs/Claude/appunti.py`, che rilegge gli appunti e stampa la verifica. Regola in `docs/CLAUDE.md`; lo script è riammesso in `docs/Claude/.gitignore` e nell'elenco del gate `audit:docs`.
+- **Il 22**: solo lavoro operativo d'account, fuori dagli handover per regola (`docs/CLAUDE.md`). Un ramo di prova aperto in `~/dev/centralino` (import delle chat WhatsApp esportate) è stato cancellato su richiesta, mai pubblicato: nessuna traccia da riprendere.
+- Metodo emerso, utile oltre l'account: in un Excel condiviso le **versioni di SharePoint** danno come autore chi chiude il salvataggio, non chi ha fatto ogni modifica; chi ha cambiato una cella lo dice **«Show Changes»** di Excel online. Scrivere da Excel desktop via AppleScript mentre altri modificano lo stesso foglio può far perdere righe in co-editing.
+- Backlog: P0 invariate; aggiornate due P1 (`/quadro`, lavoro non committato).
+
 ### 2026-12-21 (sera) · `/quadro`: il quadro delle attività d'account con inventario chiuso e P1 verificati voce per voce (`8c0fe8ae`, `088fc003`, `4e7f336e`, `e752c687`)
 
 Nessun commit su `apps/`. Nasce dal quadro dei deal prioritari costruito a mano il 21 dic, che aveva perso cinque voci e promosso rinnovi, idee e righe solo-CRM: nessun inventario chiuso.
