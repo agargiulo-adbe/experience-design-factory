@@ -11,7 +11,7 @@
 - **Il 22**: solo lavoro operativo d'account, fuori dagli handover per regola (`docs/CLAUDE.md`). Un ramo di prova aperto in `~/dev/centralino` (import delle chat WhatsApp esportate) è stato cancellato su richiesta, mai pubblicato: nessuna traccia da riprendere.
 - Metodo emerso, utile oltre l'account: in un Excel condiviso le **versioni di SharePoint** danno come autore chi chiude il salvataggio, non chi ha fatto ogni modifica; chi ha cambiato una cella lo dice **«Show Changes»** di Excel online. Scrivere da Excel desktop via AppleScript mentre altri modificano lo stesso foglio può far perdere righe in co-editing.
 - Backlog: P0 invariate; aggiornate due P1 (`/quadro`, lavoro non committato).
-- **Sera del 22** (`d6954953`): `email.py` dichiara **Aptos** in ogni mail, interne ed esterne (scelta dell'owner): la bozza ora è un HTML completo, che non eredita il carattere di Outlook ed esce in Times. Font Adobe ripristinati: Creative Cloud era disconnesso; LibreOffice li vede solo copiati nel suo profilo. Una P1 nuova (`pptx:fonts`).
+- **Sera del 22** (`d6954953`): `email.py` dichiara **Aptos** in ogni mail, interne ed esterne (scelta dell'owner): la bozza ora è un HTML completo, che non eredita il carattere di Outlook ed esce in Times. Font Adobe ripristinati: Creative Cloud era disconnesso; LibreOffice li vede solo copiati nel suo profilo. Il 23 `pptx:fonts` legge il carattere usato nel PDF, non i pixel (`1ac91fa7`).
 
 ### 2026-12-21 (sera) · `/quadro`: il quadro delle attività d'account con inventario chiuso e P1 verificati voce per voce (`8c0fe8ae`, `088fc003`, `4e7f336e`, `e752c687`)
 

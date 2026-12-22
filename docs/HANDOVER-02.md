@@ -7,7 +7,7 @@
 
 > Ordinato per priorità (P0 blocca/adesso · P1 prossimo · P2 dopo/nice-to-have). Questa è la
 > fonte di verità **persistente** delle cose da fare; `/handover` la mantiene e ne proietta le
-> voci P0/P1 nella task list di sessione (effimera). Aggiornato **2026-12-22**: 4 P0 e 52 P1 qui,
+> voci P0/P1 nella task list di sessione (effimera). Aggiornato **2026-12-22**: 4 P0 e 51 P1 qui,
 > più 17 ex P0 declassate e 38 P1 di fondo nella Parte 10 e 51 P2 con le note nella Parte 22 (scorporata l'11 nov).
 > Le voci chiuse non restano qui: diventano una riga nel change log datato (§11).
 
@@ -21,7 +21,6 @@
 **P1 — prossimo**
 - **[P1] `atelier` — il capitolo «The plan» del deck lungo porta ancora il piano di settembre** — `apps/atelier` · l'exec del 15 dic usa il piano a quattro wave della lavagna del 9 dic; va riallineato il deck lungo (agg. 2026-12-20)
 - **[P1] Personas con nome nel panel della Factory: approvazione POCL o soli ruoli** — `.claude/panel-review.md`, `docs/<Cliente>/PANEL-PERSONAS.md` (git-ignorati) · il controllo pre-invio della Sales AI Library ha stabilito che ricercare dirigenti del cliente con nome è un dato personale (AI Privacy Standard, App. 2 §3b) e chiede l'approvazione POCL; lo skill canonico ora parte dai ruoli, l'adattatore della Factory nomina ancora le persone · decisione dell'owner (agg. 2026-12-22)
-- **[P1] `pnpm pptx:fonts` dà un falso «SOSTITUITO»** — `scripts/pptx/check-fonts.py` · questo LibreOffice non vede i font di sistema: con Adobe Clean copiato nel suo profilo (`~/Library/Application Support/LibreOffice/4/user/fonts/`) ripiega su Adobe Clean anche per Helvetica e per il nome finto, e i riferimenti escono identici. Va misurato coi font incorporati nel PDF (`pdffonts`); il PDF di prova del 22 dic è in Adobe Clean, Black e Display Black (agg. 2026-12-22)
 - **[P1] CI di `main` rossa su `content-audit`** — `apps/trenitalia-connessioni/src/data/casi-duso.ts` r. 726-737 · quattro frasi ripetute 2× in `casi-duso` (lo stato condiviso fra casi): riscriverle o autorizzarle nel gate, decisione dell'owner. Typecheck e lint (file tracciati) puliti dall'11 dic (agg. 2026-12-11)
 - **[P1] Lavoro non committato nel working tree: chi lo possiede lo committa** — Trenitalia è committata il 3 dic; restano `scripts/pptx/compose.py` (separatore delle migliaia per lingua, piè di pagina corretto anche nei **layout**: la ½ immagine usciva «Adobe Confidential» su un deck pubblico), `scripts/documents/` + `package.json` (`pnpm documents`, documenti M365 via Graph: serve un'app Entra approvata da IT), `.vscode/mcp.json` (server `atelier`), `.gitignore`; `docs/Claude/appunti.py` è committato la notte del 21 (`6efe6e03`) ma il 22 risulta di nuovo modificato, di un altro workstream · non toccati da `/handover` (agg. 2026-12-22)
 - **[P1] `axa-quando-serve` — su quale strumento l'agente vede in agenzia il profilo RTCDP** — §45.6 (Parte 27) · il momento 03 lo dà per fatto; domanda per il SC, dipende dall'installato AXA (agg. 2026-12-12)
