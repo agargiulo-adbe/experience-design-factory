@@ -10,9 +10,11 @@ vuol dire riscoprire gli stessi limiti ogni volta: meglio un generatore che li
 conosce.
 
 LA FORMA, DECISA DALL'OWNER (15 ott 2026)
-Ogni mail: **corpo 11pt, interlinea 1,15**. Il carattere NON si dichiara, così
-il corpo eredita il font di composizione di Outlook e combacia con la firma
-invece di litigarci. Chi vuole forzarlo usa `--font`.
+Ogni mail: **corpo 11pt, interlinea 1,15, in Aptos** (22 dic 2026), interne e
+esterne: è il carattere di composizione di Outlook ed è su ogni Microsoft 365,
+quindi chi riceve vede quello che vedi tu, e la firma combacia. Si dichiara
+sempre, perché un documento HTML completo non eredita il carattere di
+composizione (senza, esce in Times). Chi vuole forzarlo usa `--font`.
 
 LE REGOLE CHE IL GENERATORE APPLICA DA SÉ
 · niente `<h1>`–`<h6>`: i titoletti diventano paragrafi in grassetto;
@@ -59,6 +61,7 @@ import pathlib
 import re
 
 CORPO = "font-size:11pt;line-height:1.15"
+FONT = "Aptos,Calibri,Arial,sans-serif"
 
 
 def _inline(t):
@@ -203,12 +206,31 @@ def apri_bozza(html, oggetto, a, cc=(), ccn=(), allegati=()):
     L'HTML va nella proprietà `content`: Outlook lo rende (verificato a schermo
     il 19 ott 2026). Niente `save`: su Mac vuole un percorso file e fallisce con
     -1701 — `open` basta, la bozza la salva Outlook da sé.
+
+    ⚠️ 22 dic 2026: il frammento `<div>…</div>` passato come `content` nelle
+    proprietà di creazione arrivava sul SERVER come testo con i tag dentro (visto
+    l'11 dic sull'iPhone). Un documento HTML completo (`<html><head><meta charset>
+    <body>`) assegnato con `set content of msg` DOPO la creazione arriva invece
+    come HTML: verificato col corpo letto dal server (`adobe_mail_get_message`,
+    niente tag, firma in linea). Si fanno entrambe le cose.
     """
     import subprocess
     import tempfile
 
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False,
                                      encoding="utf-8") as f:
+        if "font-family" not in html:
+            # Il documento completo non eredita il carattere di composizione,
+            # e Outlook butta lo stile del <body>: lo si mette in ogni elemento.
+            html = html.replace("font-size:11pt",
+                                "font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt")
+        if "<html" not in html.lower():
+            html = ('<html><head><meta http-equiv="Content-Type" '
+                    'content="text/html; charset=utf-8"></head>'
+                    # Un documento completo NON eredita il carattere di
+                    # composizione di Outlook: senza questa riga esce in Times.
+                    '<body style="font-family:Aptos,Calibri,Arial,sans-serif">'
+                    + html + "</body></html>")
         f.write(html)
         percorso = f.name
 
@@ -223,7 +245,8 @@ def apri_bozza(html, oggetto, a, cc=(), ccn=(), allegati=()):
         'tell application "Microsoft Outlook"',
         "\tactivate",
         "\tset msg to make new outgoing message with properties {subject:"
-        + _as_str(oggetto) + ", content:corpo}",
+        + _as_str(oggetto) + "}",
+        "\tset content of msg to corpo",
     ]
     righe += [destinatari("to", a), destinatari("cc", cc), destinatari("bcc", ccn)]
     # GLI ALLEGATI VANNO ATTACCATI PRIMA DI `open`. Una volta che la finestra
@@ -263,6 +286,12 @@ if __name__ == "__main__":
     ap.add_argument("--allega", default="",
                     help="file da allegare, separati da virgola")
     a = ap.parse_args()
+    # APTOS PER TUTTE (deciso dall'owner il 22 dic 2026): è il carattere di
+    # composizione di Outlook ed è su ogni Microsoft 365, quindi colleghi e
+    # clienti vedono la stessa cosa. Si dichiara sempre: il documento completo
+    # non eredita il carattere di composizione. `--font` vince.
+    if a.font is None:
+        a.font = FONT
     p = pathlib.Path(a.sorgente)
     s = p.read_text(encoding="utf-8")
     p.with_suffix(".html").write_text(componi(s, a.font, [int(x) for x in a.widths.split(',')] if a.widths else None), encoding="utf-8")

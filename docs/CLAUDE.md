@@ -505,6 +505,11 @@ Il sorgente è un markdown minimo (`## titoletto`, `1.`, `- `, righe `| etichett
 costrutti che il motore di Word non regge (tabelle senza bordi, titoletti come paragrafi in
 grassetto, niente `<ol>`/`<ul>`). La bozza si apre, **non si invia**.
 
+**Il carattere è Aptos, per tutte** (22 dic 2026), colleghi e clienti: è il carattere di
+composizione di Outlook ed è su ogni Microsoft 365, quindi chi riceve vede quello che vedi tu.
+Il generatore lo dichiara sempre, perché un documento HTML completo non eredita il carattere
+di composizione e senza esce in Times.
+
 **Perché questa strada e non il connettore.** Microsoft 365 qui è in **sola lettura**: manca
 `Mail.ReadWrite`, quindi `outlook_create_draft` risponde **403**; e anche avendolo, rifiuta
 l'HTML che porta `style=`, quindi il nostro formato non ci passerebbe comunque. Sono due
