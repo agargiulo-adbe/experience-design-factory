@@ -5,6 +5,13 @@
 
 ## 11. Change log recente
 
+### 2026-12-23 · una pagina di dossier per BPER (`24f8d9a5`); il resto è lavoro d'account
+
+- **`24f8d9a5`**: `apps/bper-sopra-quello-che-avete/src/pages/dossier-lisi.astro`, la pagina gated del dossier riservato per l'incontro di gennaio (28 righe, il contenuto sta nel seed Supabase git-ignorato). Commit di un'altra sessione, letto qui solo dal log.
+- **Il resto del 23**: lavoro operativo d'account (note spese, CRM, posta), fuori dagli handover per regola (`docs/CLAUDE.md`). Due metodi utili oltre l'account: in D365 le **Next Steps** si scrivono dal form (`Xrm.Page`, attendendo il modale SOE/Gov, che compare tardi) e si rileggono dall'API; in Concur un caricamento di ricevuta **salva e riporta al report**, e uno script Playwright interrotto da un file chooser **continua a girare in sottofondo** e può aprire la spesa sbagliata: si apre ogni spesa per URL con il suo id e si carica un file alla volta.
+- In stage ci sono modifiche non committate su `apps/axa-quando-serve/**`, `packages/core/src/blocks/HowItWorks.astro` e `scripts/ink-audit.ts`, di un'altra sessione: non toccate.
+- Backlog: invariato.
+
 ### 2026-12-22 · nessun commit sulla Factory; la notte del 21, `appunti.py` (`6efe6e03`, `79b08965`)
 
 - **Notte del 21** (`6efe6e03`, `79b08965`): un testo da incollare altrove va negli appunti in HTML e testo insieme, con `docs/Claude/appunti.py`, che rilegge gli appunti e stampa la verifica. Regola in `docs/CLAUDE.md`; lo script è riammesso in `docs/Claude/.gitignore` e nell'elenco del gate `audit:docs`.
@@ -189,24 +196,4 @@ Commit `68b6867`, **pubblicato** (`/trenitalia-ciascuno-conta/`). App nuova gene
 
 - **2026-11-11** · backlog: esce il P0 «la stanza Intesa del 5 novembre non è registrata» — il 5 è stato annullato dal cliente e l'incontro fissato al 19 (registro d'account, 3 nov); i P0 su «Dove ci innestiamo» e sull'invito prendono la data del 19.
 
-### 2026-11-11 (tarda mattina) · Storia di Intesa: dopo il panel, copia, agenda e Prossimi passi
-
-Otto commit dopo il secondo giro di panel, tutti **pubblicati**: `f9ff00a`, `ea3c77f`, `1fc829d`, `bc2a978`, `2e3dd73` (più i docs `c483850`). In sintesi: la lettura «prima che lasci l'email» con i sei canali; «Accanto» e «nome» tolti come gergo; Real-Time CDP uniformato; il passaggio Analytics di nuovo fuori percorso (scelta dell'owner del 10, ribaltata per errore dal giro del panel); **Prossimi passi da quattro slide a due**; il feedback del team sull'innesto (sistemi della banca non più nominati) e su m-06; **titolo in due livelli e agenda a sei voci** con gli stessi nomi in barra, copertine e `<title>`; i P1 di fatto rimasti dal panel (dato Nomisma, Projects, 12 ore, consenso via email). Gate su `2e3dd73`: `audit:deck` 177 righe 0 HARD, `copy-audit` 0 HARD, `audit:ink` pulito, `audit:taglio` allineato, `audit:og` PASS, `astro check` 0. Dettaglio in §42.14 (Parte 19). ⚠️ Non coperto dal panel: P0 in testa alla Parte 2.
-
-### 2026-11-11 · Storia di Intesa: due giri di panel, e le correzioni pubblicate
-
-Panel a due giri sullo stato pubblicato (rilevanza 3,5 → 4,0, rischio 3,17 → 3,67); innesto «Accanto» senza sostituzione disegnata, chiusura come proposta, passaggio Web Analytics nel capitolo 04, tre slide nuove, taglio corto con l'innesto e sette misure, momenti leggibili sugli schermi bassi. `8d9b79b`…`6d1c288`, pubblicati. Dettaglio, gate e punti aperti in §42.14 (Parte 19).
-
-### 2026-11-10 (sera) e 11-11 · Storia di Intesa: «Dove ci innestiamo» a sei slide, una scala tipografica sola, la rotta delle campagne
-
-Sei commit dopo `a504124`, tutti **pubblicati** (deploy riuscito): `7a43b22`, `376d7a8`, `ee00a1a`, `fdd61f5`, `ae91ab3`, `685832b`. Dettaglio in §42.13 (Parte 19).
-
-- **«Dove ci innestiamo» a sei slide** (`7a43b22`): tolte «unifica» e «motore», che ripetevano schema, pop-in e capability; tre componenti col «+» per i deep dive (Real-Time CDP a 5 passi); «Decisioning» → «AI Decisioning» ovunque; capability su riconosce/sceglie/agisce/misura; ritorno a mappa. **«Quattro domande a cui CJA risponde»** con un disegno per meccanismo (`376d7a8`).
-- **Revisione dell'intero deck**: una sola superficie scura, un solo occhiello verde, corpi leggibili nei capitoli 05-07, Coworker a disegno, demo a griglia, cifre TSB in grande, blu di «Farsi trovare» a `#5b9bff` per il contrasto.
-- **Sette misure di titolo diventano una** (`ee00a1a`): a 1920 i titoli andavano da 29 a 58 px; ora titolo ≈ 48 e sottotitolo ≈ 24 in `clamp`. A capo armoniosi (`text-wrap` pretty/balance) su tutte le slide.
-- **La proposta esclusa non reggeva** (`fdd61f5`): AI Decisioning escludeva lo sconto under 36, ma **Giulia ha 34 anni e ne ha diritto** — al suo posto la polizza casa, «solo dopo la firma». Scenario con titolo sul dato Nomisma/MutuiSupermarket (mag 2026) e frase chiave evidenziata; momenti con mockup più larghi e copy da annuncio; attribuzione con «Solo canali digitali» / «Con Customer Journey Analytics» e legenda.
-- **La rotta delle campagne** (`685832b`): verificato che le *orchestrated campaigns* di Journey Optimizer sono documentate da ago 2025, quindi AJO può prendere anche le campagne pianificate. Tre fasi a `data-substep` sotto lo schema — accanto, una famiglia alla volta, una sola piattaforma — e alla terza il riquadro «Campagne» si spegne. Lo strumento di oggi **non si nomina**; la consegna da strumenti terzi, non nativa, sta nelle note del relatore come domanda.
-- **Un difetto che esisteva solo in locale** (`ae91ab3`): URL degli sfondi senza virgolette, dove il percorso della cartella ha spazi.
-- **Gate**: `copy-audit` 0 HARD / 0 SOFT · `audit:deck` 0 HARD a 1920, 1440, 1280 e 2560 · `audit:ink` pulito. ⚠️ A 3840 sette slide dei momenti con rilievi preesistenti (`wallScale` spento); non rilanciati `audit:fonti` (timeout) e `audit:og`. ⚠️ **Panel ancora fermo al 30 ott.**
-
-> Il change log continua nella [Parte 29](./HANDOVER-29.md) (10 e 9 nov 2026), poi nella [Parte 4](./HANDOVER-04.md).
+> Il change log continua nella [Parte 29](./HANDOVER-29.md) (11, 10 e 9 nov 2026), poi nella [Parte 4](./HANDOVER-04.md).
