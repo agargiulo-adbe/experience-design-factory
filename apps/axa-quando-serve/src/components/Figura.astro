@@ -28,8 +28,17 @@
  * Si tengono, si rinominano, si sostituiscono: sono un punto di partenza.
  */
 interface Props {
-  k: 'due-non-legati' | 'una-esce' | 'tetto' | 'prima-dopo' | 'una-via';
+  k: 'due-non-legati' | 'una-esce' | 'tetto' | 'prima-dopo' | 'una-via'
+    | 'dato' | 'pubblico' | 'contenuto' | 'canale';
 }
+/* I quattro fili del «dietro le quinte» (23 dic 2026). Sono gli stessi disegni
+   su ogni momento, di proposito: dopo il primo, chi guarda riconosce il filo
+   dalla forma e legge solo la riga. Un disegno diverso per momento sarebbe
+   ventotto illustrazioni da imparare.
+     dato       tre fonti che entrano in un profilo
+     pubblico   una griglia di persone, e quelle scelte
+     contenuto  un originale che diventa varianti, una sola accesa
+     canale     un punto che può andare in tre posti, e va in uno */
 const { k } = Astro.props;
 ---
 {/* aria-hidden: l'ancora e la riga sotto dicono la stessa cosa a parole. */}
@@ -79,6 +88,49 @@ const { k } = Astro.props;
       {[14, 36, 58].map((y, i) => (<path class="fg-s fg-draw" style={`--i:${i}`} d={`M10 ${y} C34 ${y}, 38 36, 56 36`} />))}
       <circle class="fg-s" cx="64" cy="36" r="7" />
       <path class="fg-s fg-a fg-draw" style="--i:4" d="M72 36 H112" />
+    </g>
+  )}
+  {k === 'dato' && (
+    <g>
+      {/* Tre fonti diverse (sito, app, sistemi vostri) che arrivano a un profilo solo. */}
+      {[12, 31, 50].map((y, i) => (<rect class="fg-s fg-in" style={`--i:${i}`} x="8" y={y} width="20" height="12" rx="2" />))}
+      {[18, 37, 56].map((y, i) => (<path class="fg-s fg-draw" style={`--i:${i + 1}`} d={`M30 ${y} C56 ${y}, 60 36, 78 36`} />))}
+      <circle class="fg-s fg-a" cx="92" cy="36" r="13" />
+      <circle class="fg-a-f fg-in" style="--i:4" cx="92" cy="31" r="4" />
+      <path class="fg-s fg-a fg-in" style="--i:4" d="M84 45 C86 39, 98 39, 100 45" />
+    </g>
+  )}
+  {k === 'pubblico' && (
+    <g>
+      {/* Tutti i clienti, e il gruppo che la regola sceglie: si vede chi entra. */}
+      {[0, 1, 2, 3, 4, 5].flatMap((c) => [0, 1, 2].map((r) => {
+        const on = (c === 3 || c === 4) && r < 2;
+        return <circle class={on ? 'fg-a-f fg-in' : 'fg-f-soft'} style={on ? `--i:${c + r}` : undefined} cx={16 + c * 18} cy={18 + r * 18} r="4.2" />;
+      }))}
+      <rect class="fg-s fg-a fg-d fg-draw" style="--i:5" x="61" y="8" width="38" height="38" rx="6" />
+    </g>
+  )}
+  {k === 'contenuto' && (
+    <g>
+      {/* Un originale approvato, e le varianti che ne nascono: una sola esce. */}
+      <rect class="fg-s" x="8" y="14" width="32" height="44" rx="3" />
+      <path class="fg-s" d="M14 24 H34 M14 31 H30" />
+      {[8, 29, 50].map((y, i) => (
+        <rect class={i === 0 ? 'fg-s fg-a fg-in' : 'fg-s fg-in'} style={`--i:${i + 1}`} x="80" y={y} width="30" height="15" rx="2.5" />
+      ))}
+      {[15, 36, 57].map((y, i) => (<path class="fg-s fg-d fg-draw" style={`--i:${i}`} d={`M42 36 C60 36, 62 ${y}, 78 ${y}`} />))}
+    </g>
+  )}
+  {k === 'canale' && (
+    <g>
+      {/* Un messaggio può partire per più strade: ne prende una, al momento giusto. */}
+      <circle class="fg-a-f" cx="16" cy="36" r="6" />
+      <path class="fg-s fg-d" d="M22 36 C50 36, 56 14, 86 14" />
+      <path class="fg-s fg-a fg-draw" style="--i:2" d="M22 36 H86" />
+      <path class="fg-s fg-d" d="M22 36 C50 36, 56 58, 86 58" />
+      <rect class="fg-s" x="90" y="7" width="22" height="14" rx="3" />
+      <rect class="fg-s fg-a fg-in" style="--i:3" x="90" y="29" width="22" height="14" rx="3" />
+      <rect class="fg-s" x="90" y="51" width="22" height="14" rx="3" />
     </g>
   )}
 </svg>

@@ -9,7 +9,7 @@
 
 - **`24f8d9a5`**: `apps/bper-sopra-quello-che-avete/src/pages/dossier-lisi.astro`, la pagina gated del dossier riservato per l'incontro di gennaio (28 righe, il contenuto sta nel seed Supabase git-ignorato). Commit di un'altra sessione, letto qui solo dal log.
 - **Il resto del 23**: lavoro operativo d'account (note spese, CRM, posta), fuori dagli handover per regola (`docs/CLAUDE.md`). Due metodi utili oltre l'account: in D365 le **Next Steps** si scrivono dal form (`Xrm.Page`, attendendo il modale SOE/Gov, che compare tardi) e si rileggono dall'API; in Concur un caricamento di ricevuta **salva e riporta al report**, e uno script Playwright interrotto da un file chooser **continua a girare in sottofondo** e può aprire la spesa sbagliata: si apre ogni spesa per URL con il suo id e si carica un file alla volta.
-- In stage ci sono modifiche non committate su `apps/axa-quando-serve/**`, `packages/core/src/blocks/HowItWorks.astro` e `scripts/ink-audit.ts`, di un'altra sessione: non toccate.
+- **AXA «Quando serve», dietro le quinte e panel in due giri** (in stage, non committato): `Quinte.astro` sui momenti, scena `slide-quinte-02`, Caring Angel riconosciuto, atto III sulla soddisfazione, fonti con link; `HowItWorks` con `labelEn`, `audit:ink` misura chiuso e aperto. Dettaglio in §45.7 (Parte 27).
 - Backlog: invariato.
 
 ### 2026-12-22 · nessun commit sulla Factory; la notte del 21, `appunti.py` (`6efe6e03`, `79b08965`)

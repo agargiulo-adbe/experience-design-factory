@@ -660,7 +660,9 @@ html[data-lang="it"] [data-lang-en] { display: none !important; }
 .ax-catena-l li { position: relative; padding: 0.42em 0 0.42em 1.6em; font-size: clamp(1rem, 1.25vw, 1.5rem); font-weight: 600; color: var(--ink-primary); }
 .ax-catena-l li::before { content: ''; position: absolute; left: 0.3em; top: 50%; width: 0.65em; height: 0.65em; border-radius: 50%; transform: translateY(-50%); background: var(--surface-primary); border: 2px solid var(--color-accent); }
 .ax-catena-l li::after { content: ''; position: absolute; left: calc(0.3em + 0.32em - 1px); top: calc(50% + 0.33em); height: 100%; border-left: 2px solid var(--color-grey-300); }
-.ax-catena-l li[data-fine]::after { display: none; }
+/* Il filo finisce sull'ultimo anello; l'evidenza va sull'esito (data-fine), che dal 23 dic
+   2026 è la soddisfazione dopo la liquidazione e non la vendita. */
+.ax-catena-l li:last-child::after { display: none; }
 .ax-catena-l li[data-fine]::before { background: var(--color-accent); }
 .ax-catena-l li[data-fine] { color: var(--ink-accent); }
 .ax-catena-pro { display: grid; gap: 0.4rem; }
@@ -791,3 +793,94 @@ html[data-lang="it"] [data-lang-en] { display: none !important; }
 @keyframes ax-entra-dx { from { opacity: 0; translate: 18px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes ax-entra-sx { from { opacity: 0; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes ax-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Dietro le quinte (23 dic 2026) — il secondo livello di ogni momento.
+   Componente `Quinte.astro`, dati in `momenti.ts` (campo `quinte`).
+   ⚠️ Aprendo, la figura del momento si nasconde e il dettaglio prende il suo
+   posto: sommare le due altezze sfonda la slide a 1280×800 (check `exp`,
+   HARD). Lo stesso sulla slide dei cinque minuti, dove cede il posto la
+   tabella delle corsie.
+   ═══════════════════════════════════════════════════════════════════════ */
+.ax-dx { display: flex; flex-direction: column; gap: clamp(0.9rem, 2vh, 1.5rem); min-width: 0; }
+.ax-quinte { margin-top: 0; max-width: none; }
+.ax-dx:has(.ax-quinte [data-hiw-on]) > .ax-fig,
+.ax-minuti:has(.ax-quinte [data-hiw-on]) .ax-corsie { display: none; }
+.ax-minuti .ax-quinte { margin-top: clamp(1.2rem, 3vh, 2.2rem); }
+/* Due per riga accanto al momento, quattro in riga sotto le corsie. Il disegno
+   si stringe, il tipo no (contratto di leggibilità). */
+.ax-quinte .dett-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ax-quinte[data-fili='1'] .dett-griglia { grid-template-columns: minmax(0, 1fr); }
+.ax-minuti .ax-quinte .dett-griglia { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ax-quinte .dett-fig { max-width: 8.5rem; }
+.ax-q-riga { display: flex; flex-direction: column; gap: 0.5rem; }
+[data-slide] p.ax-q-pro { display: inline-flex; align-items: center; gap: 0.5em; font-size: 0.95rem; font-weight: 700; color: var(--ink-primary); }
+.ax-q-pro .adb-tile { width: 1.3em; height: 1.3em; flex: none; }
+[data-slide] p.ax-q-pro--vostro { color: var(--ink-note); font-weight: 600; }
+@media (max-height: 900px) {
+  .ax-quinte .dett-fig { max-width: 6.5rem; }
+}
+/* Il bottone entra con il lato AXA (sui momenti è già `.ax-dopo`); sulla slide
+   dei minuti, dopo l'ultimo minuto. Una fase non entrata è ASSENTE, non
+   trasparente: un bottone invisibile ma cliccabile è un difetto. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slide] .ax-minuti .ax-quinte { transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+  [data-slide] .ax-minuti:has(.ax-minuto[data-substep]:not([data-substep-active])) .ax-quinte,
+  [data-slide] .ax-mom:has(.ax-banda[data-substep]:not([data-substep-active])) .ax-quinte { opacity: 0; visibility: hidden; }
+}
+
+/* «02 · Dietro le quinte» — la catena che fa nascere l'annuncio. Sei stazioni in
+   due file da tre, legate da un filo: il lavoro si legge nell'ordine in cui si fa.
+   Le stazioni sono passi (↓): con il movimento ridotto il motore non apre passi,
+   quindi si nascondono solo quando il movimento è ammesso. */
+.ax-cq { width: 100%; max-width: 98rem; margin-inline: auto; }
+.ax-cq-t { max-width: 34ch; }
+.ax-cq-l { list-style: none; margin-top: clamp(1.4rem, 3.6vh, 2.8rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.4vh, 1.8rem) clamp(1.2rem, 2vw, 2.6rem); counter-reset: none; }
+.ax-cq-st { position: relative; display: flex; flex-direction: column; gap: 0.45rem; padding: clamp(0.9rem, 1.8vh, 1.3rem) clamp(1rem, 1.3vw, 1.5rem); border-top: 3px solid var(--line-default); background: var(--color-paper-2); border-radius: 0 0 0.5rem 0.5rem; min-width: 0; }
+.ax-cq-st[data-substep-active] { border-top-color: var(--color-accent); }
+.ax-cq-n { font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 1.2vw, 1.4rem); color: var(--ink-accent); font-variant-numeric: tabular-nums; }
+[data-slide] p.ax-cq-k { display: flex; align-items: baseline; gap: 0.6em; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 1.45vw, 1.75rem); line-height: 1.15; color: var(--ink-primary); }
+[data-slide] p.ax-cq-r { font-size: clamp(1rem, 1.05vw, 1.3rem); line-height: 1.45; color: var(--ink-secondary); }
+.ax-cq-st .ax-q-pro { margin-top: auto; padding-top: 0.2rem; }
+@media (max-height: 900px) {
+  .ax-cq-l { margin-top: clamp(1rem, 2.4vh, 1.6rem); gap: 0.9rem 1.2rem; }
+  .ax-cq-st { padding: 0.7rem 1rem; gap: 0.3rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slide] .ax-cq-st[data-substep] { transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+  [data-slide] .ax-cq-st[data-substep]:not([data-substep-active]) { opacity: 0; visibility: hidden; transform: translateY(0.75rem); }
+}
+@media (max-width: 900px) { .ax-cq-l { grid-template-columns: minmax(0, 1fr); } }
+/* Il bottone sta in testa alla colonna, sopra la figura: in fondo, a 1280×800,
+   finiva sotto i comandi del deck (lo zoom intercettava il clic). */
+.ax-dx > .ax-quinte { order: -1; }
+
+/* Le fonti con il link (23 dic 2026, panel): una fonte non è una CTA. Eredita
+   l'inchiostro del testo, si distingue per la sottolineatura. */
+[data-slide] p.ax-fonti { font-size: clamp(0.8rem, 0.85vw, 1rem); line-height: 1.5; color: var(--ink-note); }
+.ax-fonti a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ax-fonti a:hover, .ax-fonti a:focus-visible { text-decoration-color: var(--ink-accent); }
+.ax-q-nota { display: flex; flex-direction: column; gap: 0.45rem; }
+[data-slide] p.ax-cq-fonti { margin-top: clamp(0.8rem, 2vh, 1.4rem); max-width: none; }
+/* La proposta in quattro blocchi: due per riga, mai 3 + 1. */
+.ax-tre--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Le fonti con il link (23 dic 2026, panel): una fonte non è una CTA. Eredita
+   l'inchiostro del testo, si distingue per la sottolineatura. */
+[data-slide] p.ax-fonti { font-size: clamp(0.8rem, 0.85vw, 1rem); line-height: 1.5; color: var(--ink-note); }
+.ax-fonti a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ax-fonti a:hover, .ax-fonti a:focus-visible { text-decoration-color: var(--ink-accent); }
+.ax-q-nota { display: flex; flex-direction: column; gap: 0.45rem; }
+[data-slide] p.ax-cq-fonti { margin-top: clamp(0.8rem, 2vh, 1.4rem); max-width: none; }
+/* La proposta in quattro blocchi: due per riga, mai 3 + 1. */
+.ax-tre--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Un link di fonte non si spezza a metà (si sovrapporrebbe ai vicini: check `e` dentro
+   `exp`, HARD): va a capo solo fra una fonte e l'altra. Etichette brevi, per questo. */
+.ax-fonti a { white-space: nowrap; }
+/* Schermo basso (≤900 px d'altezza): il dettaglio aperto tiene ancore, righe e fonti, e
+   lascia cadere i disegni. Con i disegni sfondava la slide a 1440×900 e a 1280×800
+   (check `j` e `c` dentro `exp`); il tipo non si tocca. */
+@media (max-height: 900px) {
+  .ax-quinte .dett-fig-box { display: none; }
+  .ax-quinte .dett-griglia { gap: 0.9rem 1.4rem; }
+}

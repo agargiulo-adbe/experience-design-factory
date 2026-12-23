@@ -37,7 +37,7 @@ const SCENA: Record<Atto, ImageMetadata> = { promessa: scenaPromessa, prova: sce
 const FRASE: Record<Atto, string> = {
   promessa: 'Lo spot dice che il futuro inizia dai sogni, ed Elena pensa a quello di sua figlia.',
   prova: 'Un sabato di febbraio, mentre porta Marta al corso di cucina, un’auto la tampona.',
-  mantenuta: 'A marzo il sinistro è chiuso. Elena si fida di più, e il piano per Marta cresce.',
+  mantenuta: 'A marzo il sinistro è chiuso. Elena si è sentita seguita, e lo dice. Poi, in agenzia, il piano per Marta cresce.',
 };
 
 const CAPACITA: Record<string, string> = {
@@ -45,40 +45,41 @@ const CAPACITA: Record<string, string> = {
   '02': 'Crea le varianti della campagna e le controlla sulle regole del marchio',
   '03': 'Unisce quello che Elena ha visto da anonima al suo profilo, appena fa il login',
   '04': 'Fa partire un percorso da un evento, come una denuncia che si perde',
-  '06': 'Manda gli avvisi del sinistro e ferma i messaggi commerciali finché è aperto',
-  '07': 'Mette in un percorso solo canali e telefono, dal primo clic al piano che cresce',
+  '06': 'Manda gli avvisi accanto al tracking che c’è già, e ferma i messaggi commerciali finché il sinistro è aperto',
+  '07': 'Mette in un percorso solo canali e telefono, dal primo clic al questionario dopo la liquidazione',
 };
 
 /* I minuti del 04 e del 05, gli stessi della slide «Cinque minuti» (prova.astro). */
 const MINUTI: Record<string, { ora: string; elena: string; axa: string; }[]> = {
   '04': [
-    { ora: '9:10', elena: 'Un’auto la tampona', axa: 'Comincia la denuncia nell’app' },
+    { ora: '9:10', elena: 'Un’auto la tampona, senza feriti', axa: 'Non preme «Ho un’emergenza»: apre la denuncia nell’app' },
     { ora: '9:12', elena: 'Esce dall’app per una foto', axa: 'La denuncia persa fa partire «Ti chiamiamo noi?»' },
   ],
   '05': [
-    { ora: '9:14', elena: 'Tocca «sì» e la chiamano', axa: 'L’operatrice vede dove si era fermata' },
-    { ora: '9:15', elena: 'Le dicono: carro attrezzi fra mezz’ora', axa: 'Nessuna domanda ripetuta' },
+    { ora: '9:14', elena: 'Tocca «sì» e la chiama un Caring Angel', axa: 'Il Caring Angel vede dove si era fermata' },
+    { ora: '9:15', elena: 'Carro attrezzi fra mezz’ora, e la CAI insieme', axa: 'Il soccorso parte come oggi, senza domande ripetute' },
   ],
 };
 
 /* Le righe di AXA che nel deck parlano al «voi»: qui il testo è in terza persona. */
 const AXA_TELEFONO: Record<string, string> = {
-  '05': 'La chiamata è del contact center di AXA, con la denuncia a metà già sullo schermo',
+  '05': 'La chiamata è del Caring Angel di AXA, con la denuncia a metà davanti',
 };
 
 /* Le figure del telefono: le stesse cose delle slide, dette in meno. */
 const VARIANTI = [
   { pub: 'Genitori · Milano', t: 'Il suo sogno ha già un piano' },
   { pub: 'Giovani coppie · Torino', t: 'La prima casa inizia oggi' },
-  { pub: 'Over 55 · Roma', t: 'Il momento per pensarci è adesso' },
+  { pub: 'Nonni · Roma', t: 'Anche il futuro dei nipoti ha un piano' },
 ];
 const AVVISI = [
   { ora: '9:45', t: 'Il carro attrezzi è arrivato' },
-  { ora: 'lun', t: 'Perizia fissata per mercoledì' },
-  { ora: 'mar', t: 'Liquidazione accreditata' },
+  { ora: 'poi', t: 'Perizia fissata' },
+  { ora: 'infine', t: 'Liquidazione accreditata' },
 ];
 /* Il percorso di Elena parte dal primo clic: lo spot e le risposte AI si misurano sulla campagna (vedi mantenuta.astro). */
-const CATENA = ['Annuncio', 'Piano aperto', 'Denuncia', 'Chiamata', 'Liquidazione', 'Piano cresciuto'];
+/* L'esito evidenziato è la soddisfazione dopo la liquidazione (23 dic 2026), come in mantenuta.astro. */
+const CATENA = ['Annuncio', 'Piano aperto', 'Denuncia', 'Chiamata', 'Liquidazione', 'Soddisfazione', 'Piano in agenzia'];
 
 const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
 ---
@@ -145,7 +146,7 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
                 <div class="br-chat" aria-label="Esempio: la domanda di Elena a un assistente AI">
                   <p class="br-chat-io">Come risparmio per la scuola di cucina di mia figlia?</p>
                   <div class="br-chat-ai">
-                    <p>Con un piano di accumulo. Lo offrono tre assicurazioni:</p>
+                    <p>Con un piano di risparmio. Lo offrono tre assicurazioni:</p>
                     <ol>
                       <li data-on><span>1</span>AXA</li>
                       <li><span>2</span>un’altra compagnia</li>
@@ -182,12 +183,12 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
               {m.n === '06' && (
                 <ol class="br-not" aria-label="Esempio: gli avvisi del sinistro">
                   {AVVISI.map((a) => <li><span>{a.ora}</span>{a.t}</li>)}
-                  <li data-fermo><span>ferma</span>L’aumento del piano per Marta torna a sinistro chiuso</li>
+                  <li data-fermo><span>ferma</span>Il piano per Marta: se ne parla in agenzia, a sinistro chiuso</li>
                 </ol>
               )}
               {m.n === '07' && (
                 <div class="br-cat" aria-label="Il percorso di Elena in una vista sola">
-                  <ol>{CATENA.map((c, i) => <li data-on={i === CATENA.length - 1 ? '' : undefined}>{c}</li>)}</ol>
+                  <ol>{CATENA.map((c) => <li data-on={c === 'Soddisfazione' ? '' : undefined}>{c}</li>)}</ol>
                   <p>Il percorso di Elena in una vista sola. Lo spot e le risposte AI si misurano sulla campagna, in aggregato</p>
                 </div>
               )}
@@ -204,7 +205,7 @@ const ordine: Atto[] = ['promessa', 'prova', 'mantenuta'];
                 </p>
               ) : (
                 <p class="br-m-pro br-m-pro--vostro">
-                  <span class="br-m-pro-t"><strong>Il contact center di AXA</strong><span>Nessun prodotto Adobe in questo minuto: i dati li legge dopo Customer Journey Analytics</span></span>
+                  <span class="br-m-pro-t"><strong>Il Caring Angel di AXA</strong><span>Nessun prodotto Adobe in questo minuto: i dati li legge dopo Customer Journey Analytics</span></span>
                 </p>
               )}
             </div>

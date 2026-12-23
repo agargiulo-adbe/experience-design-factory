@@ -42,19 +42,30 @@ interface Props {
    * le spaziature.
    */
   gruppo?: string;
+  /**
+   * L'etichetta in inglese, per i deck bilingui (23 dic 2026). Senza, il bottone
+   * resta com'era — una lingua sola, nessun markup in più — e gli altri deck non
+   * cambiano. Con, il motore rende le due etichette e la regola globale di
+   * `html[data-lang]` mostra quella attiva, come fa `T`.
+   */
+  labelEn?: string;
 }
-const { label = 'Scopri come', title, tone = 'onLight', class: className, gruppo } = Astro.props;
+const { label = 'Scopri come', labelEn, title, tone = 'onLight', class: className, gruppo } = Astro.props;
 const regionId = 'hiw-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 /* La freccia segue l'ultima parola (17 nov 2026). Il bottone era un inline-flex: andando
    a capo, il testo prendeva tutta la larghezza e la freccia restava sola sul bordo destro
    («Come possono evolvere le iniziative» a 1280, Intesa). Ora il testo scorre come testo e
    l'ultima parola viaggia legata alla freccia: su una riga non cambia niente. */
-const parole = label.trim().split(/\s+/);
-let coda = parole.pop() ?? '';
-/* E un articolo o una preposizione corta non resta appeso a fine riga: «le», «di», «the»
-   viaggiano con l'ultima parola (la regola di `audit:wrap`). */
-if (parole.length > 1 && parole[parole.length - 1].length <= 3) coda = `${parole.pop()}\u00a0${coda}`;
-const testa = parole.join(' ');
+function dividi(l: string): { testa: string; coda: string } {
+  const parole = l.trim().split(/\s+/);
+  let coda = parole.pop() ?? '';
+  /* E un articolo o una preposizione corta non resta appeso a fine riga: «le», «di», «the»
+     viaggiano con l'ultima parola (la regola di `audit:wrap`). */
+  if (parole.length > 1 && parole[parole.length - 1].length <= 3) coda = `${parole.pop()}\u00a0${coda}`;
+  return { testa: parole.join(' '), coda };
+}
+const { testa, coda } = dividi(label);
+const en = labelEn ? dividi(labelEn) : null;
 const triggerColor = tone === 'onDark' ? 'text-[var(--ink-inverse)]' : 'text-[var(--ink-secondary)]';
 ---
 <div class:list={["hiw", className]} data-hiw data-hiw-gruppo={gruppo}>
@@ -65,7 +76,14 @@ const triggerColor = tone === 'onDark' ? 'text-[var(--ink-inverse)]' : 'text-[va
     aria-controls={regionId}
     data-hiw-open
   >
-    {testa && `${testa} `}<span class="hiw-coda whitespace-nowrap">{coda}<svg class="hiw-arrow inline-block ml-2 align-[-0.12em] transition-transform duration-300" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    {en ? (
+      <>
+        <span data-lang-it>{testa && `${testa} `}<span class="hiw-coda whitespace-nowrap">{coda}<svg class="hiw-arrow inline-block ml-2 align-[-0.12em] transition-transform duration-300" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span data-lang-en>{en.testa && `${en.testa} `}<span class="hiw-coda whitespace-nowrap">{en.coda}<svg class="hiw-arrow inline-block ml-2 align-[-0.12em] transition-transform duration-300" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </>
+    ) : (
+      <>{testa && `${testa} `}<span class="hiw-coda whitespace-nowrap">{coda}<svg class="hiw-arrow inline-block ml-2 align-[-0.12em] transition-transform duration-300" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></>
+    )}
   </button>
 
   <div id={regionId} class="hiw-region overflow-hidden" style="height: 0; opacity: 0;" data-hiw-region aria-hidden="true">
@@ -83,7 +101,7 @@ const triggerColor = tone === 'onDark' ? 'text-[var(--ink-inverse)]' : 'text-[va
 
       const trigger = root.querySelector<HTMLButtonElement>('[data-hiw-open]');
       const region = root.querySelector<HTMLElement>('[data-hiw-region]');
-      const arrow = root.querySelector<SVGElement>('.hiw-arrow');
+      const arrows = root.querySelectorAll<SVGElement>('.hiw-arrow'); /* due con `labelEn` */
       if (!trigger || !region) return;
       let open = false;
 
@@ -91,7 +109,7 @@ const triggerColor = tone === 'onDark' ? 'text-[var(--ink-inverse)]' : 'text-[va
         open = next;
         trigger!.setAttribute('aria-expanded', String(next));
         if (next) region!.removeAttribute('aria-hidden'); else region!.setAttribute('aria-hidden', 'true');
-        if (arrow) arrow.style.transform = next ? 'rotate(90deg)' : 'none';
+        arrows.forEach((arrow) => { arrow.style.transform = next ? 'rotate(90deg)' : 'none'; });
 
         /* Mentre si legge il dettaglio, il contorno arretra. Il blocco aperto
            cresce dentro la slide e su uno schermo basso (1280×800: un portatile

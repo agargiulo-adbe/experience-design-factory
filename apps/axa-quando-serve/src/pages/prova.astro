@@ -17,6 +17,7 @@ import Slide from '@edf/core/blocks/immersive/Slide.astro';
 import T from '../components/T.astro';
 import Atto from '../components/Atto.astro';
 import Lati from '../components/Lati.astro';
+import Quinte from '../components/Quinte.astro';
 import { href } from '@edf/core/utils/url.js';
 import { CHAPTERS, prevSlug, nextSlug } from '../data/chapters';
 import { MOMENTI, ATTI } from '../data/momenti';
@@ -25,20 +26,23 @@ const SLUG = 'prova';
 const ch = CHAPTERS.find((c) => c.slug === SLUG)!;
 const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
+const m4 = MOMENTI.find((m) => m.n === '04')!;
 const m6 = MOMENTI.find((m) => m.n === '06')!;
 const A = ATTI.prova;
 
+/* 23 dic 2026: il soccorso è del Caring Angel di AXA, che c'è già (axa.it/caring-angel).
+   Il pezzo nuovo è la denuncia lasciata a metà da chi non preme «Ho un'emergenza». */
 const minuti = [
-  { ora: '9:10', elena: { it: 'Un’auto la tampona', en: 'A car rear-ends her' }, axa: { it: 'Comincia la denuncia nell’app', en: 'The claim starts in the app' } },
+  { ora: '9:10', elena: { it: 'Un’auto la tampona, senza feriti', en: 'A car rear-ends her, nobody hurt' }, axa: { it: 'Non preme «Ho un’emergenza»: apre la denuncia nell’app', en: 'She does not press “I have an emergency”: she opens the claim in the app' } },
   { ora: '9:12', elena: { it: 'Esce dall’app per una foto', en: 'Leaves the app to take a photo' }, axa: { it: 'La denuncia persa fa partire «Ti chiamiamo noi?»', en: 'The lost claim triggers “Shall we call you?”' }, prodotto: 'Journey Optimizer' },
-  { ora: '9:14', elena: { it: 'Tocca «sì» e la chiamano', en: 'Taps “yes” and gets a call' }, axa: { it: 'L’operatrice vede dove si era fermata', en: 'The agent sees where she stopped' }, vostro: true },
-  { ora: '9:15', elena: { it: 'Le dicono: carro attrezzi fra mezz’ora', en: 'She is told: tow truck in half an hour' }, axa: { it: 'Nessuna domanda ripetuta', en: 'No question asked twice' } },
+  { ora: '9:14', elena: { it: 'Tocca «sì» e la chiama un Caring Angel', en: 'Taps “yes” and a Caring Angel calls' }, axa: { it: 'Il Caring Angel vede dove si era fermata', en: 'The Caring Angel sees where she stopped' }, vostro: true },
+  { ora: '9:15', elena: { it: 'Carro attrezzi fra mezz’ora, e la CAI insieme', en: 'Tow truck in half an hour, and the accident form together' }, axa: { it: 'Il soccorso parte come oggi, senza domande ripetute', en: 'Help is sent as it is today, with no question asked twice' } },
 ];
 const avvisi = [
   { ora: '9:45', it: 'Il carro attrezzi è arrivato', en: 'The tow truck has arrived' },
-  { ora: 'lun', it: 'Perizia fissata per mercoledì', en: 'Appraisal set for Wednesday' },
-  { ora: 'mer', it: 'Perizia fatta, liquidazione in corso', en: 'Appraisal done, settlement in progress' },
-  { ora: 'mar', it: 'Liquidazione accreditata', en: 'Settlement paid' },
+  { ora: 'poi', it: 'Perizia fissata', en: 'Appraisal booked' },
+  { ora: 'poi', it: 'Perizia fatta, liquidazione in corso', en: 'Appraisal done, settlement in progress' },
+  { ora: 'infine', it: 'Liquidazione accreditata', en: 'Settlement paid' },
 ];
 /* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
 const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
@@ -58,7 +62,12 @@ const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
     <Slide id="slide-minuti" bg="primary" align="left">
       <div slot="backdrop" class="ex-bg-paper"></div>
       <div class="ax-minuti" data-reveal>
-        <T as="h2" class="ax-intro-t ax-minuti-t" it="Cinque minuti dall’urto al carro attrezzi in arrivo" en="Five minutes from the crash to a tow truck on its way" />
+        <header class="ax-mom-testa"><span class="ax-mom-n">04–05<span class="ax-mom-d">/07</span></span><T as="span" class="ax-mom-quando" it="Febbraio, un sabato alle 9:10" en="February, a Saturday at 9:10" /></header>
+        <T as="h2" class="ax-intro-t ax-minuti-t" it="La denuncia lasciata a metà la riprende un Caring Angel" en="A Caring Angel picks up the half-finished claim" />
+        {/* Dietro le quinte dei cinque minuti: sotto il titolo e non in fondo, dove a
+            1280×800 i comandi del deck coprivano il bottone. Entra dopo l'ultimo
+            minuto, e aprendo prende il posto delle corsie (global.css). */}
+        {m4.quinte && <Quinte n="04–05" quinte={m4.quinte} nota={m4.quinteNota} fonti={m4.fonti} />}
         <div class="ax-corsie">
           <div class="ax-corsia-k"><span class="ax-avatar" aria-hidden="true">E</span>Elena</div>
           <div class="ax-corsia-k ax-corsia-k--axa"><T as="span" it="In AXA" en="Inside AXA" /></div>
@@ -68,7 +77,7 @@ const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
               <T as="p" class="ax-minuto-e" it={x.elena.it} en={x.elena.en} />
               <T as="p" class="ax-minuto-a" it={x.axa.it} en={x.axa.en} />
               {x.prodotto && <p class="ax-pro ax-pro--mini"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>{x.prodotto}</strong></p>}
-              {x.vostro && <p class="ax-pro ax-pro--mini ax-pro--vostro"><T as="strong" it="Il contact center che avete" en="Your own contact centre" /></p>}
+              {x.vostro && <p class="ax-pro ax-pro--mini ax-pro--vostro"><T as="strong" it="Il Caring Angel che avete" en="Your own Caring Angel" /></p>}
             </div>
           ))}
         </div>
@@ -79,6 +88,7 @@ const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
       <div slot="backdrop" class="ex-bg-paper"></div>
       <div class="ax-mom" data-reveal>
         <Lati m={m6} />
+        <div class="ax-dx">
         <div class="ax-fig ax-tel" aria-label="Esempio di notifiche sul telefono">
           {avvisi.map((a) => (
             <div class="ax-notif">
@@ -88,9 +98,11 @@ const st_bgAtto = `--bg-src: url('${bgAtto.src}')`;
           ))}
           <div class="ax-notif ax-notif--no">
             <T as="span" class="ax-notif-o" it="trattenuta" en="held back" />
-            <T as="p" it="Aumentare il piano per Marta: tornerà a sinistro chiuso" en="Grow Marta’s plan: back once the claim is closed" />
+            <T as="p" it="Il piano per Marta: se ne parla in agenzia, a sinistro chiuso" en="Marta’s plan: discussed at the agency once the claim is closed" />
           </div>
           <T as="p" class="ax-fig-nota" it="Esempio costruito per la storia" en="Example built for the story" />
+        </div>
+        {m6.quinte && <Quinte n={m6.n} quinte={m6.quinte} principale={m6.prodotto} nota={m6.quinteNota} fonti={m6.fonti} class="ax-dopo" />}
         </div>
       </div>
     </Slide>

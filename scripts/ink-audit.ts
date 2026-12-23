@@ -93,6 +93,69 @@ for (const rotta of ROUTES) {
     await page.waitForTimeout(260);
     const id = (await slides[i].getAttribute('id')) || `#${i}`;
 
+    /* Si misura DUE volte (23 dic 2026): da chiuso, poi da aperto il solo dettaglio.
+       Un blocco che aprendosi prende il posto della figura (AXA, «Dietro le quinte»)
+       la manda a `display: none`: misurando solo da aperto, la figura non la
+       guardava più nessuno. */
+    const misura = async (soloDettaglio: boolean) => {
+      const blocks = await page.evaluate(([n, soloDettaglio]) => {
+        const slide = document.querySelectorAll('[data-slide]')[n as number] as HTMLElement;
+        const out: Array<{ t: string; x: number; y: number; w: number; h: number; size: number; bold: boolean }> = [];
+        slide.querySelectorAll('*').forEach((el) => {
+          const e = el as HTMLElement;
+          if (e.closest('[aria-hidden="true"]')) return;
+          if (soloDettaglio && !e.closest('[data-hiw-region]')) return;
+          const direct = [...e.childNodes].filter((c) => c.nodeType === 3 && (c.textContent || '').trim()).length;
+          if (!direct) return;
+          const cs = getComputedStyle(e);
+          if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.1) return;
+          // L'opacità NON si eredita come valore calcolato: dentro un blocco a
+          // `opacity: 0` ogni figlio continua a dichiarare 1, e il gate finiva a
+          // ritagliare il fondo credendo di misurare il testo — 28 rilievi a
+          // ~1,0:1 fra due grigi identici, su testo che esiste ma non è ancora
+          // dipinto. Succede con i sotto-passi del deck (`[data-substep]`), che
+          // restano nascosti finché chi presenta non li rivela. Si risale la
+          // catena fino alla slide: se qualcuno sopra è trasparente o nascosto,
+          // quel testo non è sullo schermo e non si misura.
+          for (let a = e.parentElement; a && a !== slide; a = a.parentElement) {
+            const ac = getComputedStyle(a);
+            if (ac.visibility === 'hidden' || ac.display === 'none' || +ac.opacity < 0.1) return;
+          }
+          const r = e.getBoundingClientRect();
+          if (r.width < 24 || r.height < 10) return;
+          const size = parseFloat(cs.fontSize);
+          if (size < 11) return;
+          out.push({
+            t: (e.textContent || '').trim().slice(0, 42), x: r.x, y: r.y, w: r.width, h: r.height,
+            size, bold: +cs.fontWeight >= 700,
+          });
+        });
+        return out;
+      }, [i, soloDettaglio] as [number, boolean]);
+
+      for (const b of blocks) {
+        const clip = {
+          x: Math.max(0, Math.round(b.x)), y: Math.max(0, Math.round(b.y)),
+          width: Math.min(VIEWPORT.width - Math.round(b.x), Math.round(b.w)),
+          height: Math.min(VIEWPORT.height - Math.round(b.y), Math.round(b.h)),
+        };
+        if (clip.width < 8 || clip.height < 6) continue;
+        const png = PNG.sync.read(await page.screenshot({ clip }));
+        const { ink, paper, coverage } = inkAndPaper(png);
+        if (coverage < 0.004) continue;              // ritaglio praticamente vuoto
+        const large = b.size >= 24 || (b.bold && b.size >= 18.66);
+        const need = large ? 3 : 4.5;
+        const got = ratio(ink, paper);
+        measured++;
+        if (got < need) {
+          findings++;
+          console.log(`✗ ${rotta.name} · ${id} — ${got.toFixed(2)}:1 (serve ${need}) ${hex(ink)} su ${hex(paper)}`);
+          console.log(`     «${b.t}»  ${b.size.toFixed(0)}px${b.bold ? ' bold' : ''}`);
+        }
+      }
+    };
+    await misura(false);
+
     /* I blocchi «Scopri come» si APRONO prima di misurare. A blocco chiuso il
        loro inchiostro non lo guarda nessun gate — `.hiw-body` del motore non
        dichiara un colore, e su una slide chiara resta bianco su bianco — ed è
@@ -105,62 +168,7 @@ for (const rotta of ROUTES) {
       bottoni.forEach((b) => { if (b.getAttribute('aria-expanded') !== 'true') b.click(); });
       return bottoni.length;
     }, i);
-    if (aperti) { disclosure += aperti; await page.waitForTimeout(240); }
-
-    const blocks = await page.evaluate((n) => {
-      const slide = document.querySelectorAll('[data-slide]')[n] as HTMLElement;
-      const out: Array<{ t: string; x: number; y: number; w: number; h: number; size: number; bold: boolean }> = [];
-      slide.querySelectorAll('*').forEach((el) => {
-        const e = el as HTMLElement;
-        if (e.closest('[aria-hidden="true"]')) return;
-        const direct = [...e.childNodes].filter((c) => c.nodeType === 3 && (c.textContent || '').trim()).length;
-        if (!direct) return;
-        const cs = getComputedStyle(e);
-        if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.1) return;
-        // L'opacità NON si eredita come valore calcolato: dentro un blocco a
-        // `opacity: 0` ogni figlio continua a dichiarare 1, e il gate finiva a
-        // ritagliare il fondo credendo di misurare il testo — 28 rilievi a
-        // ~1,0:1 fra due grigi identici, su testo che esiste ma non è ancora
-        // dipinto. Succede con i sotto-passi del deck (`[data-substep]`), che
-        // restano nascosti finché chi presenta non li rivela. Si risale la
-        // catena fino alla slide: se qualcuno sopra è trasparente o nascosto,
-        // quel testo non è sullo schermo e non si misura.
-        for (let a = e.parentElement; a && a !== slide; a = a.parentElement) {
-          const ac = getComputedStyle(a);
-          if (ac.visibility === 'hidden' || ac.display === 'none' || +ac.opacity < 0.1) return;
-        }
-        const r = e.getBoundingClientRect();
-        if (r.width < 24 || r.height < 10) return;
-        const size = parseFloat(cs.fontSize);
-        if (size < 11) return;
-        out.push({
-          t: (e.textContent || '').trim().slice(0, 42), x: r.x, y: r.y, w: r.width, h: r.height,
-          size, bold: +cs.fontWeight >= 700,
-        });
-      });
-      return out;
-    }, i);
-
-    for (const b of blocks) {
-      const clip = {
-        x: Math.max(0, Math.round(b.x)), y: Math.max(0, Math.round(b.y)),
-        width: Math.min(VIEWPORT.width - Math.round(b.x), Math.round(b.w)),
-        height: Math.min(VIEWPORT.height - Math.round(b.y), Math.round(b.h)),
-      };
-      if (clip.width < 8 || clip.height < 6) continue;
-      const png = PNG.sync.read(await page.screenshot({ clip }));
-      const { ink, paper, coverage } = inkAndPaper(png);
-      if (coverage < 0.004) continue;              // ritaglio praticamente vuoto
-      const large = b.size >= 24 || (b.bold && b.size >= 18.66);
-      const need = large ? 3 : 4.5;
-      const got = ratio(ink, paper);
-      measured++;
-      if (got < need) {
-        findings++;
-        console.log(`✗ ${rotta.name} · ${id} — ${got.toFixed(2)}:1 (serve ${need}) ${hex(ink)} su ${hex(paper)}`);
-        console.log(`     «${b.t}»  ${b.size.toFixed(0)}px${b.bold ? ' bold' : ''}`);
-      }
-    }
+    if (aperti) { disclosure += aperti; await page.waitForTimeout(240); await misura(true); }
   }
 }
 await browser.close();

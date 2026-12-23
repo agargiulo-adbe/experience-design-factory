@@ -1,0 +1,57 @@
+---
+/**
+ * Dietro le quinte — il secondo livello di un momento (23 dic 2026).
+ *
+ * Il primo livello è la coppia di bande: che cosa vive Elena, che cosa fa AXA
+ * nello stesso momento. Qui, a richiesta, i FILI che lo rendono possibile:
+ * da quale dato, per quale pubblico, con quale contenuto, su quale canale.
+ * Nasce dalla revisione interna del 19 e del 22 dic (la storia mostrava la
+ * promessa al cliente, non il lavoro che c'è dietro), e sta dietro un bottone
+ * perché l'incontro è da 45 minuti: con un'ora si apre, con 45 si salta.
+ *
+ * Regole del blocco:
+ *  · i fili sono sempre gli stessi quattro disegni (Figura: dato, pubblico,
+ *    contenuto, canale), così si riconoscono dalla forma;
+ *  · un momento porta solo i fili che ha davvero: il 05 è del contact center
+ *    del cliente e ne ha uno solo, e va bene così;
+ *  · una riga per filo, ≤20 parole, col prodotto sotto in testo. Dove il filo è
+ *    del cliente (Liferay, Service Cloud, Marketing Cloud) si scrive «vostro»,
+ *    non un prodotto Adobe;
+ *  · aprendo, la figura del momento si nasconde e il dettaglio prende il suo
+ *    posto (la pelle: «Dietro le quinte» in global.css). Sommare le due altezze
+ *    sfonda a 1280×800, ed è il check `exp`.
+ */
+import HowItWorks from '@edf/core/blocks/HowItWorks.astro';
+import Dettaglio from '@edf/core/blocks/Dettaglio.astro';
+import DettaglioVoce from '@edf/core/blocks/DettaglioVoce.astro';
+import Figura from './Figura.astro';
+import T from './T.astro';
+import { FILI, type Quinta, type Fonte } from '../data/momenti';
+/** `principale`: il prodotto già scritto nella banda del momento. Sotto un filo non si
+    ripete: su 01 «Adobe Brand Visibility» tornava tre volte di seguito. */
+interface Props { n: string; quinte: Quinta[]; principale?: string; nota?: { it: string; en: string }; fonti?: Fonte[]; class?: string }
+const { n, quinte, principale, nota, fonti, class: className } = Astro.props;
+---
+<div class:list={['ax-quinte ex-dett', className]} data-fili={quinte.length}>
+  <HowItWorks label="Dietro le quinte" labelEn="Behind the scenes" title={`Dietro le quinte ${n}`}>
+    <Dettaglio>
+      {quinte.map((q) => (
+        <DettaglioVoce>
+          <Figura k={q.filo} />
+          <T slot="ancora" as="p" it={FILI[q.filo].it} en={FILI[q.filo].en} />
+          <div slot="riga" class="ax-q-riga">
+            <T as="p" it={q.riga.it} en={q.riga.en} />
+            {q.prodotto && q.prodotto !== principale && <p class="ax-q-pro"><span class="adb-tile" role="img" aria-label="Adobe"></span><strong>{q.prodotto}</strong></p>}
+            {q.vostro && <T as="p" class="ax-q-pro ax-q-pro--vostro" it={q.vostro.it} en={q.vostro.en} />}
+          </div>
+        </DettaglioVoce>
+      ))}
+      {(nota || fonti?.length) && (
+        <div slot="nota" class="ax-q-nota">
+          {nota && <T as="p" it={nota.it} en={nota.en} />}
+          {fonti?.length && <p class="ax-fonti"><T as="span" it="Fonti:" en="Sources:" /> {fonti.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} target="_blank" rel="noopener">{f.label}</a></>)}</p>}
+        </div>
+      )}
+    </Dettaglio>
+  </HowItWorks>
+</div>

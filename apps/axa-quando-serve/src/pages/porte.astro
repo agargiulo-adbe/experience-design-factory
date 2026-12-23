@@ -30,10 +30,13 @@ const base = import.meta.env.BASE_URL;
 const b = base.replace(/\/?$/, '/');
 const currentPath = Astro.url.pathname;
 
+/* 23 dic 2026 (panel, azionabilità 2,2): la richiesta dice che cosa esce, chi si siede,
+   che cosa portare e quando. Nessuna integrazione prima della giornata. */
 const proposta = [
-  { k: { it: 'La porta scelta', en: 'The chosen door' }, t: { it: 'Un tema solo, il vostro', en: 'One theme, yours' } },
-  { k: { it: 'I vostri team', en: 'Your teams' }, t: { it: 'Chi lo gestisce oggi, al tavolo', en: 'Who runs it today, at the table' } },
-  { k: { it: 'Tre ipotesi', en: 'Three hypotheses' }, t: { it: 'Da provare sui vostri dati', en: 'To test on your data' } },
+  { k: { it: 'Che cosa esce', en: 'What comes out' }, t: { it: 'Tre ipotesi sulla porta scelta, ognuna col suo indicatore', en: 'Three hypotheses on the chosen door, each with its measure' } },
+  { k: { it: 'Chi si siede', en: 'Who sits in' }, t: { it: 'Chi guida la porta, l’IT e la privacy', en: 'Whoever leads the door, IT and privacy' } },
+  { k: { it: 'Che cosa portare', en: 'What to bring' }, t: { it: 'Due o tre numeri di oggi e i consensi che avete', en: 'Two or three of today’s numbers and the consents you hold' } },
+  { k: { it: 'Quando', en: 'When' }, t: { it: 'Entro febbraio, senza integrare nulla prima', en: 'By February, with nothing integrated beforehand' } },
 ];
 /* La stringa dello sfondo si compone qui: dentro l'attributo `url(${…})` il compilatore di Astro la legge male. */
 const st_bgCover = `--bg-src: url('${bgCover.src}')`;
@@ -67,7 +70,7 @@ const st_bgCover = `--bg-src: url('${bgCover.src}')`;
       <div slot="backdrop" class="ex-bg-paper"></div>
       <div class="ax-intro" data-reveal>
         <T as="h2" class="ax-intro-t" it="Mezza giornata insieme, sulla porta che scegliete" en="Half a day together, on the door you choose" />
-        <ol class="ax-tre" data-reveal data-reveal-delay="0.12">
+        <ol class="ax-tre ax-tre--4" data-reveal data-reveal-delay="0.12">
           {proposta.map((x, i) => (
             <li class="ax-tre-i">
               <span class="ax-tre-n" aria-hidden="true">{i + 1}</span>
