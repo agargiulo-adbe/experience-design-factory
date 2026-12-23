@@ -75,7 +75,8 @@ login non lo fa Claude: lo fa la persona, **una volta**, in quella finestra.
   inclusa) il concat cambiava misura a ogni passaggio e il cartello spariva: sette secondi di
   fotogramma fermo al posto di risposta e domanda. Il foglio di controllo non lo mostra: si
   controllano i buchi nei pts (`ffprobe … frame=pts_time`), che devono essere zero. Corretto
-  in `render.mjs` il 23 dic 2026; i video montati prima di quella data vanno ricontrollati.
+  in `render.mjs` il 23 dic 2026. Ricontrollati lo stesso giorno i video già pubblicati
+  (UniCredit Analytics e Analytics → Target, Poste): zero buchi, cartelli presenti.
 - **Lo script di montaggio non regge gli spazi nel percorso**: `rec` e la cartella d'uscita
   si passano da una cartella senza spazi (un collegamento simbolico basta).
 - **L'ffmpeg di Homebrew non ha `drawtext`**: i testi li rende `sharp` (in `render.mjs`).
