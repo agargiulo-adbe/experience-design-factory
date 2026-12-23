@@ -7,10 +7,12 @@
 > segnalalo e aggiorna questo file.
 >
 > **Nuova sessione CC:** l'indice/ordine di lettura è in `docs/README.md`. Leggere **tutti** i
-> `.md` costa ~43k token su 28 parti (ok). **Non** aprire mai i `.pptx`/`.mp4` in `docs/` (binari giganti,
+> `.md` costa ~43k token su 29 parti (ok). **Non** aprire mai i `.pptx`/`.mp4` in `docs/` (binari giganti,
 > git-ignored, non presenti in un clone pulito) — i fatti utili sono già distillati qui (§5.3).
 >
-> 🗂️ **Il 23 dicembre un solo commit sulla Factory**: la pagina gated del dossier BPER per l'incontro di gennaio (`24f8d9a5`); il resto è lavoro d'account, fuori dagli handover (change log, Parte 3). Le voci dell'11 nov passano alla Parte 29. Backlog invariato.
+> 🛡️ **La sera del 23 dicembre AXA «Quando serve» prende il dietro le quinte e passa il panel in due giri** (`c9666dd4`, change log, Parte 3 · §45.7, Parte 27): i fili dato, pubblico, contenuto, canale a richiesta su ogni momento, una scena su come nasce l'annuncio, e la correzione di Caring Angel, che AXA ha già. La P0 del panel AXA esce dal backlog: restano 3 P0.
+>
+> 🗂️ **Il 23 dicembre, di giorno**: la pagina gated del dossier BPER per l'incontro di gennaio (`24f8d9a5`); il resto è lavoro d'account, fuori dagli handover (change log, Parte 3). Le voci dell'11 nov passano alla Parte 29.
 >
 > 🔤 **La sera del 22 dicembre le mail passano ad Aptos** (`d6954953`, change log, Parte 3): `email.py` lo dichiara sempre, perché la bozza come HTML completo esce in Times. Font Adobe ripristinati sulla macchina; il 23 `pptx:fonts` misura sul PDF (`1ac91fa7`).
 >

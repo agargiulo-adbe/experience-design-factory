@@ -5,11 +5,15 @@
 
 ## 11. Change log recente
 
+### 2026-12-23 (sera) · AXA «Quando serve»: dietro le quinte su ogni momento, una scena sul 02, panel in due giri (`c9666dd4`)
+
+- `Quinte.astro` e il campo `quinte` in `momenti.ts` (dato, pubblico, contenuto, canale, con cautela e fonti con link) su 01, 03, 04–05, 06, 07; la scena `slide-quinte-02` (Workfront Planning → AEM Assets → Firefly Creative Production for Enterprise → GenStudio → Real-Time CDP verso Meta → risultati). Il panel ha trovato che Caring Angel di AXA fa già soccorso, CAI e tracking: la prova ora parte dalla denuncia lasciata a metà; l'atto III chiude sulla soddisfazione. Medie del giro 2 e punti aperti in §45.7 (Parte 27).
+- Motore: `HowItWorks` con `labelEn` facoltativo; `audit:ink` misura da chiuso e poi il dettaglio aperto (295 → 398 blocchi su AXA). Gate a 0 HARD.
+
 ### 2026-12-23 · una pagina di dossier per BPER (`24f8d9a5`); il resto è lavoro d'account
 
 - **`24f8d9a5`**: `apps/bper-sopra-quello-che-avete/src/pages/dossier-lisi.astro`, la pagina gated del dossier riservato per l'incontro di gennaio (28 righe, il contenuto sta nel seed Supabase git-ignorato). Commit di un'altra sessione, letto qui solo dal log.
 - **Il resto del 23**: lavoro operativo d'account (note spese, CRM, posta), fuori dagli handover per regola (`docs/CLAUDE.md`). Due metodi utili oltre l'account: in D365 le **Next Steps** si scrivono dal form (`Xrm.Page`, attendendo il modale SOE/Gov, che compare tardi) e si rileggono dall'API; in Concur un caricamento di ricevuta **salva e riporta al report**, e uno script Playwright interrotto da un file chooser **continua a girare in sottofondo** e può aprire la spesa sbagliata: si apre ogni spesa per URL con il suo id e si carica un file alla volta.
-- **AXA «Quando serve», dietro le quinte e panel in due giri** (in stage, non committato): `Quinte.astro` sui momenti, scena `slide-quinte-02`, Caring Angel riconosciuto, atto III sulla soddisfazione, fonti con link; `HowItWorks` con `labelEn`, `audit:ink` misura chiuso e aperto. Dettaglio in §45.7 (Parte 27).
 - Backlog: invariato.
 
 ### 2026-12-22 · nessun commit sulla Factory; la notte del 21, `appunti.py` (`6efe6e03`, `79b08965`)
