@@ -63,6 +63,21 @@ login non lo fa Claude: lo fa la persona, **una volta**, in quella finestra.
 - **Un ciclo di cattura vecchio continua a scrivere** se la chiamata precedente non è finita
   pulita. Si gira sempre in una cartella nuova (lo script rifiuta una cartella piena), e il
   vecchio ciclo si ferma con `chmod a-w <cartella vecchia>`.
+- **Il server Playwright non permette `await import('fs')`** dentro `browser_run_code_unsafe`
+  (`ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING`, 23 dic 2026): i fotogrammi li scrive
+  `page.screenshot` con un percorso **assoluto**, e `marks.json` lo si scrive dalla shell con
+  i segni che la funzione restituisce. La cartella vuota si controlla prima, dalla shell.
+- **Dopo il primo messaggio il campo resta «AI Prompt», ma il clic semplice può non
+  prenderlo**: si clicca con `{ force: true }`. E la fine della risposta va letta anche su
+  «Processing...» e «Esecuzione dello strumento», non solo su «Thinking…»: senza, la ripresa
+  passa alla domanda dopo mentre Coworker sta ancora lavorando.
+- **I cartelli devono essere alti quanto i fotogrammi.** Con cartelli più alti (la fascia
+  inclusa) il concat cambiava misura a ogni passaggio e il cartello spariva: sette secondi di
+  fotogramma fermo al posto di risposta e domanda. Il foglio di controllo non lo mostra: si
+  controllano i buchi nei pts (`ffprobe … frame=pts_time`), che devono essere zero. Corretto
+  in `render.mjs` il 23 dic 2026; i video montati prima di quella data vanno ricontrollati.
+- **Lo script di montaggio non regge gli spazi nel percorso**: `rec` e la cartella d'uscita
+  si passano da una cartella senza spazi (un collegamento simbolico basta).
 - **L'ffmpeg di Homebrew non ha `drawtext`**: i testi li rende `sharp` (in `render.mjs`).
 - **I fotogrammi stanno in `.playwright-mcp/`** sotto la cwd della sessione, quindi in una
   cartella di account: sono materiale d'account, non si committano.

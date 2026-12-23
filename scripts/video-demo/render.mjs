@@ -15,7 +15,12 @@ const NOTE = spec.nota || 'Ambiente dimostrativo Adobe · dati fittizi · attese
 const F = spec.font || 'Helvetica Neue, Helvetica, Arial, sans-serif';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const svgCard = (k, big, sub, fsz = 72) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H + BAND}">
+// IL CARTELLO È ALTO QUANTO UN FOTOGRAMMA (H), NON H + BAND: la fascia la aggiunge il
+// `pad` del filtro. Con cartelli alti H + BAND il concat cambiava misura a ogni passaggio
+// fotogramma → cartello e il cartello spariva dal video, restando fermo il fotogramma prima
+// per sette secondi (misurato il 23 dic 2026 sui due video Crédit Agricole: pts con buchi
+// di 7,03 s = attesa 1,6 + risposta 3,0 + domanda 2,4). Il foglio di controllo non lo vede.
+const svgCard = (k, big, sub, fsz = 72) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 <rect width="100%" height="100%" fill="${P}"/>
 <text x="120" y="400" font-family="${F}" font-size="26" font-weight="500" fill="#fff" fill-opacity="0.8" letter-spacing="2">${esc(k.toUpperCase())}</text>
 ${big.map((l, i) => `<text x="120" y="${500 + i * Math.round(fsz * 1.17)}" font-family="${F}" font-size="${fsz}" font-weight="600" fill="#fff">${esc(l)}</text>`).join('')}
