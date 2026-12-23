@@ -119,7 +119,7 @@ né che l'AI nel contact center è nuova (è premiata), né che Marketing Cloud 
 - **Motore**: `HowItWorks` accetta `labelEn` (senza, markup invariato; verificato su `intesa-innesto`). **`audit:ink`** misura da chiuso e poi il solo dettaglio da aperto: un blocco che sostituisce la figura la nascondeva al gate.
 - **Gate**: `audit:deck` 0 HARD (19 `i` + 10 `a` SOFT, slide dense), `audit:wrap`, `audit:ink` (398 blocchi), `copy-audit` (451 stringhe) e `audit:fonti` (helpx dà 403 ai client automatici: letto a mano) puliti.
 - **Panel review** · 23 dic 2026 · giro 2 di 2 · ⚠️ DERIVED PERSONAS (seggi senza nome: nessuna approvazione POCL) · medie del giro 2: credibilità 4,0 · rilevanza 3,4 · chiarezza 4,0 · rischio 3,2 · azionabilità 3,4. Sopravvissuti come punti aperti: referenza assicurativa, costo della mezza giornata, indicatori sotto le porte, mappa «si appoggia / si aggiunge», `slide-adobe` (tenuta dall'owner).
-- **Ancora da fare**: il seed `0048` del dossier su Supabase (rigenerato con «Che cosa obietterà la stanza», non applicato: permesso negato alla sessione) e la validazione del SC, a cui è andata una bozza Teams.
+- **Dossier**: seed `0048` rigenerato con «Che cosa obietterà la stanza» e applicato il 23 dic sera (`supabase db query --remote --yes -f`, verificato in sola lettura: 15 sezioni, token invariato). Resta la validazione del SC, a cui è pronta una bozza Teams.
 
 **Aperto** (backlog, Parte 2): panel fatto il 23 dic (due giri), restano i punti aperti del verdetto. Poi: chiedere al SC **su quale strumento l'agente vede in agenzia il profilo RTCDP** (il 03 lo dà per fatto); scene sulle slide dei momenti (oggi solo figure su carta); `audit:ritmo` 4/18
 perché le scene sono sfondi CSS; riverificare a gennaio che cosa è in onda della campagna.
