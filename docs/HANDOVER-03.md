@@ -5,6 +5,10 @@
 
 ## 11. Change log recente
 
+### 2026-12-24 · «Auguri Firefly», un progetto fuori dal monorepo; nessun commit su `apps/`
+- App mobile di auguri (globo di neve, shake, video H.264+AAC composto nel browser) in `~/Documents/progetti/Auguri Firefly`, git locale; stato, decisioni e backlog nel suo `docs/HANDOVER.md`. Asset tutti Firefly (Video text-to-video e image-to-video, Image, Generate music dalla web app), ognuno con controllo qualità in `docs/QC.md`.
+- Lezioni per la Factory: Awesome → memoria `awesome-hosting-magic-link`; installati `hallmark` (skill utente, Nutlope 2.0.0) e impeccable 4.13.20 (progetto + hook).
+
 ### 2026-12-23 (sera) · AXA «Quando serve»: dietro le quinte su ogni momento, una scena sul 02, panel in due giri (`c9666dd4`)
 
 - `Quinte.astro` e il campo `quinte` in `momenti.ts` (dato, pubblico, contenuto, canale, con cautela e fonti con link) su 01, 03, 04–05, 06, 07; la scena `slide-quinte-02` (Workfront Planning → AEM Assets → Firefly Creative Production for Enterprise → GenStudio → Real-Time CDP verso Meta → risultati). Il panel ha trovato che Caring Angel di AXA fa già soccorso, CAI e tracking: la prova ora parte dalla denuncia lasciata a metà; l'atto III chiude sulla soddisfazione. Medie del giro 2 e punti aperti in §45.7 (Parte 27).

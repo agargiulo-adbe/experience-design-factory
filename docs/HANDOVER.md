@@ -1,6 +1,6 @@
 # HANDOVER — Experience Design Factory
 
-> Documento di passaggio di consegne. Stato al **2026-12-23**.
+> Documento di passaggio di consegne. Stato al **2026-12-24**.
 > Lingua: italiano per la narrativa, inglese per path/comandi/nomi prodotto.
 > Companion di `CLAUDE.md` (guida agente, sempre valida) e delle memorie in
 > `~/.claude/projects/.../memory/`. Se una cosa qui contraddice il codice, **vince il codice** —
@@ -9,6 +9,8 @@
 > **Nuova sessione CC:** l'indice/ordine di lettura è in `docs/README.md`. Leggere **tutti** i
 > `.md` costa ~43k token su 29 parti (ok). **Non** aprire mai i `.pptx`/`.mp4` in `docs/` (binari giganti,
 > git-ignored, non presenti in un clone pulito) — i fatti utili sono già distillati qui (§5.3).
+>
+> ❄️ **Il 23–24 dicembre, fuori dal monorepo, nasce «Auguri Firefly»**: app di auguri con globi di neve per i colleghi Adobe, tutta Firefly (video, immagini, musica), su Awesome con magic link. Vive in `~/Documents/progetti/Auguri Firefly` con il suo `docs/HANDOVER.md` (change log, Parte 3). Nessun commit su `apps/`.
 >
 > 🛡️ **La sera del 23 dicembre AXA «Quando serve» prende il dietro le quinte e passa il panel in due giri** (`c9666dd4`, change log, Parte 3 · §45.7, Parte 27): i fili dato, pubblico, contenuto, canale a richiesta su ogni momento, una scena su come nasce l'annuncio, e la correzione di Caring Angel, che AXA ha già. La P0 del panel AXA esce dal backlog: restano 3 P0.
 >
