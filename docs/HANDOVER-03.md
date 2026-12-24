@@ -7,6 +7,7 @@
 
 ### 2026-12-24 · «Auguri Firefly», un progetto fuori dal monorepo; nessun commit su `apps/`
 - App mobile di auguri (globo di neve, shake, video H.264+AAC composto nel browser) in `~/Documents/progetti/Auguri Firefly`, git locale; stato, decisioni e backlog nel suo `docs/HANDOVER.md`. Asset tutti Firefly (Video text-to-video e image-to-video, Image, Generate music dalla web app), ognuno con controllo qualità in `docs/QC.md`.
+- Mattina del 24: pubblicati i build #5–#7 (libreria con eventi, racconto visibile e curato, telemetria con Awesome Analytics senza dati personali). Su Awesome lo script `/_awesome/analytics/a.js` è iniettato da sé ed espone `window.adtechAnalytics.track`: utile per misurare qualunque prototipo della Factory ospitato lì.
 - Lezioni per la Factory: Awesome → memoria `awesome-hosting-magic-link`; installati `hallmark` (skill utente, Nutlope 2.0.0) e impeccable 4.13.20 (progetto + hook).
 
 ### 2026-12-23 (sera) · AXA «Quando serve»: dietro le quinte su ogni momento, una scena sul 02, panel in due giri (`c9666dd4`)
